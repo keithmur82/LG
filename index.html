@@ -198,6 +198,48 @@ body{
 #news-dots i{ width:.45rem; height:.45rem; border-radius:50%; background:rgba(255,255,255,.15); }
 #news-dots i.on{ background:var(--amber); box-shadow:0 0 .4rem var(--amber); }
 
+/* ── Watch TV picker ────────────────────────────────────────── */
+#watch{
+  position:fixed; left:0; top:0; right:0; bottom:0; z-index:5; padding:3rem 3.5rem 2.6rem;
+  display:flex; flex-direction:column; background:var(--bg);
+}
+#watch[hidden]{ display:none; }
+#watch-head{ display:flex; align-items:center; justify-content:space-between; }
+#watch-head .eyebrow{ font-size:1.1rem; }
+#watch-head .lamp{ width:.7rem; height:.7rem; border-radius:50%; background:var(--green); box-shadow:0 0 .6rem var(--green); }
+#watch-clock{ font-size:2.4rem; font-weight:700; color:var(--paper); }
+#watch-tiles{ flex:1 1 auto; display:flex; gap:1.6rem; align-items:center; margin:2rem 0; }
+.wtile{
+  position:relative; flex:1 1 0; height:22rem; min-width:0; border-radius:.9rem;
+  background:var(--card, rgba(23,18,36,.8)); border:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.wtile::before{
+  content:''; position:absolute; top:0; left:1.2rem; right:1.2rem; height:.3rem; border-radius:0 0 .3rem .3rem;
+  background:var(--brand); opacity:.85;
+}
+.wtile .wname{ font-size:2.6rem; font-weight:700; text-align:center; padding:0 1rem; }
+.wtile .wnote{ font-family:var(--mono); font-size:.85rem; letter-spacing:.16em; text-transform:uppercase; color:var(--paper-dim); }
+.wtile.small{ flex:0 0 13rem; height:13rem; }
+.wtile.small .wname{ font-size:1.5rem; }
+.wtile.focus{ transform:scale(1.05); border-color:var(--paper); box-shadow:0 0 0 .2rem var(--paper), 0 0 2.5rem var(--brand); }
+#watch-foot{ display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:.9rem;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--paper-dim); }
+#watch-status{ color:var(--paper); }
+[data-theme="console"] #watch{ background:linear-gradient(180deg, #181a1e, #0d0e10); }
+[data-theme="console"] .wtile{ background:linear-gradient(180deg, #212429, #181a1e); border-color:#2f343a; border-radius:.45rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), inset 0 -2px 0 rgba(0,0,0,.45), 0 .3rem 1.2rem rgba(0,0,0,.55); }
+[data-theme="console"] .wtile .wname{ font-family:var(--sans); font-weight:600; }
+[data-theme="console"] .wtile.focus{ border-color:var(--amber); box-shadow:0 0 0 .2rem var(--amber), 0 0 2.5rem rgba(255,176,32,.35); }
+[data-theme="console"] #watch-clock{ font-family:var(--read); color:var(--amber); text-shadow:0 0 1rem rgba(255,176,32,.45); }
+[data-theme="console"] #watch-head .lamp{ background:var(--lamp-on); box-shadow:0 0 .6rem var(--lamp-on); }
+[data-theme="terminal"] .wtile{ background:transparent; border:2px solid var(--line); border-radius:0; }
+[data-theme="terminal"] .wtile::before{ display:none; }
+[data-theme="terminal"] .wtile .wname{ font-weight:400; font-size:3rem; }
+[data-theme="terminal"] .wtile.focus{ background:var(--g); color:var(--bg); text-shadow:none; box-shadow:none; transform:none; }
+[data-theme="terminal"] .wtile.focus .wnote{ color:var(--bg); }
+
 /* ══ Look: console ═══════════════════════════════════════════════
    An instrument panel: machined plates with corner screws, amber
    readouts in recessed windows, indicator lamps for status. */
@@ -424,6 +466,18 @@ html[data-theme="terminal"]{
 
 </div>
 
+<section id="watch" hidden>
+  <div id="watch-head">
+    <div class="eyebrow"><span class="lamp"></span>Watch TV</div>
+    <div id="watch-clock" class="num"></div>
+  </div>
+  <div id="watch-tiles"></div>
+  <div id="watch-foot">
+    <span id="watch-status"></span>
+    <span class="hint">&larr; &rarr; choose &nbsp;&middot;&nbsp; OK open &nbsp;&middot;&nbsp; Back dashboard</span>
+  </div>
+</section>
+
 <script>
 'use strict';
 
@@ -461,6 +515,15 @@ var MODE_URL = 'https://vtmdwhtzdirlvwdllpot.supabase.co';
 var MODE_KEY = 'sb_publishable_esNe-qHebaet2vhbyPBAyg_E_qHtSuE';
 var MODE_POLL_MS = 10 * 1000;         // while the live connection is down
 var MODE_CHECK_MS = 60 * 1000;        // a slow double-check while it's up
+
+/* Watch TV: the picker's apps. The Dashboard app on the TV (1.0.2 or later)
+   does the actual launching; these ids are the ones it accepts. */
+var WATCH_APPS = [
+  { id:'sling',   name:'Sling TV', note:'Live TV',         brand:'#2A7DE1' },
+  { id:'hulu',    name:'Hulu',     note:'Shows & movies',  brand:'#1CE783' },
+  { id:'netflix', name:'Netflix',  note:'Shows & movies',  brand:'#E50914' },
+  { id:'appletv', name:'Apple TV', note:'Apple TV+',       brand:'#D9D9DE' }
+];
 
 var NEWS_URL = 'data/headlines.json';     // written by .github/workflows/headlines.yml
 var NEWS_PER_PAGE = 5;
@@ -868,19 +931,111 @@ function nextNewsPage(){
    and a slow poll runs even when it's up, in case an update is missed.
    The mode lands on <html data-mode="movie"> for the step 8 layouts. */
 var mode = null, modeLive = false, modeSock = null, modeBeat = null, modeRetry = 1000, modeLastPoll = 0;
-function applyMode(name){
-  if(!name || name === mode) return;
-  mode = name;
-  document.documentElement.setAttribute('data-mode', name.toLowerCase());
-  paintChips();
+var modeSeen = null;    // changed_at of the last change acted on; null until the first read
+/* A change is acted on once, however it arrives (live or polled). The first
+   read after the page loads only sets the scene: Watch TV shows the picker
+   but never opens an app by itself, or coming back to the dashboard from
+   Netflix would bounce straight back into it. */
+/* The REST API and the live feed may format the same timestamp differently,
+   so changes are compared as milliseconds. */
+function stampOf(v){
+  var t = Date.parse(String(v || '').replace(' ', 'T').replace(/(\.\d{3})\d+/, '$1').replace(/([+-]\d\d)$/, '$1:00'));
+  return isFinite(t) ? t : String(v || '');
+}
+function applyState(rec){
+  if(!rec || !rec.mode) return;
+  var stamp = stampOf(rec.changed_at), first = modeSeen === null, fresh = !first && stamp !== '' && stamp !== modeSeen;
+  if(!first && !fresh && rec.mode === mode) return;
+  modeSeen = stamp;
+  if(rec.mode !== mode){
+    mode = rec.mode;
+    document.documentElement.setAttribute('data-mode', mode.toLowerCase().replace(/[^a-z]+/g, '-'));
+    paintChips();
+  }
+  if(isWatch(mode)){
+    if(fresh || first) watchDismissed = false;
+    showWatch();
+    if(fresh && rec.app) launchApp(rec.app);
+  }else{
+    hideWatch();
+  }
 }
 function pollMode(){
   modeLastPoll = Date.now();
-  return getJSON(MODE_URL + '/rest/v1/current_mode?select=mode&id=eq.1',
+  return getJSON(MODE_URL + '/rest/v1/current_mode?select=mode,app,changed_at&id=eq.1',
                  { headers:{ apikey:MODE_KEY }, cache:'no-store' })
-    .then(function(rows){ if(rows && rows[0]) applyMode(rows[0].mode); })
+    .then(function(rows){ if(rows && rows[0]) applyState(rows[0]); })
     .catch(function(){});
 }
+
+/* ── Watch TV ──────────────────────────────────────────────── */
+/* The page talks to the Dashboard app it runs inside through postMessage:
+   'launch' opens a streaming app, 'keys' borrows the remote's arrows and OK
+   while the picker is up. The app says 'hello' once it has loaded the page. */
+var hostReady = false, watchFocus = 0, watchDismissed = false, watchStatusT = null;
+function isWatch(m){ return String(m || '').toLowerCase().replace(/[^a-z]/g, '') === 'watchtv'; }
+function toHost(msg){
+  msg.type = 'tvdash';
+  try{ if(window.parent !== window) window.parent.postMessage(msg, '*'); }catch(e){}
+}
+function watchItems(){ return WATCH_APPS.concat([{ id:'dash', name:'Dashboard', note:'Back', brand:'var(--paper-dim)', small:true }]); }
+function paintWatch(){
+  $('watch-tiles').innerHTML = watchItems().map(function(a, i){
+    return '<div class="wtile' + (a.small ? ' small' : '') + (i === watchFocus ? ' focus' : '') + '" style="--brand:' + a.brand + '">'
+      + '<div class="wname">' + esc(a.name) + '</div><div class="wnote">' + esc(a.note) + '</div></div>';
+  }).join('');
+  var d = new Date(), h = d.getHours() % 12 || 12;
+  $('watch-clock').textContent = h + ':' + pad(d.getMinutes());
+}
+function showWatch(){
+  if(watchDismissed) return hideWatch();
+  var el = $('watch');
+  if(el.hidden){ el.hidden = false; paintWatch(); }
+  toHost({ action:'keys', on:true });
+}
+function hideWatch(){
+  $('watch').hidden = true;
+  toHost({ action:'keys', on:false });
+}
+function watchSay(text){
+  $('watch-status').textContent = text;
+  clearTimeout(watchStatusT);
+  watchStatusT = setTimeout(function(){ $('watch-status').textContent = ''; }, 6000);
+}
+function appName(id){ for(var i = 0; i < WATCH_APPS.length; i++) if(WATCH_APPS[i].id === id) return WATCH_APPS[i].name; return id; }
+function launchApp(id){
+  if(!hostReady){ watchSay('Opening apps needs the Dashboard app 1.0.2 or later on the TV'); return; }
+  watchSay('Opening ' + appName(id) + '\u2026');
+  toHost({ action:'launch', app:id });
+}
+function watchKey(key){
+  var n = watchItems().length;
+  if(key === 'LEFT')  watchFocus = (watchFocus + n - 1) % n;
+  if(key === 'RIGHT') watchFocus = (watchFocus + 1) % n;
+  if(key === 'DOWN')  watchFocus = n - 1;
+  if(key === 'UP' && watchFocus === n - 1) watchFocus = 0;
+  if(key === 'OK'){
+    var it = watchItems()[watchFocus];
+    if(it.id === 'dash'){ watchDismissed = true; hideWatch(); return; }
+    launchApp(it.id);
+  }
+  if(key === 'BACK'){ watchDismissed = true; hideWatch(); return; }
+  paintWatch();
+}
+window.addEventListener('message', function(e){
+  if(e.source !== window.parent || window.parent === window) return;
+  var m = e.data || {};
+  if(m.type !== 'tvdash') return;
+  if(m.action === 'hello'){
+    hostReady = true;
+    if(!$('watch').hidden) toHost({ action:'keys', on:true });
+  }else if(m.action === 'key' && !$('watch').hidden){
+    watchKey(m.key);
+  }else if(m.action === 'launched' && !m.ok){
+    watchSay('Couldn\u2019t open ' + appName(m.app) + (m.error ? ' (' + m.error + ')' : ''));
+  }
+});
+setInterval(function(){ if(!$('watch').hidden) paintWatch(); }, 15000);
 function setLive(on){ if(modeLive !== on){ modeLive = on; paintChips(); } }
 function connectMode(){
   var ws, ref = 0;
@@ -906,7 +1061,7 @@ function connectMode(){
       else setLive(false);
     }else if(m.event === 'postgres_changes'){
       var rec = p.data && p.data.record;
-      if(rec && rec.mode) applyMode(rec.mode);
+      if(rec && rec.mode) applyState(rec);
     }else if(m.event === 'system' && p.status === 'error'){
       setLive(false);
     }else if(m.event === 'phx_error' || m.event === 'phx_close'){

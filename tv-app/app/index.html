@@ -250,8 +250,10 @@
       if (done) return; done = true; clearTimeout(to);
       var old = current;
       current = f; lastLoad = Date.now(); loading = false;
+      pageKeys = false;
       f.classList.add('on');
       hideIdle();
+      toPage({ type: 'tvdash', action: 'hello', version: '1.0.2' });
       if (old) setTimeout(function () { old.remove(); }, 700);
     });
     f.src = bust(cfg.url);
@@ -320,6 +322,58 @@
     toast('Saved');
   }
 
+  // ---------- bridge to the dashboard page ----------
+  // The page can ask the TV to open a streaming app, and can borrow the
+  // remote's arrows, OK and Back while it shows its own picker. Messages are
+  // only taken from the page at the configured address, and only these apps
+  // can be opened.
+  var APPS = {
+    sling:   'com.movenetworks.app.sling-tv-sling-production',
+    hulu:    'hulu',
+    netflix: 'netflix',
+    appletv: 'com.apple.appletv'
+  };
+  var pageKeys = false, bridges = [];
+  function pageOrigin() { try { return new URL(cfg.url).origin; } catch (e) { return ''; } }
+  function fromPage(win) {
+    var frames = stage.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === win) return true;
+    return false;
+  }
+  function toPage(msg) {
+    if (current && current.contentWindow) {
+      try { current.contentWindow.postMessage(msg, pageOrigin() || '*'); } catch (e) {}
+    }
+  }
+  // A Luna service call, the way webOSTV.js makes one.
+  function luna(uri, params, done) {
+    if (typeof PalmServiceBridge === 'undefined') { done({ returnValue: false, errorText: 'not running on the TV' }); return; }
+    var b = new PalmServiceBridge();
+    bridges.push(b);                                   // keep it alive until it answers
+    b.onservicecallback = function (msg) {
+      bridges.splice(bridges.indexOf(b), 1);
+      var r; try { r = JSON.parse(msg); } catch (e) { r = { returnValue: false, errorText: 'bad reply' }; }
+      done(r);
+    };
+    b.call(uri, JSON.stringify(params || {}));
+  }
+  window.addEventListener('message', function (e) {
+    if (!fromPage(e.source)) return;
+    if (pageOrigin() && e.origin !== pageOrigin()) return;
+    var m = e.data || {};
+    if (m.type !== 'tvdash') return;
+    if (m.action === 'keys') {
+      pageKeys = !!m.on;
+      if (pageKeys) closeBar();
+    } else if (m.action === 'launch') {
+      var id = APPS[m.app];
+      if (!id) { toPage({ type: 'tvdash', action: 'launched', app: m.app, ok: false, error: 'unknown app' }); return; }
+      luna('luna://com.webos.applicationManager/launch', { id: id }, function (r) {
+        toPage({ type: 'tvdash', action: 'launched', app: m.app, ok: r.returnValue !== false, error: r.errorText || '' });
+      });
+    }
+  });
+
   // ---------- remote keys ----------
   function onSettingsKey(e, k) {
     if (document.activeElement === urlInput) {
@@ -364,6 +418,10 @@
     if (!primed) { primed = true; keepAwake(); }
     if (mode === 'settings') return onSettingsKey(e, k);
     if (mode === 'bar') return onBarKey(e, k);
+    if (pageKeys) {
+      var name = { 37: 'LEFT', 38: 'UP', 39: 'RIGHT', 40: 'DOWN', 13: 'OK' }[k] || (k === K.BACK ? 'BACK' : '');
+      if (name) { e.preventDefault(); toPage({ type: 'tvdash', action: 'key', key: name }); return; }
+    }
     if (k === K.OK) { e.preventDefault(); if (cfg.url) openBar(); else openSettings(); }
     else if (k === K.RED) { e.preventDefault(); openSettings(); }
     else if (k === K.GREEN) { e.preventDefault(); toast('Reloading'); load(); }
