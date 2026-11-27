@@ -10,6 +10,10 @@ Before running:
 It fetches the TV's dev key, uploads and installs the .ipk, launches the app, and
 copies the Developer Mode renew link to the clipboard.
 
+The key is saved next to this script as webos_rsa after the first run, so later
+installs don't need Key Server at all. (The webos_rsa file Safari downloaded from
+the TV works too: put it in this folder.)
+
 Settings: TV_IP and PASSPHRASE can be filled in below; if left blank you'll be asked.
 """
 
@@ -34,6 +38,7 @@ LUNA = '/usr/bin/luna-send-pub'
 RENEW_URL = 'https://developer.lge.com/secure/ResetDevModeSession.dev?sessionToken={}'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+KEY_FILES = ('webos_rsa', 'webos_rsa.txt')
 
 
 # ---------- small helpers (work in Pythonista and on a desktop) ----------
@@ -125,6 +130,25 @@ def luna_install(client, ipk_remote, timeout=180):
         chan.close()   # ends the interactive luna-send
 
 
+def saved_key_path():
+    for name in KEY_FILES:
+        path = os.path.join(HERE, name)
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def get_key_text(ip):
+    """The saved key if there is one, otherwise the TV's key server (and save it)."""
+    path = saved_key_path()
+    if path:
+        return open(path).read(), 'saved'
+    text = urllib.request.urlopen(KEY_URL.format(ip), timeout=10).read().decode()
+    with open(os.path.join(HERE, KEY_FILES[0]), 'w') as f:
+        f.write(text)
+    return text, 'downloaded'
+
+
 def connect(ip, key):
     client = paramiko.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
@@ -155,12 +179,15 @@ def main():
         say('Need both the IP and the passphrase.')
         return
 
-    say('1/5  Getting the TV key from {} ...'.format(ip))
+    say('1/5  Getting the TV key ...')
     try:
-        key_text = urllib.request.urlopen(KEY_URL.format(ip), timeout=10).read().decode()
+        key_text, where = get_key_text(ip)
     except Exception as e:
-        say('   Could not reach the key server ({}).\n   Check that Key Server is ON in Developer Mode and you are on the same Wi-Fi.'.format(e))
+        say('   No saved key, and the key server at {} did not answer ({}).'.format(ip, e))
+        say('   On the TV: open Developer Mode, turn Key Server ON and leave that app on screen, then run this again.')
+        say('   Or put the webos_rsa file Safari downloaded earlier into this folder.')
         return
+    say('   using the {} key'.format(where))
     try:
         key = paramiko.RSAKey.from_private_key(io.StringIO(key_text), password=pw)
     except Exception as e:
@@ -170,6 +197,14 @@ def main():
     say('2/5  Connecting ...')
     try:
         client = connect(ip, key)
+    except paramiko.AuthenticationException:
+        if where == 'saved':
+            os.remove(saved_key_path())
+            say('   The TV no longer accepts the saved key (Developer Mode was probably reset), so I deleted it.')
+            say('   Turn Key Server ON in Developer Mode and run this again to fetch the new one.')
+        else:
+            say('   The TV rejected the key.')
+        return
     except Exception as e:
         say('   SSH failed: {}'.format(e))
         return
