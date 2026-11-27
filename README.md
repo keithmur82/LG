@@ -16,4 +16,8 @@ Dashboard for the living-room LG TV (43UQ7590PUB, webOS 22).
 Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
 script in `index.html`.
 
+Three looks, picked by `THEME_DEFAULT` in `index.html` or by adding `?theme=` to the
+address in the TV app: `console` (instrument panel, the default), `terminal`
+(green phosphor screen) and `panel` (matches the wall panel).
+
 On the TV: press **OK** for Reload / Settings.

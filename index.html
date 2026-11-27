@@ -6,7 +6,18 @@
 <title>TV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Look: 'console' (instrument panel, the default), 'panel' (matches the wall panel)
+   or 'terminal' (phosphor screen). ?theme=... in the address wins. */
+var THEME_DEFAULT = 'console';
+var THEME = (/[?&]theme=(panel|console|terminal)\b/.exec(location.search) || [])[1] || THEME_DEFAULT;
+document.documentElement.setAttribute('data-theme', THEME);
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' + {
+  panel:    'family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500',
+  console:  'family=Orbitron:wght@500;700&family=Chakra+Petch:wght@400;500;600',
+  terminal: 'family=VT323'
+}[THEME] + '&display=swap">');
+</script>
 <!--
   LG TV dashboard. Loaded by the Dashboard app on the TV (webOS 22,
   Chromium 87), which reloads it every 15 minutes.
@@ -110,6 +121,7 @@ body{
 #wx-now svg{ width:4rem; height:4rem; color:var(--accent); filter:drop-shadow(0 0 .5rem rgba(244,114,182,.35)); flex:0 0 auto; }
 #wx-temp{ font-size:4.6rem; font-weight:700; line-height:1; }
 #wx-sky{ font-size:1.45rem; font-weight:600; font-variation-settings:"wdth" 108; }
+.seg{ white-space:nowrap; margin-right:.9em; display:inline-block; }
 #wx-line{ font-family:var(--mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-top:.35rem; }
 #wx-days{
   display:grid; grid-template-columns:repeat(5, 1fr); gap:.5rem;
@@ -185,6 +197,184 @@ body{
 #news-dots{ display:flex; gap:.4rem; }
 #news-dots i{ width:.45rem; height:.45rem; border-radius:50%; background:rgba(255,255,255,.15); }
 #news-dots i.on{ background:var(--amber); box-shadow:0 0 .4rem var(--amber); }
+
+/* ══ Look: console ═══════════════════════════════════════════════
+   An instrument panel: machined plates with corner screws, amber
+   readouts in recessed windows, indicator lamps for status. */
+html[data-theme="console"]{
+  --bg:#121417; --line:#2c3036;
+  --paper:#dde0e4; --paper-dim:#8f959d;
+  --amber:#FFB020; --lamp-on:#45E07A; --lamp-red:#FF4D3D;
+  --cyan:var(--amber); --magenta:var(--amber); --violet:var(--amber); --green:var(--lamp-on);
+  --sans:"Chakra Petch", system-ui, sans-serif; --mono:"Chakra Petch", system-ui, sans-serif;
+  --read:"Orbitron", "Chakra Petch", sans-serif;
+  --screw:radial-gradient(circle, #4a5058 0 .17rem, #0b0c0e .19rem .27rem, transparent .29rem);
+}
+[data-theme="console"] body{
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #181a1e, #0d0e10);
+  font-variation-settings:normal;
+}
+[data-theme="console"] .card{
+  background:
+    var(--screw) .25rem .25rem / 1.1rem 1.1rem no-repeat,
+    var(--screw) calc(100% - .25rem) .25rem / 1.1rem 1.1rem no-repeat,
+    var(--screw) .25rem calc(100% - .25rem) / 1.1rem 1.1rem no-repeat,
+    var(--screw) calc(100% - .25rem) calc(100% - .25rem) / 1.1rem 1.1rem no-repeat,
+    linear-gradient(180deg, #212429, #181a1e);
+  border:1px solid #2f343a; border-radius:.4rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), inset 0 -2px 0 rgba(0,0,0,.45), 0 .3rem 1.2rem rgba(0,0,0,.55);
+  padding:1.3rem 1.7rem 1.4rem;
+}
+[data-theme="console"] .card::after{ display:none; }
+[data-theme="console"] .eyebrow{ font-weight:600; font-size:.9rem; letter-spacing:.24em; color:#a2a8b0; text-shadow:0 1px 0 #000; }
+[data-theme="console"] .num, [data-theme="console"] .times,
+[data-theme="console"] #clock, [data-theme="console"] #wx-temp, [data-theme="console"] .stat-big{
+  font-family:var(--read); font-variation-settings:normal;
+}
+/* Recessed readout windows */
+[data-theme="console"] #clock-block,
+[data-theme="console"] .times{
+  background:#0a0b0c; border-radius:.35rem;
+  box-shadow:inset 0 .25rem .9rem rgba(0,0,0,.95), 0 0 0 1px #2c3036, 0 1px 0 rgba(255,255,255,.05);
+}
+[data-theme="console"] #clock-block{ padding:.9rem 1.4rem 1rem; }
+[data-theme="console"] #clock{ font-size:5.2rem; font-weight:700; letter-spacing:.02em; color:var(--amber); text-shadow:0 0 1.1rem rgba(255,176,32,.5); }
+[data-theme="console"] #clock .mer{ font-family:var(--sans); font-weight:600; font-size:1.5rem; color:#9a6a12; letter-spacing:.16em; text-shadow:none; }
+[data-theme="console"] #date{ font-weight:600; font-size:1.45rem; color:#cfd3d8; margin-top:.6rem; }
+[data-theme="console"] .chip{ font-family:var(--sans); font-weight:500; font-size:.85rem; letter-spacing:.12em; border-radius:.2rem; background:#14161a; border:1px solid #2c3036; }
+[data-theme="console"] .chip b{ color:var(--amber); font-weight:600; }
+[data-theme="console"] .times{ display:inline-block; align-self:flex-start; padding:.55rem 1rem .5rem; font-size:2.6rem; color:var(--amber); text-shadow:0 0 .9rem rgba(255,176,32,.45); }
+[data-theme="console"] .times .sched, [data-theme="console"] .times .sep{ color:#8a5f12; text-shadow:none; }
+[data-theme="console"] .times .unit{ font-family:var(--sans); font-weight:600; color:#8a5f12; }
+[data-theme="console"] .leg-to{ font-weight:500; color:#a9afb7; }
+[data-theme="console"] #wx-temp{ font-size:3.5rem; color:var(--amber); text-shadow:0 0 1rem rgba(255,176,32,.45); }
+[data-theme="console"] #wx-now svg{ color:var(--amber); filter:drop-shadow(0 0 .5rem rgba(255,176,32,.4)); }
+[data-theme="console"] #wx-sky{ font-weight:600; font-size:1.4rem; }
+[data-theme="console"] #wx-line, [data-theme="console"] .day .d{ font-family:var(--sans); font-weight:500; letter-spacing:.12em; }
+[data-theme="console"] .day .t{ font-family:var(--read); font-size:1rem; }
+[data-theme="console"] .day .p{ color:var(--amber); }
+[data-theme="console"] .stat-big{ font-size:2.8rem; color:var(--amber); text-shadow:0 0 1rem rgba(255,176,32,.45); }
+[data-theme="console"] .stat-big small{ font-family:var(--sans); font-weight:600; letter-spacing:.16em; }
+[data-theme="console"] .stat-line{ font-weight:500; color:#c3c8ce; }
+[data-theme="console"] .stat-note{ font-family:var(--sans); font-weight:500; letter-spacing:.14em; }
+/* Status pills become indicator lamps */
+[data-theme="console"] .pill{
+  position:relative; font-family:var(--sans); font-weight:600; font-size:.75rem; letter-spacing:.16em;
+  border-radius:.2rem; background:#111316; border:1px solid #30353c; color:#aab0b8; padding:.25rem .65rem .25rem 1.55rem;
+}
+[data-theme="console"] .pill::before{
+  content:''; position:absolute; left:.55rem; top:50%; width:.55rem; height:.55rem; margin-top:-.275rem;
+  border-radius:50%; background:#3a3f46; box-shadow:inset 0 1px 1px rgba(0,0,0,.6);
+}
+[data-theme="console"] .pill.cool::before, [data-theme="console"] .pill.ok::before{ background:var(--lamp-on); box-shadow:0 0 .5rem var(--lamp-on); }
+[data-theme="console"] .pill.hot::before{ background:var(--lamp-red); box-shadow:0 0 .5rem var(--lamp-red); }
+[data-theme="console"] .pill.warm::before{ background:var(--amber); box-shadow:0 0 .5rem var(--amber); }
+[data-theme="console"] .story .pill{ padding-left:.65rem; color:#c3c8ce; }
+[data-theme="console"] .story .pill::before{ display:none; }
+[data-theme="console"] .story{ padding:.4rem 0; }
+[data-theme="console"] .story .ttl{ font-weight:600; font-size:1.3rem; line-height:1.25; color:#e4e6e9; }
+[data-theme="console"] .story .age{ font-family:var(--read); font-size:.85rem; color:var(--amber); }
+[data-theme="console"] .alert{ font-weight:500; }
+[data-theme="console"] .badge{ font-family:var(--sans); font-weight:600; border-radius:.2rem; box-shadow:inset 0 -2px 0 rgba(0,0,0,.25); }
+/* Segmented bar graph */
+[data-theme="console"] .meter{ height:.55rem; border-radius:0; background:repeating-linear-gradient(90deg, #262a30 0 .6rem, transparent .6rem .78rem); }
+[data-theme="console"] .meter > i{ border-radius:0; box-shadow:none;
+  background:repeating-linear-gradient(90deg, var(--amber) 0 .6rem, transparent .6rem .78rem);
+  filter:drop-shadow(0 0 .3rem rgba(255,176,32,.6)); }
+[data-theme="console"] #apod{ border:.35rem solid #0a0b0c; border-radius:.35rem; box-shadow:0 0 0 1px #2c3036; }
+[data-theme="console"] #apod-title{ font-weight:600; }
+[data-theme="console"] #apod-credit{ font-family:var(--sans); letter-spacing:.14em; }
+[data-theme="console"] #epic{ box-shadow:0 0 0 .4rem #0a0b0c, 0 0 0 .5rem #30353c, 0 0 1.6rem rgba(255,176,32,.12); }
+[data-theme="console"] #news-dots i{ border-radius:50%; background:#3a3f46; }
+[data-theme="console"] #news-dots i.on{ background:var(--amber); box-shadow:0 0 .5rem var(--amber); }
+
+/* ══ Look: terminal ══════════════════════════════════════════════
+   A phosphor screen: green on black, one pixel font, title bars in
+   inverse video, scan lines over everything. */
+html[data-theme="terminal"]{
+  --g:#5CFF8A; --g-dim:#2FA65A; --g-deep:#0F3D1D;
+  --bg:#030B05; --line:#1B6B36;
+  --paper:var(--g); --paper-dim:var(--g-dim);
+  --cyan:var(--g); --magenta:var(--g); --green:var(--g); --amber:var(--g); --violet:var(--g);
+  --sans:"VT323", ui-monospace, monospace; --mono:"VT323", ui-monospace, monospace;
+}
+[data-theme="terminal"] body{
+  background:radial-gradient(ellipse 80% 80% at 50% 50%, #06180B, #020703);
+  text-shadow:0 0 .35rem rgba(92,255,138,.45); font-variation-settings:normal;
+}
+[data-theme="terminal"] body::after{
+  content:''; position:fixed; left:0; top:0; right:0; bottom:0; pointer-events:none; z-index:10;
+  background:repeating-linear-gradient(180deg, rgba(0,0,0,.30) 0 1px, transparent 1px 3px);
+}
+[data-theme="terminal"] .card{ background:rgba(3,14,6,.6); border:2px solid var(--line); border-radius:0; padding:1.2rem 1.3rem 1rem; }
+[data-theme="terminal"] .card::after{ display:none; }
+[data-theme="terminal"] .eyebrow{
+  margin:-1.2rem -1.3rem .8rem; padding:.15rem .9rem .2rem; min-height:2.1rem; line-height:1.3;
+  background:var(--g-dim); color:var(--bg); text-shadow:none;
+  font-size:1.35rem; letter-spacing:.14em;
+}
+[data-theme="terminal"] .eyebrow .logo, [data-theme="terminal"] .leg-head .mode{ display:none; }
+[data-theme="terminal"] .eyebrow .pill{ color:var(--bg); background:none; border:0; font-size:1.25rem; padding:0; }
+[data-theme="terminal"] .pill{ font-size:1.15rem; letter-spacing:.06em; background:none; border:0; border-radius:0; padding:0; color:var(--g-dim); }
+[data-theme="terminal"] .pill::before{ content:'['; }
+[data-theme="terminal"] .pill::after{ content:']'; }
+[data-theme="terminal"] .pill.hot{ color:var(--g); animation:blink 1.2s steps(1) infinite; }
+[data-theme="terminal"] .eyebrow .pill.hot{ color:var(--bg); }
+@keyframes blink{ 50%{ opacity:0; } }
+[data-theme="terminal"] .num{ font-variation-settings:normal; }
+[data-theme="terminal"] #clock{ font-size:9.6rem; line-height:.8; letter-spacing:0; font-variation-settings:normal; }
+[data-theme="terminal"] #clock .mer{ font-size:2.6rem; color:var(--g-dim); }
+[data-theme="terminal"] #date{ font-weight:400; font-size:2.3rem; margin-top:.6rem; }
+[data-theme="terminal"] #date::before{ content:'> '; color:var(--g-dim); }
+[data-theme="terminal"] #date::after{ content:'\2588'; margin-left:.3rem; animation:blink 1s steps(1) infinite; }
+[data-theme="terminal"] .chip{ font-size:1.2rem; letter-spacing:.04em; background:none; padding:0 .3rem 0 0; color:var(--g-dim); }
+[data-theme="terminal"] .chip b{ color:var(--g); font-weight:400; }
+[data-theme="terminal"] #wx-now svg{ color:var(--g); filter:none; }
+[data-theme="terminal"] #wx-temp{ font-size:5.3rem; font-weight:400; }
+[data-theme="terminal"] #wx-now{ margin-top:.2rem; }
+[data-theme="terminal"] #wx-sky{ font-size:1.9rem; font-weight:400; }
+[data-theme="terminal"] #wx-line{ font-size:1.2rem; letter-spacing:.04em; }
+[data-theme="terminal"] #wx-days{ border-top:2px dashed var(--line); }
+[data-theme="terminal"] .day .d{ font-size:1.2rem; }
+[data-theme="terminal"] .day .t{ font-size:1.55rem; font-weight:400; }
+[data-theme="terminal"] .day .t span{ font-weight:400; }
+[data-theme="terminal"] .day .p{ font-size:1.1rem; color:var(--g); }
+[data-theme="terminal"] .leg-to{ font-size:1.45rem; color:var(--g-dim); }
+[data-theme="terminal"] .times{ font-size:4.1rem; font-weight:400; line-height:.95; }
+[data-theme="terminal"] .times .unit{ font-size:1.3rem; }
+[data-theme="terminal"] .badge{ font-family:var(--mono); font-size:1.25rem; font-weight:400; border-radius:0; background:var(--g); color:var(--bg); text-shadow:none; padding:0 .5rem; }
+[data-theme="terminal"] .alert{ font-size:1.3rem; line-height:1.1; }
+[data-theme="terminal"] #mbta{ gap:.7rem; }
+[data-theme="terminal"] #alerts{ gap:.45rem; }
+[data-theme="terminal"] .alert .badge{ font-size:1.1rem; margin-top:.1rem; }
+[data-theme="terminal"] .alert:not(.mine) .txt{ color:var(--g-dim); }
+[data-theme="terminal"] #alerts{ border-top:2px dashed var(--line); }
+[data-theme="terminal"] .meter{ height:.7rem; border-radius:0; background:repeating-linear-gradient(90deg, var(--g-deep) 0 .5rem, transparent .5rem .65rem); }
+[data-theme="terminal"] .meter > i{ border-radius:0; box-shadow:none; background:repeating-linear-gradient(90deg, var(--g) 0 .5rem, transparent .5rem .65rem); }
+[data-theme="terminal"] #apod, [data-theme="terminal"] #epic{
+  filter:grayscale(1) sepia(1) hue-rotate(78deg) saturate(3.4) brightness(.85) contrast(1.15);
+}
+[data-theme="terminal"] #apod{ border-radius:0; border:2px solid var(--line); }
+[data-theme="terminal"] #apod-cap{ background:linear-gradient(transparent, rgba(2,8,3,.92)); }
+[data-theme="terminal"] #apod-title{ font-size:2rem; font-weight:400; }
+[data-theme="terminal"] #apod-credit{ font-size:1.15rem; letter-spacing:.04em; }
+[data-theme="terminal"] #epic{ box-shadow:none; border:2px solid var(--line); }
+[data-theme="terminal"] .stat-big{ font-size:4.4rem; font-weight:400; }
+[data-theme="terminal"] .stat-big small{ font-size:1.25rem; letter-spacing:.04em; }
+[data-theme="terminal"] .stat-line{ font-size:1.4rem; color:var(--g); white-space:normal; }
+[data-theme="terminal"] .stat-line b{ font-weight:400; }
+[data-theme="terminal"] .stat-note{ font-size:1.15rem; letter-spacing:.04em; }
+[data-theme="terminal"] .empty{ font-size:1.5rem; }
+[data-theme="terminal"] .story{ border-bottom:1px dashed var(--line); padding:.4rem 0; }
+[data-theme="terminal"] .story:last-child{ border-bottom:0; }
+[data-theme="terminal"] .story .src{ flex-basis:10rem; }
+[data-theme="terminal"] .story .pill{ font-size:1.3rem; color:var(--g-dim); }
+[data-theme="terminal"] .story .ttl{ font-size:1.65rem; font-weight:400; }
+[data-theme="terminal"] .story .age{ font-size:1.25rem; }
+[data-theme="terminal"] #news-dots i{ border-radius:0; background:var(--g-deep); }
+[data-theme="terminal"] #news-dots i.on{ background:var(--bg); box-shadow:none; }
 </style>
 </head>
 <body>
@@ -368,8 +558,9 @@ function fetchWeather(){
     $('wx-icon').innerHTML = icon(iconKey(c.weather_code, !!c.is_day));
     $('wx-temp').textContent = Math.round(c.temperature_2m) + '°';
     $('wx-sky').textContent = SKY[c.weather_code] || '—';
-    $('wx-line').textContent = 'H ' + Math.round(dl.temperature_2m_max[0]) + '°  L ' + Math.round(dl.temperature_2m_min[0])
-      + '°  Feels ' + Math.round(c.apparent_temperature) + '°  Wind ' + Math.round(c.wind_speed_10m);
+    $('wx-line').innerHTML = ['H ' + Math.round(dl.temperature_2m_max[0]) + '° L ' + Math.round(dl.temperature_2m_min[0]) + '°',
+      'Feels ' + Math.round(c.apparent_temperature) + '°', 'Wind ' + Math.round(c.wind_speed_10m) + ' mph']
+      .map(function(t){ return '<span class="seg">' + esc(t) + '</span>'; }).join('');
     var days = '';
     for(var i = 1; i < Math.min(6, dl.time.length); i++){
       var name = new Date(dl.time[i] * 1000 + 12 * 3600e3).toLocaleDateString('en-US', { weekday:'short', timeZone:'America/New_York' });
@@ -491,7 +682,7 @@ function fetchAlerts(){
 function legHTML(leg, st){
   var head = '<div class="leg-head">'
     + (leg.bus ? '<span class="mode"></span>' + badgeHTML(badgeFor([leg.route]))
-               : (leg.route === 'Red' ? '<img class="line-art" src="' + RED_ART + '" alt="Red Line">' : badgeHTML(badgeFor([leg.route]))));
+               : (leg.route === 'Red' && THEME !== 'terminal' ? '<img class="line-art" src="' + RED_ART + '" alt="Red Line">' : badgeHTML(badgeFor([leg.route]))));
   if(!st.rows) return '<div class="leg">' + head + '</div><div class="empty">Unavailable</div></div>';
   if(!st.rows.length) return '<div class="leg">' + head + '</div><div class="empty">Nothing running</div></div>';
   var rows = st.rows.slice(0, MBTA_COUNT);
