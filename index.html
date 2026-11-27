@@ -451,6 +451,7 @@ var MBTA_ALERT_SHOW = 3;
 var NASA_KEY = 'DEMO_KEY';
 var NASA_CACHE_MS = 6 * 60 * 60 * 1000;
 var NASA_KP_MIN = 5;
+var APOD_URL = 'data/apod.json';             // written by .github/workflows/headlines.yml
 
 var NEWS_URL = 'data/headlines.json';     // written by .github/workflows/headlines.yml
 var NEWS_PER_PAGE = 5;
@@ -728,9 +729,17 @@ var apod = null, epic = null, neo = null, storms = null;
 function fetchNasa(){
   var today = dayKey();
   return Promise.all([
-    cachedFetch('apod.' + today, NASA_CACHE_MS, nasa('/planetary/apod', { thumbs:'true' }), function(d){
-      var img = d.media_type === 'image' ? (d.url || d.hdurl) : d.thumbnail_url;
-      return { img:img || '', title:d.title || '', credit:(d.copyright || '').replace(/\s+/g, ' ').trim(), date:d.date || '' };
+    /* APOD moved to science.nasa.gov in 2026 and the old API is unreliable,
+       so the picture comes from data/apod.json, written from NASA's feed by
+       the same workflow as the headlines. The API is only the fallback. */
+    getJSON(APOD_URL + '?_=' + Date.now(), { cache:'no-store' }).then(function(d){
+      if(!d || !d.title) throw new Error('empty');
+      return d;
+    }).catch(function(){
+      return cachedFetch('apod.' + today, NASA_CACHE_MS, nasa('/planetary/apod', { thumbs:'true' }), function(d){
+        var img = d.media_type === 'image' ? (d.url || d.hdurl) : d.thumbnail_url;
+        return { img:img || '', title:d.title || '', credit:(d.copyright || '').replace(/\s+/g, ' ').trim(), date:d.date || '' };
+      });
     }).then(function(v){ apod = v; }),
     cachedFetch('epic', NASA_CACHE_MS, nasa('/EPIC/api/natural'), function(d){
       var f = d && d.length ? d[d.length - 1] : null;
@@ -768,6 +777,7 @@ function paintNasa(){
     $('apod-date').textContent = apod.date ? new Date(apod.date + 'T12:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' }) : '';
   }else if(apod){
     $('apod-title').textContent = apod.title || 'No picture today';
+    $('apod-credit').textContent = 'Today\'s APOD is a video · Astronomy Picture of the Day';
   }
   if(epic && epic.img){
     var el = $('epic'), img = new Image();
@@ -778,7 +788,7 @@ function paintNasa(){
   var h = '';
   if(neo){
     h += '<div class="stat-big num">' + neo.count + '<small>asteroids pass today</small></div>';
-    if(neo.closest) h += '<div class="stat-line">Closest: <b>' + neo.closest.ld.toFixed(1) + '×</b> the Moon\'s distance</div>';
+    if(neo.closest) h += '<div class="stat-line">Closest: <b>' + neo.closest.ld.toFixed(1) + '</b> lunar distances</div>';
     if(neo.hazardous) h += '<div class="stat-line"><span class="pill warm">' + neo.hazardous + ' potentially hazardous</span></div>';
   }else{
     h += '<div class="empty">Space data unavailable</div>';

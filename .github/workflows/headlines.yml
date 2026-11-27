@@ -1,8 +1,9 @@
-# Refreshes data/headlines.json from feeds.txt, so the TV page reads
-# headlines from its own site. (Browsers can't read most RSS feeds
-# directly: the sites don't send the header that would allow it.)
+# Refreshes data/headlines.json (from feeds.txt) and data/apod.json (NASA's
+# picture of the day), so the TV page reads both from its own site.
+# Browsers can't read most RSS feeds directly: the sites don't send the
+# header that would allow it.
 
-name: Headlines
+name: Headlines and APOD
 
 on:
   schedule:
@@ -12,7 +13,7 @@ on:
     branches: [main]
     paths:
       - feeds.txt
-      - scripts/headlines.py
+      - scripts/**
       - .github/workflows/headlines.yml
 
 permissions:
@@ -31,16 +32,19 @@ jobs:
       - name: Fetch the feeds
         run: python3 scripts/headlines.py feeds.txt data/headlines.json
 
+      - name: Fetch the picture of the day
+        continue-on-error: true      # a NASA hiccup must not block the headlines
+        run: python3 scripts/apod.py data/apod.json
+
       - name: Commit only if it changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -f data/headlines.json ] || exit 0
-          git add data/headlines.json
+          git add data/headlines.json data/apod.json 2>/dev/null || git add data/headlines.json
           if git diff --cached --quiet; then
             echo "Nothing new."
             exit 0
           fi
-          git commit -m "Update headlines"
+          git commit -m "Update headlines and APOD"
           git pull --rebase --quiet
           git push
