@@ -1,0 +1,19 @@
+# LG
+
+Dashboard for the living-room LG TV (43UQ7590PUB, webOS 22).
+
+- **`index.html`**: the dashboard: clock, Somerville weather, the 83 → Red Line
+  commute with MBTA alerts, NASA (picture of the day, Earth from DSCOVR, asteroids,
+  space weather) and rotating headlines. Served by GitHub Pages at
+  https://keithmur82.github.io/LG/ and loaded by the TV app.
+- **`feeds.txt`**: the headline sources, one `Name | URL` per line. Edit and push;
+  the Headlines workflow picks it up.
+- **`data/headlines.json`**: written every 30 minutes by
+  `.github/workflows/headlines.yml` (`scripts/headlines.py`). Don't edit by hand.
+- **`tv-app/`**: the webOS app that shows the page full screen, its source, and
+  `tv_install.py`, the Pythonista installer.
+
+Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
+script in `index.html`.
+
+On the TV: press **OK** for Reload / Settings.

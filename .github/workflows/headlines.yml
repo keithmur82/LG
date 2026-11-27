@@ -1,0 +1,46 @@
+# Refreshes data/headlines.json from feeds.txt, so the TV page reads
+# headlines from its own site. (Browsers can't read most RSS feeds
+# directly: the sites don't send the header that would allow it.)
+
+name: Headlines
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'     # every 30 minutes
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - feeds.txt
+      - scripts/headlines.py
+      - .github/workflows/headlines.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: headlines
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the feeds
+        run: python3 scripts/headlines.py feeds.txt data/headlines.json
+
+      - name: Commit only if it changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/headlines.json ] || exit 0
+          git add data/headlines.json
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git commit -m "Update headlines"
+          git pull --rebase --quiet
+          git push

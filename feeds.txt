@@ -1,0 +1,10 @@
+# Feeds for the Headlines card. One per line:  Name | URL
+# Lines starting with # are ignored. Edit freely; the next run picks it up.
+
+NPR            | https://feeds.npr.org/1001/rss.xml
+BBC            | https://feeds.bbci.co.uk/news/rss.xml
+Universal Hub  | https://www.universalhub.com/rss.xml
+Cambridge Day  | https://www.cambridgeday.com/feed/
+MIT News       | https://news.mit.edu/rss/feed
+Ars Technica   | https://feeds.arstechnica.com/arstechnica/index
+The Verge      | https://www.theverge.com/rss/index.xml

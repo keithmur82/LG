@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<style>
+  :root {
+    --bg: #0b0c0e;
+    --panel: #16171a;
+    --text: #f2f2f2;
+    --muted: #9aa0a6;
+  }
+  [hidden] { display: none !important; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--text);
+    font-family: "LG Smart UI", "Museo Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Looping black video behind everything: webOS skips its screensaver while a full-screen video plays */
+  #ka { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; object-fit: cover; background: #000; }
+
+  #stage { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1; background: #000; overflow: hidden; }
+  #stage iframe {
+    position: absolute; left: 0; top: 0; border: 0; background: transparent;
+    pointer-events: none; transform-origin: 0 0; opacity: 0; transition: opacity .5s ease;
+  }
+  #stage iframe.on { opacity: 1; }
+
+  /* Clock screen: first launch, loading, offline */
+  #idle {
+    position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .6s ease;
+  }
+  #idle.gone { opacity: 0; pointer-events: none; }
+  #time { font-size: 210px; font-weight: 200; letter-spacing: -4px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #date { font-size: 42px; color: var(--muted); margin-top: 20px; }
+  #status { font-size: 28px; color: var(--muted); margin-top: 72px; min-height: 34px; }
+
+  .btn {
+    font: inherit; font-size: 30px; color: var(--text); background: rgba(255,255,255,.08);
+    border: 0; border-radius: 999px; padding: 14px 40px; outline: none; cursor: pointer;
+  }
+  .btn.focus { background: #fff; color: #111; }
+
+  /* Control bar (press OK) */
+  #bar {
+    position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%); z-index: 5;
+    display: flex; align-items: center; padding: 12px; background: var(--panel);
+    border-radius: 999px; box-shadow: 0 24px 64px rgba(0,0,0,.55);
+  }
+  #bar .btn { background: transparent; margin-left: 8px; }
+  #bar .btn.focus { background: #fff; }
+  #host { color: var(--muted); font-size: 24px; padding: 0 20px 0 28px; max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Settings */
+  #settings {
+    position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,.82);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card { width: 1040px; background: var(--panel); border-radius: 28px; padding: 48px 56px 36px; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+  .card h1 { font-size: 44px; font-weight: 600; margin: 0 0 28px 28px; }
+  .row { padding: 20px 28px; border-radius: 16px; font-size: 30px; margin-bottom: 6px; cursor: pointer; }
+  .row.opt { display: flex; align-items: center; justify-content: space-between; }
+  .row.focus { background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 3px var(--text); }
+  .row .lbl { color: var(--text); }
+  .row .val { color: var(--muted); }
+  .row.focus .val { color: var(--text); }
+  .row.focus .val::before { content: "\2039\00a0\00a0"; color: var(--muted); }
+  .row.focus .val::after { content: "\00a0\00a0\203A"; color: var(--muted); }
+  .row .sub { display: block; font-size: 22px; color: var(--muted); margin-top: 4px; }
+  #url {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 14px; font: inherit; font-size: 28px;
+    color: var(--text); background: rgba(255,255,255,.06); border: 0; border-radius: 12px; padding: 16px 20px; outline: none;
+  }
+  #url:focus { background: rgba(255,255,255,.14); }
+  .row.actions { display: flex; justify-content: flex-end; padding: 0; margin-top: 26px; cursor: default; }
+  .row.actions.focus { background: transparent; box-shadow: none; }
+  .row.actions .btn { margin-left: 16px; }
+  .hint { margin-top: 30px; font-size: 22px; color: var(--muted); text-align: center; }
+
+  #toast {
+    position: fixed; top: 48px; right: 56px; z-index: 7; background: var(--panel); padding: 16px 30px;
+    border-radius: 999px; font-size: 26px; opacity: 0; transition: opacity .3s ease; pointer-events: none;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <video id="ka" src="keepawake.mp4" muted loop autoplay playsinline></video>
+  <div id="stage"></div>
+
+  <div id="idle">
+    <div id="time"></div>
+    <div id="date"></div>
+    <div id="status"></div>
+  </div>
+
+  <div id="bar" hidden>
+    <span id="host"></span>
+    <button class="btn" data-act="reload">Reload</button>
+    <button class="btn" data-act="settings">Settings</button>
+  </div>
+
+  <div id="settings" hidden>
+    <div class="card">
+      <h1>Dashboard settings</h1>
+      <div class="row" data-i="0">
+        <span class="lbl">Dashboard address</span>
+        <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="keithmur82.github.io/your-page">
+      </div>
+      <div class="row opt" data-i="1" data-key="scale">
+        <span class="lbl">Size<span class="sub">Bigger is easier to read from the couch</span></span>
+        <span class="val" id="v-scale"></span>
+      </div>
+      <div class="row opt" data-i="2" data-key="refresh">
+        <span class="lbl">Refresh</span>
+        <span class="val" id="v-refresh"></span>
+      </div>
+      <div class="row opt" data-i="3" data-key="keepAwake">
+        <span class="lbl">Keep screen awake</span>
+        <span class="val" id="v-keepAwake"></span>
+      </div>
+      <div class="row actions" data-i="4">
+        <button class="btn" data-act="cancel">Cancel</button>
+        <button class="btn" data-act="save">Save</button>
+      </div>
+      <div class="hint">&uarr;&darr; move &nbsp;&middot;&nbsp; &larr;&rarr; change &nbsp;&middot;&nbsp; OK select &nbsp;&middot;&nbsp; Back close</div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // LG remote key codes (Escape/Backspace map to Back for desktop testing)
+  var K = { LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, OK: 13, BACK: 461, ESC: 27, RED: 403, GREEN: 404 };
+  var STORE = 'tvdash.config';
+  var DEF = { url: 'https://keithmur82.github.io/LG/', scale: 100, refresh: 15, keepAwake: true };
+  var OPTS = {
+    scale:     { vals: [100, 125, 150, 175, 200], fmt: function (v) { return v + '%'; } },
+    refresh:   { vals: [0, 5, 15, 30, 60],        fmt: function (v) { return v ? 'Every ' + v + ' min' : 'Off'; } },
+    keepAwake: { vals: [true, false],             fmt: function (v) { return v ? 'On' : 'Off'; } }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  var stage = $('stage'), idle = $('idle'), statusEl = $('status'), bar = $('bar'),
+      settings = $('settings'), ka = $('ka'), toastEl = $('toast'), urlInput = $('url');
+  var barBtns = [].slice.call(bar.querySelectorAll('.btn'));
+  var rows = [].slice.call(settings.querySelectorAll('.row'));
+  var actBtns = [].slice.call(rows[4].querySelectorAll('.btn'));
+
+  function loadCfg() {
+    try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(STORE) || '{}')); }
+    catch (e) { return Object.assign({}, DEF); }
+  }
+  function saveCfg() { try { localStorage.setItem(STORE, JSON.stringify(cfg)); } catch (e) {} }
+
+  var cfg = loadCfg();
+  var mode = 'main';                 // main | bar | settings
+  var current = null, lastLoad = 0, loading = false, failCount = 0, retryTimer = null;
+
+  // ---------- clock ----------
+  function tick() {
+    var d = new Date();
+    $('time').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    $('date').textContent = d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+  tick(); setInterval(tick, 1000);
+
+  function showIdle(t) { statusEl.textContent = t || ''; idle.classList.remove('gone'); }
+  function hideIdle() { idle.classList.add('gone'); }
+
+  var toastT;
+  function toast(t) {
+    toastEl.textContent = t; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+
+  // ---------- keep awake ----------
+  function keepAwake() {
+    if (cfg.keepAwake) {
+      ka.hidden = false;
+      var p = ka.play(); if (p && p.catch) p.catch(function () {});
+    } else { ka.pause(); ka.hidden = true; }
+  }
+
+  // ---------- loading the dashboard ----------
+  function normalize(u) {
+    u = (u || '').trim();
+    if (!u) return '';
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = 'https://' + u;
+    return u;
+  }
+  function bust(u) {   // skip stale caches on scheduled reloads
+    try { var x = new URL(u); x.searchParams.set('_tv', Date.now().toString(36)); return x.toString(); }
+    catch (e) { return u; }
+  }
+  function hostOf(u) { try { return new URL(u).host; } catch (e) { return 'No address set'; } }
+  function applyScale(f) {
+    var s = cfg.scale / 100;
+    f.style.width = (100 / s) + 'vw';
+    f.style.height = (100 / s) + 'vh';
+    f.style.transform = 'scale(' + s + ')';
+  }
+
+  function reachable(u) {
+    if (navigator.onLine === false) return Promise.reject(new Error('offline'));
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
+    return fetch(u, { mode: 'no-cors', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function () { clearTimeout(t); }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  function load() {
+    clearTimeout(retryTimer);
+    if (!cfg.url) { showIdle('Press OK to add your dashboard'); return; }
+    if (loading) return;
+    loading = true;
+    if (!current) showIdle('Loading…');
+    reachable(cfg.url).then(function () { failCount = 0; swapIn(); }, function () {
+      failCount++;
+      // After a few failed checks while online, load anyway in case the check itself is what's failing
+      if (failCount >= 3 && navigator.onLine !== false) { failCount = 0; swapIn(); return; }
+      loading = false;
+      if (!current) showIdle('Waiting for the network…');
+      retryTimer = setTimeout(load, 15000);
+    });
+  }
+
+  // Load into a fresh frame underneath, then cross-fade, so refreshes never flash
+  function swapIn() {
+    var f = document.createElement('iframe');
+    f.setAttribute('tabindex', '-1');
+    f.setAttribute('allow', 'autoplay; fullscreen');
+    applyScale(f);
+    var done = false;
+    var to = setTimeout(function () {
+      if (done) return; done = true;
+      f.remove(); loading = false;
+      if (!current) showIdle('The dashboard didn’t load — retrying');
+      retryTimer = setTimeout(load, 30000);
+    }, 45000);
+    f.addEventListener('load', function () {
+      if (done) return; done = true; clearTimeout(to);
+      var old = current;
+      current = f; lastLoad = Date.now(); loading = false;
+      f.classList.add('on');
+      hideIdle();
+      if (old) setTimeout(function () { old.remove(); }, 700);
+    });
+    f.src = bust(cfg.url);
+    stage.appendChild(f);
+  }
+
+  function stale() { return cfg.refresh > 0 && Date.now() - lastLoad >= cfg.refresh * 60000; }
+  setInterval(function () { if (current && !loading && stale()) load(); }, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    keepAwake();
+    if (!current || stale()) load();
+  });
+  window.addEventListener('online', function () { if (!current) load(); });
+
+  // ---------- control bar ----------
+  var barIdx = 0, barT;
+  function openBar() {
+    mode = 'bar'; bar.hidden = false; $('host').textContent = hostOf(cfg.url);
+    barIdx = 0; paintBar(); armBar();
+  }
+  function closeBar() { bar.hidden = true; mode = 'main'; clearTimeout(barT); }
+  function armBar() { clearTimeout(barT); barT = setTimeout(closeBar, 8000); }
+  function paintBar() { barBtns.forEach(function (b, i) { b.classList.toggle('focus', i === barIdx); }); }
+  function barAction(a) {
+    closeBar();
+    if (a === 'reload') { toast('Reloading'); load(); }
+    else if (a === 'settings') openSettings();
+  }
+
+  // ---------- settings ----------
+  var rowIdx = 0, actIdx = 1, draft = null;
+  function openSettings() {
+    closeBar();
+    draft = Object.assign({}, cfg);
+    urlInput.value = draft.url;
+    mode = 'settings'; settings.hidden = false;
+    rowIdx = 0; actIdx = 1; paint();
+  }
+  function closeSettings() {
+    urlInput.blur(); settings.hidden = true; mode = 'main';
+    if (!cfg.url) showIdle('Press OK to add your dashboard');
+  }
+  function paint() {
+    rows.forEach(function (r, i) { r.classList.toggle('focus', i === rowIdx); });
+    Object.keys(OPTS).forEach(function (k) { $('v-' + k).textContent = OPTS[k].fmt(draft[k]); });
+    actBtns.forEach(function (b, i) { b.classList.toggle('focus', rowIdx === 4 && i === actIdx); });
+  }
+  function step(key, dir) {
+    var o = OPTS[key], i = o.vals.indexOf(draft[key]);
+    if (i < 0) i = 0;
+    draft[key] = o.vals[(i + dir + o.vals.length) % o.vals.length];
+    paint();
+  }
+  function editUrl() {
+    rowIdx = 0; paint(); urlInput.focus();
+    try { var n = urlInput.value.length; urlInput.setSelectionRange(n, n); } catch (e) {}
+  }
+  function saveSettings() {
+    draft.url = normalize(urlInput.value);
+    var urlChanged = draft.url !== cfg.url, scaleChanged = draft.scale !== cfg.scale;
+    cfg = draft; saveCfg();
+    closeSettings(); keepAwake();
+    if (urlChanged) { failCount = 0; load(); }
+    else if (scaleChanged && current) applyScale(current);
+    toast('Saved');
+  }
+
+  // ---------- remote keys ----------
+  function onSettingsKey(e, k) {
+    if (document.activeElement === urlInput) {
+      // Let the on-screen keyboard handle typing; OK / Down / Back leave the field
+      if (k === K.OK || k === K.DOWN) { e.preventDefault(); urlInput.blur(); rowIdx = 1; paint(); }
+      else if (k === K.BACK) { e.preventDefault(); urlInput.blur(); paint(); }
+      return;
+    }
+    e.preventDefault();
+    var key = rows[rowIdx].getAttribute('data-key');
+    if (k === K.UP) rowIdx = Math.max(0, rowIdx - 1);
+    else if (k === K.DOWN) rowIdx = Math.min(rows.length - 1, rowIdx + 1);
+    else if (k === K.LEFT || k === K.RIGHT) {
+      var d = k === K.LEFT ? -1 : 1;
+      if (rowIdx === 4) actIdx = Math.max(0, Math.min(1, actIdx + d));
+      else if (key) { step(key, d); return; }
+    }
+    else if (k === K.OK) {
+      if (rowIdx === 0) { editUrl(); return; }
+      if (rowIdx === 4) { if (actBtns[actIdx].getAttribute('data-act') === 'save') saveSettings(); else closeSettings(); return; }
+      step(key, 1); return;
+    }
+    else if (k === K.BACK) { closeSettings(); return; }
+    paint();
+  }
+
+  function onBarKey(e, k) {
+    e.preventDefault();
+    if (k === K.OK) { barAction(barBtns[barIdx].getAttribute('data-act')); return; }
+    if (k === K.BACK || k === K.DOWN) { closeBar(); return; }
+    if (k === K.RED) { openSettings(); return; }
+    if (k === K.GREEN) { barAction('reload'); return; }
+    if (k === K.LEFT) barIdx = Math.max(0, barIdx - 1);
+    if (k === K.RIGHT) barIdx = Math.min(barBtns.length - 1, barIdx + 1);
+    paintBar(); armBar();
+  }
+
+  var primed = false;
+  document.addEventListener('keydown', function (e) {
+    var k = e.keyCode;
+    if (k === K.ESC || (k === 8 && document.activeElement !== urlInput)) k = K.BACK;
+    if (!primed) { primed = true; keepAwake(); }
+    if (mode === 'settings') return onSettingsKey(e, k);
+    if (mode === 'bar') return onBarKey(e, k);
+    if (k === K.OK) { e.preventDefault(); if (cfg.url) openBar(); else openSettings(); }
+    else if (k === K.RED) { e.preventDefault(); openSettings(); }
+    else if (k === K.GREEN) { e.preventDefault(); toast('Reloading'); load(); }
+  }, true);
+
+  // ---------- Magic Remote pointer ----------
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('.btn'); if (b) { e.stopPropagation(); barAction(b.getAttribute('data-act')); }
+  });
+  settings.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var b = e.target.closest('.btn');
+    if (b) { if (b.getAttribute('data-act') === 'save') saveSettings(); else closeSettings(); return; }
+    var r = e.target.closest('.row'); if (!r) return;
+    var i = +r.getAttribute('data-i');
+    if (i === 0) { editUrl(); return; }
+    rowIdx = i;
+    var key = r.getAttribute('data-key'); if (key) step(key, 1); else paint();
+  });
+  document.addEventListener('click', function () {
+    if (!primed) { primed = true; keepAwake(); }
+    if (mode === 'main') { if (cfg.url) openBar(); else openSettings(); }
+  });
+  urlInput.addEventListener('blur', function () { if (mode === 'settings') paint(); });
+
+  // Keep remote keys with this page, never inside the dashboard frame
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME') { a.blur(); window.focus(); }
+    }, 0);
+  });
+
+  // ---------- start ----------
+  keepAwake();
+  if (cfg.url) load(); else { showIdle('Press OK to add your dashboard'); openSettings(); }
+})();
+</script>
+</body>
+</html>

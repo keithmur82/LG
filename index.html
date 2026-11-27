@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  LG TV dashboard. Loaded by the Dashboard app on the TV (webOS 22,
+  Chromium 87), which reloads it every 15 minutes.
+
+  Same design language as the wall panel ("Mission Control at
+  Midnight"), scaled for a 1080p screen across a room:
+    - sizes are in rem, and 1rem is 1/54 of the screen height, so the
+      layout fills the TV whatever the app's Size setting is
+    - no blur and no 3D animation: the TV's GPU is a lot weaker than
+      an iPad's, and nothing here is touched, so nothing needs to move
+    - nothing newer than Chromium 87 (no aspect-ratio, :is, :has, at())
+-->
+<style>
+:root{
+  --bg:#0B0912;
+  --card:rgba(23,18,36,.80);
+  --line:rgba(255,255,255,.07);
+  --paper:#E9E6F2; --paper-dim:#8B85A6;
+  --cyan:#22D3EE; --magenta:#F472B6; --green:#34D399;
+  --amber:#FBBF24; --violet:#A78BFA;
+  --accent:var(--cyan);
+  --mono:"IBM Plex Mono", ui-monospace, monospace;
+  --sans:"Archivo", system-ui, sans-serif;
+}
+*{ box-sizing:border-box; }
+html{ font-size:calc(100vh / 54); }          /* 20px on a 1080p screen */
+html,body{ height:100%; margin:0; overflow:hidden; }
+body{
+  background:
+    radial-gradient(60vw 62vh at 82% 6%,  rgba(124,58,237,.26), transparent 62%),
+    radial-gradient(50vw 58vh at 6% 96%,  rgba(236,72,153,.15), transparent 62%),
+    radial-gradient(40vw 46vh at 50% 55%, rgba(34,211,238,.06), transparent 65%),
+    var(--bg);
+  color:var(--paper);
+  font-family:var(--sans); font-variation-settings:"wdth" 100;
+  cursor:none;
+}
+
+#wall{
+  height:100%; padding:2rem;
+  display:grid; gap:1.2rem;
+  grid-template-columns:1fr 1fr 1.12fr;
+  grid-template-rows:1.7fr 1fr;
+  grid-template-areas:"now mbta nasa" "news news nasa";
+}
+
+/* ── Shared ─────────────────────────────────────────────────── */
+.card{
+  position:relative; min-height:0; min-width:0; overflow:hidden;
+  background:var(--card); border:1px solid var(--line); border-radius:.9rem;
+  padding:1.1rem 1.3rem 1.2rem;
+  display:flex; flex-direction:column;
+}
+/* The lit hairline along the top, in the card's own colour */
+.card::after{
+  content:''; position:absolute; top:0; left:1rem; right:1rem; height:1px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:.5;
+}
+.eyebrow{
+  font-family:var(--mono); font-size:.8rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--paper-dim); display:flex; align-items:center; gap:.6rem; min-height:1.3rem;
+  white-space:nowrap;
+}
+.eyebrow .logo{ width:1.3rem; height:1.3rem; flex:0 0 auto; background:center/contain no-repeat; }
+.eyebrow .right{ margin-left:auto; }
+.pill{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  padding:.2rem .55rem; border-radius:999px; white-space:nowrap;
+  color:var(--paper-dim); background:rgba(255,255,255,.05); border:1px solid var(--line);
+}
+.pill.ok  { color:var(--green);   background:rgba(52,211,153,.13);  border-color:rgba(52,211,153,.30); }
+.pill.hot { color:var(--magenta); background:rgba(244,114,182,.13); border-color:rgba(244,114,182,.32); }
+.pill.cool{ color:var(--cyan);    background:rgba(34,211,238,.12);  border-color:rgba(34,211,238,.30); }
+.pill.warm{ color:var(--amber);   background:rgba(251,191,36,.12);  border-color:rgba(251,191,36,.30); }
+.num{ font-variant-numeric:tabular-nums; font-variation-settings:"wdth" 112; }
+.dim{ color:var(--paper-dim); }
+.empty{ color:var(--paper-dim); font-size:1.1rem; margin-top:.6rem; }
+.meter{ height:.25rem; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+.meter > i{ display:block; height:100%; border-radius:99px; background:var(--accent);
+  box-shadow:0 0 .5rem var(--accent); transition:width .6s ease; }
+
+/* ── Now: clock + weather ───────────────────────────────────── */
+#now{ grid-area:now; display:flex; flex-direction:column; gap:1.2rem; min-height:0; }
+#clock-block{ padding:0 .3rem; }
+#clock{
+  font-size:7.6rem; line-height:.9; font-weight:400; letter-spacing:-.01em;
+  font-variation-settings:"wdth" 74; font-variant-numeric:tabular-nums;
+}
+#clock .mer{ font-size:2rem; font-variation-settings:"wdth" 100; color:var(--paper-dim); margin-left:.6rem; letter-spacing:.04em; }
+#date{ font-size:1.6rem; font-weight:600; font-variation-settings:"wdth" 108; margin-top:.5rem; }
+#chips{ display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.7rem; }
+.chip{
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--paper-dim); background:rgba(255,255,255,.045); border-radius:999px; padding:.3rem .7rem;
+}
+.chip b{ font-weight:500; color:var(--c, var(--paper)); margin-right:.4rem; }
+
+#wx{ --accent:var(--magenta); flex:1 1 auto; }
+#wx-now{ display:flex; align-items:center; gap:1rem; margin-top:.5rem; }
+#wx-now svg{ width:4rem; height:4rem; color:var(--accent); filter:drop-shadow(0 0 .5rem rgba(244,114,182,.35)); flex:0 0 auto; }
+#wx-temp{ font-size:4.6rem; font-weight:700; line-height:1; }
+#wx-sky{ font-size:1.45rem; font-weight:600; font-variation-settings:"wdth" 108; }
+#wx-line{ font-family:var(--mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim); margin-top:.35rem; }
+#wx-days{
+  display:grid; grid-template-columns:repeat(5, 1fr); gap:.5rem;
+  margin-top:auto; padding-top:.8rem; border-top:1px solid var(--line);
+}
+.day{ text-align:center; }
+.day .d{ font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--paper-dim); }
+.day svg{ width:2rem; height:2rem; margin:.3rem auto .15rem; display:block; color:var(--paper); }
+.day .t{ font-size:1.25rem; font-weight:700; }
+.day .t span{ color:var(--paper-dim); font-weight:500; }
+.day .p{ font-family:var(--mono); font-size:.68rem; color:var(--cyan); letter-spacing:.06em; min-height:1rem; }
+
+/* ── MBTA ───────────────────────────────────────────────────── */
+#mbta{ grid-area:mbta; --accent:var(--cyan); gap:1rem; }
+#mbta .logo{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.9' fill='%23FFFFFF'/%3E%3Cpath fill='%23000000' d='M6.6 7.05H17.4V10.35H13.65V19H10.35V10.35H6.6Z'/%3E%3C/svg%3E"); }
+.leg{ display:flex; flex-direction:column; gap:.45rem; }
+.leg-head{ display:flex; align-items:center; gap:.6rem; min-width:0; }
+.leg-head .mode{ width:1.6rem; height:1.6rem; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23FFC72C'/%3E%3Cpath fill='%231C1E21' d='M5.9 9.4Q5.9 4.5 12 4.5T18.1 9.4V18.9H5.9Z'/%3E%3Crect x='7.3' y='18.4' width='2.2' height='2.6' rx='.6' fill='%231C1E21'/%3E%3Crect x='14.5' y='18.4' width='2.2' height='2.6' rx='.6' fill='%231C1E21'/%3E%3Crect x='9.05' y='6.05' width='5.9' height='1.25' rx='.62' fill='%23FFC72C'/%3E%3Cpath fill='%23FFC72C' d='M8.4 8.5h7.2a1 1 0 0 1 1 .9l.35 3.1a.8.8 0 0 1-.8.9H7.85a.8.8 0 0 1-.8-.9l.35-3.1a1 1 0 0 1 1-.9z'/%3E%3Ccircle cx='9.3' cy='15.6' r='1.2' fill='%23FFC72C'/%3E%3Ccircle cx='14.7' cy='15.6' r='1.2' fill='%23FFC72C'/%3E%3C/svg%3E") center/contain no-repeat; flex:0 0 auto; }
+.badge{
+  font-family:var(--mono); font-weight:500; font-size:.9rem; letter-spacing:.06em;
+  padding:.15rem .6rem; border-radius:.35rem; color:#fff; background:var(--bg-c, #555); white-space:nowrap;
+}
+.badge.ink{ color:#1C1E21; }
+.line-art{ height:1.6rem; width:auto; display:block; }
+.leg-to{ font-size:1.15rem; color:var(--paper-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.times{ font-size:3.3rem; font-weight:700; line-height:1; white-space:nowrap; }
+.times .sched{ color:var(--paper-dim); }
+.times .sep{ color:var(--paper-dim); font-weight:500; }
+.times .unit{ font-family:var(--mono); font-size:.9rem; font-weight:400; letter-spacing:.12em; color:var(--paper-dim); margin-left:.5rem; text-transform:uppercase; }
+#alerts{ margin-top:auto; border-top:1px solid var(--line); padding-top:.8rem; display:flex; flex-direction:column; gap:.6rem; min-height:0; }
+.alert{ display:flex; align-items:flex-start; gap:.6rem; font-size:1.05rem; line-height:1.3; }
+.alert .badge{ font-size:.72rem; margin-top:.15rem; }
+.alert .txt{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.alert.mine .txt{ color:var(--paper); }
+.alert:not(.mine) .txt{ color:#C9C4DA; }
+
+/* ── NASA ───────────────────────────────────────────────────── */
+#nasa{ grid-area:nasa; --accent:var(--violet); gap:1rem; }
+#nasa .logo{ background-image:url("data:image/png;base64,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"); width:1.7rem; }
+#apod{
+  position:relative; flex:1 1 auto; min-height:0; border-radius:.6rem; overflow:hidden;
+  background:#120F1D center/cover no-repeat;
+}
+#apod-cap{
+  position:absolute; left:0; right:0; bottom:0; padding:3rem 1.1rem .9rem;
+  background:linear-gradient(transparent, rgba(11,9,18,.88));
+}
+#apod-title{ font-size:1.5rem; line-height:1.2; font-weight:700; font-variation-settings:"wdth" 108; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+#apod-credit{ font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); margin-top:.3rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#sky{ display:flex; gap:1.3rem; align-items:center; flex:0 0 auto; }
+#epic{
+  width:11rem; height:11rem; border-radius:50%; flex:0 0 auto;
+  background:#0d1020 center/112% no-repeat;
+  box-shadow:0 0 2rem rgba(120,150,255,.25);
+}
+#sky-stats{ display:flex; flex-direction:column; gap:.55rem; min-width:0; flex:1 1 auto; }
+.stat-big{ font-size:3.2rem; font-weight:700; line-height:1; color:var(--paper); }
+.stat-big small{ font-family:var(--mono); font-size:.8rem; font-weight:400; letter-spacing:.12em; text-transform:uppercase; color:var(--paper-dim); margin-left:.6rem; }
+.stat-line{ font-size:1.05rem; color:#C9C4DA; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.stat-line b{ color:var(--paper); font-weight:600; }
+.stat-note{ font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); }
+
+/* ── Headlines ──────────────────────────────────────────────── */
+#news{ grid-area:news; --accent:var(--amber); }
+#news-list{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-evenly; margin-top:.3rem; transition:opacity .5s ease; }
+#news-list.fade{ opacity:0; }
+.story{ display:flex; align-items:center; gap:1rem; padding:.55rem 0; border-bottom:1px solid var(--line); min-width:0; }
+.story:last-child{ border-bottom:0; }
+.story .src{ flex:0 0 8.4rem; }
+.story .src .pill{ display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; vertical-align:middle; }
+.story .ttl{ flex:1 1 auto; font-size:1.35rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.story .age{ flex:0 0 auto; font-family:var(--mono); font-size:.8rem; color:var(--paper-dim); letter-spacing:.06em; }
+#news-dots{ display:flex; gap:.4rem; }
+#news-dots i{ width:.45rem; height:.45rem; border-radius:50%; background:rgba(255,255,255,.15); }
+#news-dots i.on{ background:var(--amber); box-shadow:0 0 .4rem var(--amber); }
+</style>
+</head>
+<body>
+<div id="wall">
+
+  <section id="now">
+    <div id="clock-block">
+      <div id="clock">--:--</div>
+      <div id="date">&nbsp;</div>
+      <div id="chips"></div>
+    </div>
+    <div class="card" id="wx">
+      <div class="eyebrow"><span id="wx-place">Weather</span><span class="right" id="wx-flag"></span></div>
+      <div id="wx-now">
+        <span id="wx-icon"></span>
+        <div id="wx-temp" class="num" style="flex:0 0 auto">—</div>
+        <div style="min-width:0; flex:1 1 auto">
+          <div id="wx-sky">Checking the sky</div>
+          <div id="wx-line"></div>
+        </div>
+      </div>
+      <div id="wx-days"></div>
+    </div>
+  </section>
+
+  <section class="card" id="mbta">
+    <div class="eyebrow"><span class="logo"></span>MBTA<span class="right" id="mbta-flag"></span></div>
+    <div id="legs"></div>
+    <div id="alerts"></div>
+  </section>
+
+  <section class="card" id="nasa">
+    <div class="eyebrow"><span class="logo"></span>NASA<span class="right" id="apod-date"></span></div>
+    <div id="apod">
+      <div id="apod-cap"><div id="apod-title">Picture of the day</div><div id="apod-credit"></div></div>
+    </div>
+    <div id="sky">
+      <div id="epic"></div>
+      <div id="sky-stats"></div>
+    </div>
+  </section>
+
+  <section class="card" id="news">
+    <div class="eyebrow">Headlines<span class="right" id="news-dots"></span></div>
+    <div id="news-list"></div>
+  </section>
+
+</div>
+
+<script>
+'use strict';
+
+/* ── Settings ──────────────────────────────────────────────── */
+var LOCATION = { name:'Somerville', lat:42.3876, lon:-71.0995 };
+
+/* The commute, one leg per row: the 83 to Central, then the Red Line
+   south from there (direction 0 = Ashmont/Braintree). Same as the
+   wall panel. No API key: the MBTA allows 20 requests a minute
+   without one, and this asks for about 8. */
+var MBTA_LEGS = [
+  { stop:'2435', route:'83', label:'83', bus:true, toward:'Central Square', dir:null },
+  { stop:'place-cntsq', route:'Red', label:'Red Line', bus:false, toward:'', dir:0 }
+];
+var MBTA_COUNT = 3;
+var MBTA_SOON = 30;                       // minutes; the meter's full scale
+var MBTA_ALERT_TYPES = '0,1';             // light rail + subway, wholesale
+var MBTA_ALERT_EXTRA = 'CR-Kingston';     // plus these, by route id
+var MBTA_ALERT_EFFECTS = ['DELAY','SIGNIFICANT_DELAYS','SUSPENSION','NO_SERVICE','SHUTTLE','CANCELLATION'];
+var MBTA_ALERT_SHOW = 3;
+
+/* DEMO_KEY allows 50 requests a day from this TV's address; everything
+   is cached for 6 hours, so the page uses about 16. A free key from
+   api.nasa.gov lifts the limit if it's ever hit. */
+var NASA_KEY = 'DEMO_KEY';
+var NASA_CACHE_MS = 6 * 60 * 60 * 1000;
+var NASA_KP_MIN = 5;
+
+var NEWS_URL = 'data/headlines.json';     // written by .github/workflows/headlines.yml
+var NEWS_PER_PAGE = 5;
+var NEWS_PAGES = 3;
+var NEWS_PAGE_MS = 20 * 1000;
+
+/* ── Helpers ───────────────────────────────────────────────── */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function clockTime(ms){ return new Date(ms).toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' }); }
+function ago(ms){
+  var m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if(m < 60) return m + 'm';
+  var h = Math.round(m / 60);
+  return h < 48 ? h + 'h' : Math.round(h / 24) + 'd';
+}
+function getJSON(url, opts){
+  return fetch(url, opts).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+function cacheGet(key, maxAge){
+  try{
+    var v = JSON.parse(localStorage.getItem('tv.' + key) || 'null');
+    if(v && Date.now() - v.at < maxAge) return v.data;
+  }catch(e){}
+  return null;
+}
+function cacheSet(key, data){
+  try{ localStorage.setItem('tv.' + key, JSON.stringify({ at:Date.now(), data:data })); }catch(e){}
+}
+function meter(f){ f = Math.max(0, Math.min(1, f)); return '<div class="meter"><i style="width:' + (f * 100).toFixed(1) + '%"></i></div>'; }
+
+/* ── Clock ─────────────────────────────────────────────────── */
+function moonPhase(when){
+  var SYNODIC = 29.530588853;
+  var frac = ((when - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / SYNODIC) % 1;
+  if(frac < 0) frac += 1;
+  var names = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
+  return { illum:(1 - Math.cos(2 * Math.PI * frac)) / 2, name:names[Math.floor(((frac + 1/16) % 1) * 8) % 8],
+           toFull:((0.5 - frac + 1) % 1) * SYNODIC };
+}
+var wx = null;
+function tick(){
+  var d = new Date(), h = d.getHours(), mer = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  $('clock').innerHTML = h + ':' + pad(d.getMinutes()) + '<span class="mer">' + mer + '</span>';
+  $('date').textContent = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+}
+function paintChips(){
+  var chips = [], moon = moonPhase(Date.now());
+  if(wx && wx.sunrise) chips.push(['Rise', clockTime(wx.sunrise), 'var(--amber)']);
+  if(wx && wx.sunset)  chips.push(['Set',  clockTime(wx.sunset),  'var(--magenta)']);
+  chips.push(['Moon', moon.name + ' ' + Math.round(moon.illum * 100) + '%', 'var(--violet)']);
+  $('chips').innerHTML = chips.map(function(c){
+    return '<span class="chip" style="--c:' + c[2] + '"><b>' + esc(c[0]) + '</b>' + esc(c[1]) + '</span>';
+  }).join('');
+}
+
+/* ── Weather (Open-Meteo, no key) ──────────────────────────── */
+var SKY = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',
+  51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',
+  61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',
+  71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',
+  82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',
+  96:'Thunderstorms with hail',99:'Thunderstorms with hail'};
+var CLOUD = 'M7 15h10a3.6 3.6 0 0 0 .5-7.15A5 5 0 0 0 7.6 6.6 4.1 4.1 0 0 0 7 15z';
+var ICONS = {
+  sun:   '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  moon:  '<path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.3 6.3 0 0 0 10.1 10.1z"/>',
+  part:  '<circle cx="8.5" cy="8" r="3"/><path d="M8.5 2.6v1.3M3.1 8h1.3M4.7 4.2l.9.9M12.3 4.2l-.9.9"/><path d="M9 20h8.5a3.4 3.4 0 0 0 .4-6.8A4.6 4.6 0 0 0 9.5 12a3.9 3.9 0 0 0-.5 8z"/>',
+  cloud: '<path d="M7 19h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.2 10.1 4.5 4.5 0 0 0 7 19z"/>',
+  fog:   '<path d="' + CLOUD + '"/><path d="M5 18.5h14M7 21.5h10"/>',
+  drizzle:'<path d="' + CLOUD + '"/><path d="M8.5 18.5v.01M12 19.5v.01M15.5 18.5v.01M10 21.5v.01M14 21.5v.01"/>',
+  rain:  '<path d="' + CLOUD + '"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/>',
+  snow:  '<path d="' + CLOUD + '"/><path d="M8.5 18.5v.01M12 18v.01M15.5 18.5v.01M10.2 21v.01M13.8 21v.01"/>',
+  storm: '<path d="' + CLOUD + '"/><path d="M12.5 15.5l-2 3.2h3l-2 3.3"/>'
+};
+function iconKey(code, isDay){
+  if(code <= 1) return isDay === false ? 'moon' : 'sun';
+  if(code === 2) return 'part';
+  if(code === 3) return 'cloud';
+  if(code === 45 || code === 48) return 'fog';
+  if(code >= 51 && code <= 57) return 'drizzle';
+  if((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+  if((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+  if(code >= 95) return 'storm';
+  return 'cloud';
+}
+function icon(key){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICONS[key] + '</svg>';
+}
+function fetchWeather(){
+  var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + LOCATION.lat + '&longitude=' + LOCATION.lon
+    + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day'
+    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset'
+    + '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&timeformat=unixtime&forecast_days=6';
+  return getJSON(u).then(function(d){
+    var c = d.current, dl = d.daily;
+    wx = { sunrise:dl.sunrise[0] * 1000, sunset:dl.sunset[0] * 1000 };
+    $('wx-place').textContent = LOCATION.name;
+    $('wx-icon').innerHTML = icon(iconKey(c.weather_code, !!c.is_day));
+    $('wx-temp').textContent = Math.round(c.temperature_2m) + '°';
+    $('wx-sky').textContent = SKY[c.weather_code] || '—';
+    $('wx-line').textContent = 'H ' + Math.round(dl.temperature_2m_max[0]) + '°  L ' + Math.round(dl.temperature_2m_min[0])
+      + '°  Feels ' + Math.round(c.apparent_temperature) + '°  Wind ' + Math.round(c.wind_speed_10m);
+    var days = '';
+    for(var i = 1; i < Math.min(6, dl.time.length); i++){
+      var name = new Date(dl.time[i] * 1000 + 12 * 3600e3).toLocaleDateString('en-US', { weekday:'short', timeZone:'America/New_York' });
+      var p = dl.precipitation_probability_max[i];
+      days += '<div class="day"><div class="d">' + esc(name) + '</div>' + icon(iconKey(dl.weather_code[i], true))
+        + '<div class="t num">' + Math.round(dl.temperature_2m_max[i]) + '° <span>' + Math.round(dl.temperature_2m_min[i]) + '°</span></div>'
+        + '<div class="p">' + (p >= 20 ? p + '%' : '') + '</div></div>';
+    }
+    $('wx-days').innerHTML = days;
+    $('wx-flag').innerHTML = '';
+    paintChips();
+  }).catch(function(){
+    $('wx-flag').innerHTML = '<span class="pill hot">Offline</span>';
+    if(!wx) $('wx-sky').textContent = 'Weather unavailable';
+  });
+}
+
+/* ── MBTA ──────────────────────────────────────────────────── */
+var LINES = { Red:'#DA291C', Mattapan:'#DA291C', Orange:'#ED8B00', Blue:'#003DA5', Green:'#00843D' };
+var RED_ART = 'data:image/png;base64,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';
+var legState = MBTA_LEGS.map(function(){ return { rows:null, all:null }; });
+var mbtaAlerts = null;
+
+function badgeFor(ids){
+  for(var i = 0; i < ids.length; i++){
+    var id = ids[i];
+    if(LINES[id]) return { label:id === 'Mattapan' ? 'Mattapan' : id + ' Line', color:LINES[id] };
+    if(/^Green-/.test(id)) return { label:'Green ' + id.slice(6), color:LINES.Green };
+    if(/^CR-/.test(id)) return { label:'Commuter Rail', color:'#80276C' };
+    if(/^(SL|74[1-9]|751)/.test(id)) return { label:'Silver Line', color:'#7C878E' };
+    if(/^\d+$/.test(id)) return { label:id, color:'#FFC72C', ink:true };
+  }
+  return null;
+}
+function badgeHTML(b){
+  return b ? '<span class="badge' + (b.ink ? ' ink' : '') + '" style="--bg-c:' + b.color + '">' + esc(b.label) + '</span>' : '';
+}
+function mbtaURL(path, params){
+  var q = [];
+  for(var k in params) if(params[k] !== null && params[k] !== '') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+  return 'https://api-v3.mbta.com/' + path + '?' + q.join('&');
+}
+function rowsFrom(d, scheduled){
+  var routes = {}, out = [], now = Date.now();
+  (d.included || []).forEach(function(inc){ if(inc.type === 'route') routes[inc.id] = inc.attributes || {}; });
+  (d.data || []).forEach(function(p){
+    var a = p.attributes || {};
+    if(a.schedule_relationship === 'CANCELLED' || a.schedule_relationship === 'SKIPPED' || a.pickup_type === 1) return;
+    var t = a.departure_time || a.arrival_time;
+    if(!t) return;
+    var mins = Math.round((new Date(t).getTime() - now) / 60000);
+    if(!isFinite(mins) || mins < 0) return;
+    var rel = p.relationships || {};
+    var rid = rel.route && rel.route.data && rel.route.data.id;
+    var r = routes[rid] || {};
+    out.push({ mins:mins, to:(r.direction_destinations || [])[a.direction_id] || '',
+               trip:(rel.trip && rel.trip.data && rel.trip.data.id) || '', scheduled:scheduled });
+  });
+  return out.sort(function(x, y){ return x.mins - y.mins; });
+}
+function toward(leg, rows){
+  var want = (leg.toward || '').toLowerCase();
+  return want ? rows.filter(function(r){ return r.to.toLowerCase().indexOf(want) >= 0; }) : rows;
+}
+function serviceMinTime(){   // GTFS days run past midnight: 12:30am is 24:30
+  var d = new Date(), h = d.getHours();
+  if(h < 3) h += 24;
+  return pad(h) + ':' + pad(d.getMinutes());
+}
+function fetchLeg(leg, st){
+  var base = { 'filter[stop]':leg.stop, 'filter[route]':leg.route, include:'route',
+               'filter[direction_id]':(leg.dir === 0 || leg.dir === 1) ? String(leg.dir) : null };
+  return getJSON(mbtaURL('predictions', Object.assign({ sort:'departure_time', 'page[limit]':'15' }, base)))
+    .then(function(d){
+      st.all = rowsFrom(d, false);
+      st.rows = toward(leg, st.all);
+      if(st.rows.length >= MBTA_COUNT) return;
+      /* Buses stop being tracked long before they stop running: top up from the timetable. */
+      return getJSON(mbtaURL('schedules', Object.assign({ sort:'departure_time', 'page[limit]':'10',
+                                                          'filter[min_time]':serviceMinTime() }, base)))
+        .then(function(s){
+          var seen = {};
+          st.all.forEach(function(x){ if(x.trip) seen[x.trip] = 1; });
+          st.all = st.all.concat(rowsFrom(s, true).filter(function(x){ return !x.trip || !seen[x.trip]; }))
+                         .sort(function(x, y){ return x.mins - y.mins; });
+          st.rows = toward(leg, st.all);
+        }).catch(function(){});
+    })
+    .catch(function(){ st.rows = null; st.all = null; });
+}
+function fetchMbta(){
+  return Promise.all(MBTA_LEGS.map(function(leg, i){ return fetchLeg(leg, legState[i]); })).then(paintMbta);
+}
+function fetchAlerts(){
+  function q(extra){
+    return getJSON(mbtaURL('alerts', Object.assign({ 'filter[datetime]':'NOW', sort:'-severity', 'page[limit]':'30' }, extra)))
+      .then(function(d){ return d.data || []; });
+  }
+  var named = MBTA_LEGS.map(function(l){ return l.route; }).concat(MBTA_ALERT_EXTRA ? [MBTA_ALERT_EXTRA] : []).join(',');
+  return Promise.all([q({ 'filter[route_type]':MBTA_ALERT_TYPES }), q({ 'filter[route]':named })]).then(function(rounds){
+    var byId = {}, list = [], seenText = {};
+    rounds.forEach(function(r){ r.forEach(function(a){ byId[a.id] = a; }); });
+    Object.keys(byId).forEach(function(id){
+      var at = byId[id].attributes || {};
+      var eff = String(at.effect || '').toUpperCase();
+      if(MBTA_ALERT_EFFECTS.indexOf(eff) < 0) return;
+      var text = String(at.short_header || at.header || '').replace(/\s+/g, ' ').trim();
+      if(!text || seenText[text]) return;
+      seenText[text] = 1;
+      var routes = (at.informed_entity || []).map(function(e){ return e && e.route; }).filter(Boolean);
+      var mine = MBTA_LEGS.some(function(l){ return routes.indexOf(l.route) >= 0; });
+      list.push({ text:text, badge:badgeFor(routes), mine:mine, sev:Number(at.severity) || 0 });
+    });
+    list.sort(function(x, y){ return (y.mine - x.mine) || (y.sev - x.sev); });
+    mbtaAlerts = list;
+    paintMbta();
+  }).catch(function(){});   // keep whatever was showing
+}
+function legHTML(leg, st){
+  var head = '<div class="leg-head">'
+    + (leg.bus ? '<span class="mode"></span>' + badgeHTML(badgeFor([leg.route]))
+               : (leg.route === 'Red' ? '<img class="line-art" src="' + RED_ART + '" alt="Red Line">' : badgeHTML(badgeFor([leg.route]))));
+  if(!st.rows) return '<div class="leg">' + head + '</div><div class="empty">Unavailable</div></div>';
+  if(!st.rows.length) return '<div class="leg">' + head + '</div><div class="empty">Nothing running</div></div>';
+  var rows = st.rows.slice(0, MBTA_COUNT);
+  var dests = [];
+  rows.forEach(function(r){ var t = String(r.to).split(',')[0].trim(); if(t && dests.indexOf(t) < 0) dests.push(t); });
+  head += '<span class="leg-to">to ' + esc(dests.join(' · ')) + '</span></div>';
+  var times = rows.map(function(r){
+    var t = r.mins <= 0 ? 'Now' : String(r.mins);
+    return r.scheduled ? '<span class="sched">' + t + '</span>' : t;
+  }).join('<span class="sep">, </span>');
+  return '<div class="leg">' + head + '<div class="times num">' + times + '<span class="unit">min</span></div>'
+    + meter(1 - rows[0].mins / MBTA_SOON) + '</div>';
+}
+function paintMbta(){
+  $('legs').innerHTML = MBTA_LEGS.map(function(leg, i){ return legHTML(leg, legState[i]); }).join('<div style="height:.4rem"></div>');
+  var live = legState.some(function(st){ return st.rows && st.rows.slice(0, MBTA_COUNT).some(function(r){ return !r.scheduled; }); });
+  var any = legState.some(function(st){ return st.rows && st.rows.length; });
+  $('mbta-flag').innerHTML = any ? (live ? '<span class="pill cool">Live</span>' : '<span class="pill">Timetable</span>')
+                                 : '<span class="pill hot">Offline</span>';
+  if(mbtaAlerts === null){ $('alerts').innerHTML = ''; return; }
+  $('alerts').innerHTML = mbtaAlerts.length
+    ? mbtaAlerts.slice(0, MBTA_ALERT_SHOW).map(function(a){
+        return '<div class="alert' + (a.mine ? ' mine' : '') + '">' + badgeHTML(a.badge) + '<span class="txt">' + esc(a.text) + '</span></div>';
+      }).join('') + (mbtaAlerts.length > MBTA_ALERT_SHOW ? '<div class="stat-note">+' + (mbtaAlerts.length - MBTA_ALERT_SHOW) + ' more alerts</div>' : '')
+    : '<div class="stat-note"><span class="pill ok">Good service</span></div>';
+}
+
+/* ── NASA ──────────────────────────────────────────────────── */
+function nasa(path, params){
+  var q = ['api_key=' + encodeURIComponent(NASA_KEY)];
+  for(var k in (params || {})) q.push(k + '=' + encodeURIComponent(params[k]));
+  return 'https://api.nasa.gov' + path + '?' + q.join('&');
+}
+/* Cached per day / per 6 hours, so the TV's reloads cost nothing. A
+   failure falls back to the last good copy, however old, labelled. */
+function cachedFetch(key, maxAge, url, shape){
+  var hit = cacheGet(key, maxAge);
+  if(hit) return Promise.resolve(hit);
+  return getJSON(url).then(function(d){ var v = shape(d); cacheSet(key, v); return v; })
+    .catch(function(){ return cacheGet(key, 7 * 864e5); });
+}
+var apod = null, epic = null, neo = null, storms = null;
+function fetchNasa(){
+  var today = dayKey();
+  return Promise.all([
+    cachedFetch('apod.' + today, NASA_CACHE_MS, nasa('/planetary/apod', { thumbs:'true' }), function(d){
+      var img = d.media_type === 'image' ? (d.url || d.hdurl) : d.thumbnail_url;
+      return { img:img || '', title:d.title || '', credit:(d.copyright || '').replace(/\s+/g, ' ').trim(), date:d.date || '' };
+    }).then(function(v){ apod = v; }),
+    cachedFetch('epic', NASA_CACHE_MS, nasa('/EPIC/api/natural'), function(d){
+      var f = d && d.length ? d[d.length - 1] : null;
+      if(!f) return null;
+      var p = f.date.slice(0, 10).split('-');
+      return { img:'https://epic.gsfc.nasa.gov/archive/natural/' + p[0] + '/' + p[1] + '/' + p[2] + '/jpg/' + f.image + '.jpg',
+               fallback:nasa('/EPIC/archive/natural/' + p[0] + '/' + p[1] + '/' + p[2] + '/jpg/' + f.image + '.jpg'),
+               at:Date.parse(f.date.replace(' ', 'T') + 'Z') || 0 };
+    }).then(function(v){ epic = v; }),
+    cachedFetch('neo.' + today, NASA_CACHE_MS, nasa('/neo/rest/v1/feed', { start_date:today, end_date:today }), function(d){
+      var list = (d.near_earth_objects || {})[today] || [], closest = null, hazardous = 0;
+      list.forEach(function(o){
+        if(o.is_potentially_hazardous_asteroid) hazardous++;
+        (o.close_approach_data || []).forEach(function(c){
+          var ld = parseFloat((c.miss_distance || {}).lunar);
+          if(isFinite(ld) && (!closest || ld < closest.ld)) closest = { ld:ld, name:String(o.name || '').replace(/[()]/g, '') };
+        });
+      });
+      return { count:list.length, closest:closest, hazardous:hazardous, day:today };
+    }).then(function(v){ neo = v; }),
+    cachedFetch('gst', NASA_CACHE_MS, nasa('/DONKI/GST', { startDate:dayKey(new Date(Date.now() - 2 * 864e5)), endDate:today }), function(d){
+      var peak = 0;
+      (Array.isArray(d) ? d : []).forEach(function(g){
+        (g.allKpIndex || []).forEach(function(k){ var v = parseFloat(k.kpIndex); if(isFinite(v) && v > peak) peak = v; });
+      });
+      return { peak:peak };
+    }).then(function(v){ storms = v; })
+  ]).then(paintNasa, paintNasa);
+}
+function paintNasa(){
+  if(apod && apod.img){
+    $('apod').style.backgroundImage = 'url("' + apod.img.replace(/"/g, '%22') + '")';
+    $('apod-title').textContent = apod.title;
+    $('apod-credit').textContent = (apod.credit ? '© ' + apod.credit + ' · ' : '') + 'Astronomy Picture of the Day';
+    $('apod-date').textContent = apod.date ? new Date(apod.date + 'T12:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' }) : '';
+  }else if(apod){
+    $('apod-title').textContent = apod.title || 'No picture today';
+  }
+  if(epic && epic.img){
+    var el = $('epic'), img = new Image();
+    img.onload = function(){ el.style.backgroundImage = 'url("' + epic.img + '")'; };
+    img.onerror = function(){ if(epic.fallback) el.style.backgroundImage = 'url("' + epic.fallback + '")'; };
+    img.src = epic.img;
+  }
+  var h = '';
+  if(neo){
+    h += '<div class="stat-big num">' + neo.count + '<small>asteroids pass today</small></div>';
+    if(neo.closest) h += '<div class="stat-line">Closest: <b>' + neo.closest.ld.toFixed(1) + '×</b> the Moon\'s distance</div>';
+    if(neo.hazardous) h += '<div class="stat-line"><span class="pill warm">' + neo.hazardous + ' potentially hazardous</span></div>';
+  }else{
+    h += '<div class="empty">Space data unavailable</div>';
+  }
+  if(storms && storms.peak >= NASA_KP_MIN){
+    h += '<div class="stat-line"><span class="pill hot">Kp ' + storms.peak.toFixed(1) + '</span> '
+       + (storms.peak >= 7 ? 'Aurora possible here' : 'Geomagnetic storm') + '</div>';
+  }
+  if(epic && epic.at) h += '<div class="stat-note">Earth from 1M miles · ' + ago(epic.at) + ' ago</div>';
+  $('sky-stats').innerHTML = h;
+}
+
+/* ── Headlines ─────────────────────────────────────────────── */
+var newsPages = [], newsPage = 0;
+/* One from each source in turn, newest first, so one busy feed can't
+   fill the card. */
+function interleave(items){
+  var groups = {}, order = [];
+  items.forEach(function(it){
+    if(!groups[it.source]){ groups[it.source] = []; order.push(it.source); }
+    groups[it.source].push(it);
+  });
+  order.sort(function(a, b){ return (groups[b][0].published || 0) - (groups[a][0].published || 0); });
+  var out = [], left = true;
+  while(left && out.length < NEWS_PER_PAGE * NEWS_PAGES){
+    left = false;
+    for(var i = 0; i < order.length && out.length < NEWS_PER_PAGE * NEWS_PAGES; i++){
+      var g = groups[order[i]];
+      if(g.length){ out.push(g.shift()); left = true; }
+    }
+  }
+  return out;
+}
+function fetchNews(){
+  return getJSON(NEWS_URL + '?_=' + Date.now(), { cache:'no-store' }).then(function(d){
+    var items = interleave((d.items || []).filter(function(i){ return i.title; }));
+    newsPages = [];
+    for(var i = 0; i < items.length; i += NEWS_PER_PAGE) newsPages.push(items.slice(i, i + NEWS_PER_PAGE));
+    if(newsPage >= newsPages.length) newsPage = 0;
+    paintNews();
+  }).catch(function(){
+    if(!newsPages.length) $('news-list').innerHTML = '<div class="empty">Headlines unavailable</div>';
+  });
+}
+function paintNews(){
+  var list = $('news-list');
+  if(!newsPages.length){ list.innerHTML = '<div class="empty">Waiting for the first headlines update</div>'; $('news-dots').innerHTML = ''; return; }
+  list.innerHTML = newsPages[newsPage].map(function(s){
+    return '<div class="story"><span class="src"><span class="pill warm">' + esc(s.source) + '</span></span>'
+      + '<span class="ttl">' + esc(s.title) + '</span>'
+      + '<span class="age">' + (s.published ? ago(s.published) : '') + '</span></div>';
+  }).join('');
+  $('news-dots').innerHTML = newsPages.length > 1
+    ? newsPages.map(function(_, i){ return '<i' + (i === newsPage ? ' class="on"' : '') + '></i>'; }).join('') : '';
+}
+function nextNewsPage(){
+  if(newsPages.length < 2) return;
+  var list = $('news-list');
+  list.classList.add('fade');
+  setTimeout(function(){ newsPage = (newsPage + 1) % newsPages.length; paintNews(); list.classList.remove('fade'); }, 500);
+}
+
+/* ── Start ─────────────────────────────────────────────────── */
+tick(); paintChips(); paintMbta(); paintNews();
+setInterval(tick, 1000);
+setInterval(paintChips, 10 * 60 * 1000);
+fetchWeather();  setInterval(fetchWeather, 15 * 60 * 1000);
+fetchMbta();     setInterval(fetchMbta, 30 * 1000);
+fetchAlerts();   setInterval(fetchAlerts, 5 * 60 * 1000);
+fetchNasa();     setInterval(fetchNasa, 60 * 60 * 1000);
+fetchNews();     setInterval(fetchNews, 10 * 60 * 1000);
+setInterval(nextNewsPage, NEWS_PAGE_MS);
+</script>
+</body>
+</html>
