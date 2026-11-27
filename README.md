@@ -20,4 +20,8 @@ Three looks, picked by `THEME_DEFAULT` in `index.html` or by adding `?theme=` to
 address in the TV app: `console` (instrument panel, the default), `terminal`
 (green phosphor screen) and `panel` (matches the wall panel).
 
+Home mode: the page watches the current mode in the Home Supabase project
+(`current_mode`, changed by the `set-mode` function) and shows it as the MODE chip.
+The mode is also set on `<html data-mode="...">` for per-mode layouts.
+
 On the TV: press **OK** for Reload / Settings.

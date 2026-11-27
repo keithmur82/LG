@@ -453,6 +453,15 @@ var NASA_CACHE_MS = 6 * 60 * 60 * 1000;
 var NASA_KP_MIN = 5;
 var APOD_URL = 'data/apod.json';             // written by .github/workflows/headlines.yml
 
+/* Home mode (Home Modes plan, step 7). The TV watches one row in the Home
+   Supabase project; the set-mode function changes it. This key is the
+   project's public, read-only key: the row can be read with it, never
+   written. */
+var MODE_URL = 'https://vtmdwhtzdirlvwdllpot.supabase.co';
+var MODE_KEY = 'sb_publishable_esNe-qHebaet2vhbyPBAyg_E_qHtSuE';
+var MODE_POLL_MS = 10 * 1000;         // while the live connection is down
+var MODE_CHECK_MS = 60 * 1000;        // a slow double-check while it's up
+
 var NEWS_URL = 'data/headlines.json';     // written by .github/workflows/headlines.yml
 var NEWS_PER_PAGE = 5;
 var NEWS_PAGES = 3;
@@ -506,6 +515,7 @@ function tick(){
 }
 function paintChips(){
   var chips = [], moon = moonPhase(Date.now());
+  if(mode) chips.push(['Mode', mode, 'var(--green)']);
   if(wx && wx.sunrise) chips.push(['Rise', clockTime(wx.sunrise), 'var(--amber)']);
   if(wx && wx.sunset)  chips.push(['Set',  clockTime(wx.sunset),  'var(--magenta)']);
   chips.push(['Moon', moon.name + ' ' + Math.round(moon.illum * 100) + '%', 'var(--violet)']);
@@ -851,6 +861,69 @@ function nextNewsPage(){
   setTimeout(function(){ newsPage = (newsPage + 1) % newsPages.length; paintNews(); list.classList.remove('fade'); }, 500);
 }
 
+/* ── Home mode ─────────────────────────────────────────────── */
+/* Live updates come over Supabase Realtime, spoken directly (a WebSocket
+   and a few JSON messages) rather than through supabase-js, which is newer
+   than the TV's browser. If the socket is down the row is polled instead,
+   and a slow poll runs even when it's up, in case an update is missed.
+   The mode lands on <html data-mode="movie"> for the step 8 layouts. */
+var mode = null, modeLive = false, modeSock = null, modeBeat = null, modeRetry = 1000, modeLastPoll = 0;
+function applyMode(name){
+  if(!name || name === mode) return;
+  mode = name;
+  document.documentElement.setAttribute('data-mode', name.toLowerCase());
+  paintChips();
+}
+function pollMode(){
+  modeLastPoll = Date.now();
+  return getJSON(MODE_URL + '/rest/v1/current_mode?select=mode&id=eq.1',
+                 { headers:{ apikey:MODE_KEY }, cache:'no-store' })
+    .then(function(rows){ if(rows && rows[0]) applyMode(rows[0].mode); })
+    .catch(function(){});
+}
+function setLive(on){ if(modeLive !== on){ modeLive = on; paintChips(); } }
+function connectMode(){
+  var ws, ref = 0;
+  try{
+    ws = new WebSocket(MODE_URL.replace(/^http/, 'ws') + '/realtime/v1/websocket?apikey='
+                       + encodeURIComponent(MODE_KEY) + '&vsn=1.0.0');
+  }catch(e){ return retryMode(); }
+  modeSock = ws;
+  function send(msg){ msg.ref = String(++ref); try{ ws.send(JSON.stringify(msg)); }catch(e){} }
+  ws.onopen = function(){
+    send({ topic:'realtime:home-mode', event:'phx_join', payload:{ config:{
+      broadcast:{ self:false }, presence:{ key:'' },
+      postgres_changes:[{ event:'UPDATE', schema:'public', table:'current_mode' }] } } });
+    clearInterval(modeBeat);
+    modeBeat = setInterval(function(){ send({ topic:'phoenix', event:'heartbeat', payload:{} }); }, 25000);
+  };
+  ws.onmessage = function(ev){
+    var m;
+    try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    var p = m.payload || {};
+    if(m.topic === 'realtime:home-mode' && m.event === 'phx_reply'){
+      if(p.status === 'ok'){ modeRetry = 1000; setLive(true); pollMode(); }   // catch up on anything missed
+      else setLive(false);
+    }else if(m.event === 'postgres_changes'){
+      var rec = p.data && p.data.record;
+      if(rec && rec.mode) applyMode(rec.mode);
+    }else if(m.event === 'system' && p.status === 'error'){
+      setLive(false);
+    }else if(m.event === 'phx_error' || m.event === 'phx_close'){
+      try{ ws.close(); }catch(e){}
+    }
+  };
+  ws.onclose = function(){ clearInterval(modeBeat); setLive(false); retryMode(); };
+  ws.onerror = function(){ try{ ws.close(); }catch(e){} };
+}
+function retryMode(){
+  setTimeout(connectMode, modeRetry);
+  modeRetry = Math.min(modeRetry * 2, 60000);
+}
+setInterval(function(){
+  if(Date.now() - modeLastPoll >= (modeLive ? MODE_CHECK_MS : MODE_POLL_MS)) pollMode();
+}, 5000);
+
 /* ── Start ─────────────────────────────────────────────────── */
 tick(); paintChips(); paintMbta(); paintNews();
 setInterval(tick, 1000);
@@ -860,6 +933,7 @@ fetchMbta();     setInterval(fetchMbta, 30 * 1000);
 fetchAlerts();   setInterval(fetchAlerts, 5 * 60 * 1000);
 fetchNasa();     setInterval(fetchNasa, 60 * 60 * 1000);
 fetchNews();     setInterval(fetchNews, 10 * 60 * 1000);
+pollMode();      connectMode();
 setInterval(nextNewsPage, NEWS_PAGE_MS);
 </script>
 </body>
