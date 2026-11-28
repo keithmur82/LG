@@ -467,6 +467,8 @@
       if (r.returnValue === false) t = 'Open at power-on: not running (' + (r.errorText || 'error') + ')';
       else if (r.powerOk === false) t = 'Open at power-on: on, watching for the TV waking (power state not allowed)';
       else t = 'Open at power-on: on' + (r.opens ? ' \u00b7 opened ' + r.opens + '\u00d7' : '');
+      if (r.modeError) t += ' \u00b7 mode check failing (' + r.modeError + ')';
+      else if (r.mode) t += ' \u00b7 mode ' + r.mode;
       if (r.log && r.log.length) t += ' \u00b7 last: ' + r.log[r.log.length - 1];
       $('svc').textContent = t;
     });

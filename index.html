@@ -198,6 +198,40 @@ body{
 #news-dots i{ width:.45rem; height:.45rem; border-radius:50%; background:rgba(255,255,255,.15); }
 #news-dots i.on{ background:var(--amber); box-shadow:0 0 .4rem var(--amber); }
 
+/* ── What to wear + hourly (shown in Morning) ──────────────── */
+#wx-wear, #wx-hours{ display:none; }
+#wx-wear{ margin-top:1rem; padding:.8rem 1.1rem; border-radius:.6rem; background:rgba(255,255,255,.04); border:1px solid var(--line); }
+.wear-main{ font-size:1.65rem; font-weight:700; line-height:1.2; }
+.wear-why{ font-family:var(--mono); font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); margin-top:.4rem; }
+#wx-hours{ grid-template-columns:repeat(6, 1fr); gap:.4rem; margin-top:auto; padding-top:.8rem; border-top:1px solid var(--line); }
+
+/* ── Morning: out the door ─────────────────────────────────────
+   Clock, weather with what to wear, the commute full height, news below.
+   NASA steps aside. #now dissolves so its clock and weather get their own cells. */
+html[data-mode="morning"] #wall{
+  grid-template-columns:1fr 1.3fr 1fr;
+  grid-template-rows:1.25fr 1fr;
+  grid-template-areas:"clock wx mbta" "news news mbta";
+}
+html[data-mode="morning"] #now{ display:contents; }
+html[data-mode="morning"] #clock-block{ grid-area:clock; display:flex; flex-direction:column; justify-content:center; }
+html[data-mode="morning"] #wx{ grid-area:wx; }
+html[data-mode="morning"] #nasa,
+html[data-mode="morning"] #wx-days{ display:none; }
+html[data-mode="morning"] #wx-wear{ display:block; }
+html[data-mode="morning"] #wx-hours{ display:grid; }
+html[data-mode="morning"] #clock{ font-size:8rem; }
+html[data-mode="morning"] .times{ font-size:4rem; }
+html[data-mode="morning"] #legs > div[style]{ height:1.8rem !important; }
+html[data-mode="morning"][data-theme="console"] #clock{ font-size:5.8rem; }
+html[data-mode="morning"][data-theme="console"] .times{ font-size:2.9rem; }
+html[data-mode="morning"][data-theme="console"] .wear-main{ font-family:var(--sans); font-weight:600; color:var(--amber); text-shadow:0 0 .8rem rgba(255,176,32,.35); }
+html[data-mode="morning"][data-theme="console"] #wx-wear{ background:#0a0b0c; border-color:#2c3036; box-shadow:inset 0 .2rem .8rem rgba(0,0,0,.9); }
+html[data-mode="morning"][data-theme="terminal"] .times{ font-size:4.8rem; }
+html[data-mode="morning"][data-theme="terminal"] .wear-main{ font-weight:400; font-size:2rem; }
+html[data-mode="morning"][data-theme="terminal"] .wear-why{ font-size:1.15rem; letter-spacing:.04em; }
+html[data-mode="morning"][data-theme="terminal"] #wx-wear{ border:2px dashed var(--line); border-radius:0; background:none; }
+
 /* ── Watch TV picker ────────────────────────────────────────── */
 #watch{
   position:fixed; left:0; top:0; right:0; bottom:0; z-index:5; padding:3rem 3.5rem 2.6rem;
@@ -315,6 +349,7 @@ html[data-theme="console"]{
 [data-theme="console"] .pill.warm::before{ background:var(--amber); box-shadow:0 0 .5rem var(--amber); }
 [data-theme="console"] .story .pill{ padding-left:.65rem; color:#c3c8ce; }
 [data-theme="console"] .story .pill::before{ display:none; }
+[data-theme="console"] .story .src{ flex-basis:10.5rem; }
 [data-theme="console"] .story{ padding:.4rem 0; }
 [data-theme="console"] .story .ttl{ font-weight:600; font-size:1.3rem; line-height:1.25; color:#e4e6e9; }
 [data-theme="console"] .story .age{ font-family:var(--read); font-size:.85rem; color:var(--amber); }
@@ -438,6 +473,8 @@ html[data-theme="terminal"]{
           <div id="wx-line"></div>
         </div>
       </div>
+      <div id="wx-wear"><div class="wear-main"></div><div class="wear-why"></div></div>
+      <div id="wx-hours"></div>
       <div id="wx-days"></div>
     </div>
   </section>
@@ -624,6 +661,7 @@ function fetchWeather(){
   var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + LOCATION.lat + '&longitude=' + LOCATION.lon
     + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day'
     + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset'
+    + '&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m'
     + '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&timeformat=unixtime&forecast_days=6';
   return getJSON(u).then(function(d){
     var c = d.current, dl = d.daily;
@@ -644,12 +682,67 @@ function fetchWeather(){
         + '<div class="p">' + (p >= 20 ? p + '%' : '') + '</div></div>';
     }
     $('wx-days').innerHTML = days;
+    if(d.hourly) paintWear(d.hourly);
     $('wx-flag').innerHTML = '';
     paintChips();
   }).catch(function(){
     $('wx-flag').innerHTML = '<span class="pill hot">Offline</span>';
     if(!wx) $('wx-sky').textContent = 'Weather unavailable';
   });
+}
+
+/* What to wear, from the hours you're out (OUT_FROM to OUT_UNTIL; after that,
+   tomorrow's). The coldest "feels like" picks the layer, strong wind adds
+   one, and a real chance of rain or snow adds an umbrella or boots. */
+var OUT_FROM = 7, OUT_UNTIL = 18;
+var WEAR = ['No jacket needed', 'Light jacket', 'Warm jacket or layers', 'Winter coat', 'Heavy coat, hat and gloves'];
+function hourLabel(ms){ return new Date(ms).toLocaleTimeString('en-US', { hour:'numeric' }); }
+function isWet(code){ return (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95; }
+function isSnow(code){ return (code >= 71 && code <= 77) || code === 85 || code === 86; }
+function paintWear(h){
+  var now = Date.now(), from = new Date(now), until = new Date(now), tomorrow = false;
+  from.setHours(OUT_FROM, 0, 0, 0); until.setHours(OUT_UNTIL, 0, 0, 0);
+  if(now > until.getTime()){ from.setDate(from.getDate() + 1); until.setDate(until.getDate() + 1); tomorrow = true; }
+  var idx = [];
+  for(var i = 0; i < h.time.length; i++){
+    var t = h.time[i] * 1000;
+    if(t >= from.getTime() && t <= until.getTime()) idx.push(i);
+  }
+  if(!idx.length) return;
+  var cold = idx[0], wind = 0, rainAt = null, snowAt = null;
+  idx.forEach(function(i){
+    if(h.apparent_temperature[i] < h.apparent_temperature[cold]) cold = i;
+    wind = Math.max(wind, h.wind_speed_10m[i]);
+    var p = h.precipitation_probability[i] || 0, c = h.weather_code[i];
+    if(p >= 40 && isSnow(c) && snowAt === null) snowAt = i;
+    else if(p >= 40 && isWet(c) && rainAt === null) rainAt = i;
+  });
+  var feels = Math.round(h.apparent_temperature[cold]);
+  var level = feels >= 68 ? 0 : feels >= 55 ? 1 : feels >= 40 ? 2 : feels >= 25 ? 3 : 4;
+  if(wind >= 20 && level < 4) level++;
+  var extras = [];
+  if(snowAt !== null) extras.push('boots');
+  if(rainAt !== null || snowAt !== null) extras.push('an umbrella');
+  var main = WEAR[level];
+  if(extras.length) main += (level === 0 ? '. Bring ' : (extras.length > 1 ? ', ' : ' and ')) + extras.join(' and ');
+  var why = ['Feels like ' + feels + '° at ' + hourLabel(h.time[cold] * 1000)];
+  if(snowAt !== null) why.push('snow likely from ' + hourLabel(h.time[snowAt] * 1000));
+  else if(rainAt !== null) why.push('rain likely from ' + hourLabel(h.time[rainAt] * 1000));
+  if(wind >= 20) why.push('windy, ' + Math.round(wind) + ' mph');
+  document.querySelector('#wx-wear .wear-main').textContent = (tomorrow ? 'Tomorrow: ' : '') + main + '.';
+  document.querySelector('#wx-wear .wear-why').textContent = why.join(' \u00b7 ');
+
+  var cells = '';
+  idx.forEach(function(i){
+    var hr = new Date(h.time[i] * 1000).getHours();
+    if((hr - OUT_FROM) % 2 !== 0) return;
+    var p = h.precipitation_probability[i] || 0;
+    cells += '<div class="day"><div class="d">' + esc(hourLabel(h.time[i] * 1000).replace(' ', '')) + '</div>'
+      + icon(iconKey(h.weather_code[i], hr >= 6 && hr < 18))
+      + '<div class="t num">' + Math.round(h.temperature_2m[i]) + '°</div>'
+      + '<div class="p">' + (p >= 20 ? p + '%' : '') + '</div></div>';
+  });
+  $('wx-hours').innerHTML = cells;
 }
 
 /* ── MBTA ──────────────────────────────────────────────────── */

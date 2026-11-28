@@ -27,6 +27,11 @@ Home mode: the page watches the current mode in the Home Supabase project
 (`current_mode`, changed by the `set-mode` function) and shows it as the MODE chip.
 The mode is also set on `<html data-mode="...">` for per-mode layouts.
 
+Morning mode (set at 6:45 AM on weekdays by a pg_cron job in the Home project) swaps
+in its own layout: clock, weather with a "what to wear" line and an hourly strip, the
+commute full height, and headlines; NASA steps aside. The TV app's helper (1.2.0+)
+also brings the dashboard to the front when Morning starts, even over Sling or Hulu.
+
 Watch TV mode shows a picker (Sling TV, Hulu, Netflix, Apple TV, Dashboard) and,
 when the mode is set with an app (`set-mode?app=netflix`), opens that app straight
 away. The TV app (1.0.2+) does the launching; the page asks it over postMessage.

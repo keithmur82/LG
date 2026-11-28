@@ -16,9 +16,15 @@
  * back whatever was on screen). "status" reports what it has seen, and the
  * Dashboard app shows that in its Settings.
  *
+ * It also checks the home mode every 15 seconds, and when a mode listed in
+ * FRONT_MODES starts (Morning, at 6:45 on weekdays), it brings the dashboard
+ * to the front even if Sling or Hulu is playing. Other modes never interrupt.
+ *
  * Written for the TV's Node (old), so no newer JavaScript syntax.
  */
 var pkgInfo = require('./package.json');
+var https = require('https');
+var url = require('url');
 var Service = require('webos-service');
 var service = new Service(pkgInfo.name);
 
@@ -27,6 +33,13 @@ var TICK_MS = 10 * 1000;           // clock check interval
 var GAP_MS = 90 * 1000;            // a tick this late means we were asleep
 var LAUNCH_DELAY_MS = 4000;        // let webOS restore the last app first
 var MIN_BETWEEN_MS = 60 * 1000;    // never open twice for one wake-up
+
+// Home mode (the same read-only row the dashboard watches)
+var MODE_URL = 'https://vtmdwhtzdirlvwdllpot.supabase.co/rest/v1/current_mode?select=mode,changed_at&id=eq.1';
+var MODE_KEY = 'sb_publishable_esNe-qHebaet2vhbyPBAyg_E_qHtSuE';
+var MODE_POLL_MS = 15 * 1000;
+var FRONT_MODES = ['morning'];     // these switch the TV to the dashboard
+var modeSeen = null, modeName = '', modeError = '';
 
 var started = false, keepAlive = null, powerSub = null;
 var powerState = '', powerOk = null, powerError = '';
@@ -70,6 +83,32 @@ function watchPower() {
   powerSub.on('cancel', function () { powerSub = null; note('power subscription ended'); });
 }
 
+function checkMode() {
+  var opts = url.parse(MODE_URL);
+  opts.headers = { apikey: MODE_KEY, Accept: 'application/json' };
+  var req = https.get(opts, function (res) {
+    var body = '';
+    res.on('data', function (c) { body += c; });
+    res.on('end', function () {
+      var row;
+      try { row = JSON.parse(body)[0]; } catch (e) { modeError = 'bad reply ' + res.statusCode; return; }
+      if (!row) { modeError = 'no mode row'; return; }
+      modeError = '';
+      var stamp = Date.parse(String(row.changed_at || '').replace(' ', 'T')) || String(row.changed_at || '');
+      var first = modeSeen === null, fresh = !first && stamp !== modeSeen;
+      modeSeen = stamp;
+      if (row.mode !== modeName) { modeName = row.mode; note('mode ' + modeName); }
+      // Only a change that happens while we're watching counts; never the mode we found on start.
+      if (fresh && FRONT_MODES.indexOf(String(row.mode).toLowerCase()) >= 0) {
+        lastOpen = 0;                            // a mode change always gets its own open
+        openDashboard('mode ' + row.mode);
+      }
+    });
+  });
+  req.on('error', function (e) { modeError = e.message; });
+  req.setTimeout(10000, function () { req.abort(); });
+}
+
 function tick() {
   var now = Date.now(), gap = now - lastTick;
   lastTick = now;
@@ -86,6 +125,8 @@ function start() {
   watchPower();
   lastTick = Date.now();
   setInterval(tick, TICK_MS);
+  checkMode();
+  setInterval(checkMode, MODE_POLL_MS);
   note('started');
 }
 
@@ -103,6 +144,8 @@ service.register('status', function (message) {
     powerOk: powerOk,
     powerError: powerError,
     opens: opens,
+    mode: modeName,
+    modeError: modeError,
     log: log.slice(-12)
   });
 });
