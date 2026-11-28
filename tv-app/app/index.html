@@ -129,6 +129,7 @@
         <button class="btn" data-act="save">Save</button>
       </div>
       <div class="hint">&uarr;&darr; move &nbsp;&middot;&nbsp; &larr;&rarr; change &nbsp;&middot;&nbsp; OK select &nbsp;&middot;&nbsp; Back close</div>
+      <div class="hint" id="svc"></div>
     </div>
   </div>
 
@@ -288,6 +289,7 @@
   var rowIdx = 0, actIdx = 1, draft = null;
   function openSettings() {
     closeBar();
+    svcStatus();
     draft = Object.assign({}, cfg);
     urlInput.value = draft.url;
     mode = 'settings'; settings.hidden = false;
@@ -455,7 +457,23 @@
     }, 0);
   });
 
+  // ---------- power-on helper ----------
+  // com.keith.tvdash.service (packaged with this app) reopens the dashboard
+  // when the TV turns on. Starting it here keeps it running; Settings shows
+  // what it's doing, since there's no other way to see it on the TV.
+  function svcStatus() {
+    luna('luna://com.keith.tvdash.service/status', {}, function (r) {
+      var t;
+      if (r.returnValue === false) t = 'Open at power-on: not running (' + (r.errorText || 'error') + ')';
+      else if (r.powerOk === false) t = 'Open at power-on: on, watching for the TV waking (power state not allowed)';
+      else t = 'Open at power-on: on' + (r.opens ? ' \u00b7 opened ' + r.opens + '\u00d7' : '');
+      if (r.log && r.log.length) t += ' \u00b7 last: ' + r.log[r.log.length - 1];
+      $('svc').textContent = t;
+    });
+  }
+
   // ---------- start ----------
+  luna('luna://com.keith.tvdash.service/start', {}, function () {});
   keepAwake();
   if (cfg.url) load(); else { showIdle('Press OK to add your dashboard'); openSettings(); }
 })();

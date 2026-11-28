@@ -11,7 +11,10 @@ Dashboard for the living-room LG TV (43UQ7590PUB, webOS 22).
 - **`data/headlines.json`**: written every 30 minutes by
   `.github/workflows/headlines.yml` (`scripts/headlines.py`). Don't edit by hand.
 - **`tv-app/`**: the webOS app that shows the page full screen, its source, and
-  `tv_install.py`, the Pythonista installer.
+  `tv_install.py`, the Pythonista installer. `tv-app/service/` is a small background
+  service packaged with it (1.1.0+) that reopens the dashboard when the TV turns on;
+  its status shows at the bottom of the app's Settings. Package with
+  `ares-package app service`.
 
 Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
 script in `index.html`.
