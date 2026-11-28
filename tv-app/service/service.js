@@ -16,7 +16,7 @@
  * back whatever was on screen). "status" reports what it has seen, and the
  * Dashboard app shows that in its Settings.
  *
- * It also checks the home mode every 15 seconds. When the mode changes, it
+ * It also checks the home mode every 2 seconds. When the mode changes, it
  * brings the dashboard to the front, even over Sling or Hulu, except for the
  * modes in STAY_MODES (Movie), which never interrupt. A Watch TV change that
  * names an app (Sling, Hulu, Netflix, Apple TV) opens that app instead.
@@ -38,7 +38,8 @@ var MIN_BETWEEN_MS = 60 * 1000;    // never open twice for one wake-up
 // Home mode (the same read-only row the dashboard watches)
 var MODE_URL = 'https://vtmdwhtzdirlvwdllpot.supabase.co/rest/v1/current_mode?select=mode,app,changed_at&id=eq.1';
 var MODE_KEY = 'sb_publishable_esNe-qHebaet2vhbyPBAyg_E_qHtSuE';
-var MODE_POLL_MS = 15 * 1000;
+var MODE_POLL_MS = 2 * 1000;       // a mode change shows up within about 2 s
+var modeBusy = false;
 var STAY_MODES = ['movie'];        // every other mode change brings the dashboard to the front
 var APP_IDS = {                     // app names set-mode stores -> webOS app ids
   sling: 'com.movenetworks.app.sling-tv-sling-production',
@@ -58,7 +59,8 @@ function note(text) {
   if (log.length > 30) log.shift();
 }
 
-function openDashboard(why) {
+// delay: after a wake-up, give webOS a moment to put back the last app first; a mode change opens at once.
+function openDashboard(why, delay) {
   var now = Date.now();
   if (now - lastOpen < MIN_BETWEEN_MS) { note('skip ' + why + ' (just opened)'); return; }
   lastOpen = now;
@@ -68,7 +70,7 @@ function openDashboard(why) {
       if (p.returnValue === false) note('open failed (' + why + '): ' + (p.errorText || p.errorCode));
       else { opens++; note('opened (' + why + ')'); }
     });
-  }, LAUNCH_DELAY_MS);
+  }, delay === undefined ? LAUNCH_DELAY_MS : delay);
 }
 
 function launchApp(id, name) {
@@ -100,12 +102,16 @@ function watchPower() {
 }
 
 function checkMode() {
+  if (modeBusy) return;                          // the last check hasn't answered yet
+  modeBusy = true;
   var opts = url.parse(MODE_URL);
   opts.headers = { apikey: MODE_KEY, Accept: 'application/json' };
   var req = https.get(opts, function (res) {
     var body = '';
     res.on('data', function (c) { body += c; });
+    res.on('aborted', function () { modeBusy = false; });
     res.on('end', function () {
+      modeBusy = false;
       var row;
       try { row = JSON.parse(body)[0]; } catch (e) { modeError = 'bad reply ' + res.statusCode; return; }
       if (!row) { modeError = 'no mode row'; return; }
@@ -120,11 +126,11 @@ function checkMode() {
         launchApp(APP_IDS[row.app], row.app);
       } else if (STAY_MODES.indexOf(squash(row.mode)) < 0) {
         lastOpen = 0;                            // a mode change always gets its own open
-        openDashboard('mode ' + row.mode);
+        openDashboard('mode ' + row.mode, 0);
       }
     });
   });
-  req.on('error', function (e) { modeError = e.message; });
+  req.on('error', function (e) { modeBusy = false; modeError = e.message; });
   req.setTimeout(10000, function () { req.abort(); });
 }
 

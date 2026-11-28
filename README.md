@@ -39,7 +39,7 @@ Morning mode (set at 6:45 AM on weekdays by a pg_cron job in the Home project) s
 in its own layout: clock, weather with a "what to wear" line and an hourly strip, the
 commute, headlines, and the NASA picture of the day. The TV app's helper (1.2.0+)
 also brings the dashboard to the front when the mode changes, even over Sling or Hulu
-(1.3.0+: every mode except Movie; a Watch TV change that names an app opens that app).
+(1.3.0+: every mode except Movie, checked every 2 s since 1.3.1; a Watch TV change that names an app opens that app).
 
 Watch TV mode shows a picker (Sling TV, Hulu, Netflix, Apple TV, Dashboard) and,
 when the mode is set with an app (`set-mode?app=netflix`), opens that app straight
