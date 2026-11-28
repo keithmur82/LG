@@ -29,7 +29,7 @@ The mode is also set on `<html data-mode="...">` for per-mode layouts.
 
 Morning mode (set at 6:45 AM on weekdays by a pg_cron job in the Home project) swaps
 in its own layout: clock, weather with a "what to wear" line and an hourly strip, the
-commute full height, and headlines; NASA steps aside. The TV app's helper (1.2.0+)
+commute, headlines, and the NASA picture of the day. The TV app's helper (1.2.0+)
 also brings the dashboard to the front when Morning starts, even over Sling or Hulu.
 
 Watch TV mode shows a picker (Sling TV, Hulu, Netflix, Apple TV, Dashboard) and,

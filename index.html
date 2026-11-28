@@ -206,28 +206,25 @@ body{
 #wx-hours{ grid-template-columns:repeat(6, 1fr); gap:.4rem; margin-top:auto; padding-top:.8rem; border-top:1px solid var(--line); }
 
 /* ── Morning: out the door ─────────────────────────────────────
-   Clock, weather with what to wear, the commute full height, news below.
-   NASA steps aside. #now dissolves so its clock and weather get their own cells. */
+   Clock, weather with what to wear and the commute across the top; news and
+   the NASA picture of the day below. #now dissolves so its clock and weather
+   get their own cells. */
 html[data-mode="morning"] #wall{
   grid-template-columns:1fr 1.3fr 1fr;
   grid-template-rows:1.25fr 1fr;
-  grid-template-areas:"clock wx mbta" "news news mbta";
+  grid-template-areas:"clock wx mbta" "news news nasa";
 }
 html[data-mode="morning"] #now{ display:contents; }
 html[data-mode="morning"] #clock-block{ grid-area:clock; display:flex; flex-direction:column; justify-content:center; }
 html[data-mode="morning"] #wx{ grid-area:wx; }
-html[data-mode="morning"] #nasa,
-html[data-mode="morning"] #wx-days{ display:none; }
+html[data-mode="morning"] #wx-days,
+html[data-mode="morning"] #sky{ display:none; }
 html[data-mode="morning"] #wx-wear{ display:block; }
 html[data-mode="morning"] #wx-hours{ display:grid; }
 html[data-mode="morning"] #clock{ font-size:8rem; }
-html[data-mode="morning"] .times{ font-size:4rem; }
-html[data-mode="morning"] #legs > div[style]{ height:1.8rem !important; }
 html[data-mode="morning"][data-theme="console"] #clock{ font-size:5.8rem; }
-html[data-mode="morning"][data-theme="console"] .times{ font-size:2.9rem; }
 html[data-mode="morning"][data-theme="console"] .wear-main{ font-family:var(--sans); font-weight:600; color:var(--amber); text-shadow:0 0 .8rem rgba(255,176,32,.35); }
 html[data-mode="morning"][data-theme="console"] #wx-wear{ background:#0a0b0c; border-color:#2c3036; box-shadow:inset 0 .2rem .8rem rgba(0,0,0,.9); }
-html[data-mode="morning"][data-theme="terminal"] .times{ font-size:4.8rem; }
 html[data-mode="morning"][data-theme="terminal"] .wear-main{ font-weight:400; font-size:2rem; }
 html[data-mode="morning"][data-theme="terminal"] .wear-why{ font-size:1.15rem; letter-spacing:.04em; }
 html[data-mode="morning"][data-theme="terminal"] #wx-wear{ border:2px dashed var(--line); border-radius:0; background:none; }
@@ -535,6 +532,7 @@ var MBTA_ALERT_TYPES = '0,1';             // light rail + subway, wholesale
 var MBTA_ALERT_EXTRA = 'CR-Kingston';     // plus these, by route id
 var MBTA_ALERT_EFFECTS = ['DELAY','SIGNIFICANT_DELAYS','SUSPENSION','NO_SERVICE','SHUTTLE','CANCELLATION'];
 var MBTA_ALERT_SHOW = 3;
+var MBTA_ALERT_SHOW_MORNING = 2;   // the MBTA card is shorter in Morning
 
 /* DEMO_KEY allows 50 requests a day from this TV's address; everything
    is cached for 6 hours, so the page uses about 16. A free key from
@@ -870,10 +868,11 @@ function paintMbta(){
   $('mbta-flag').innerHTML = any ? (live ? '<span class="pill cool">Live</span>' : '<span class="pill">Timetable</span>')
                                  : '<span class="pill hot">Offline</span>';
   if(mbtaAlerts === null){ $('alerts').innerHTML = ''; return; }
+  var show = document.documentElement.getAttribute('data-mode') === 'morning' ? MBTA_ALERT_SHOW_MORNING : MBTA_ALERT_SHOW;
   $('alerts').innerHTML = mbtaAlerts.length
-    ? mbtaAlerts.slice(0, MBTA_ALERT_SHOW).map(function(a){
+    ? mbtaAlerts.slice(0, show).map(function(a){
         return '<div class="alert' + (a.mine ? ' mine' : '') + '">' + badgeHTML(a.badge) + '<span class="txt">' + esc(a.text) + '</span></div>';
-      }).join('') + (mbtaAlerts.length > MBTA_ALERT_SHOW ? '<div class="stat-note">+' + (mbtaAlerts.length - MBTA_ALERT_SHOW) + ' more alerts</div>' : '')
+      }).join('') + (mbtaAlerts.length > show ? '<div class="stat-note">+' + (mbtaAlerts.length - show) + ' more alerts</div>' : '')
     : '<div class="stat-note"><span class="pill ok">Good service</span></div>';
 }
 
@@ -1044,6 +1043,7 @@ function applyState(rec){
     mode = rec.mode;
     document.documentElement.setAttribute('data-mode', mode.toLowerCase().replace(/[^a-z]+/g, '-'));
     paintChips();
+    paintMbta();
   }
   if(isWatch(mode)){
     if(fresh || first) watchDismissed = false;
