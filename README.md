@@ -16,6 +16,14 @@ Dashboard for the living-room LG TV (43UQ7590PUB, webOS 22).
   its status shows at the bottom of the app's Settings. Package with
   `ares-package app service`.
 
+Updating:
+- Changes to `index.html` (the page) need nothing on the TV: GitHub Pages
+  publishes them and the app loads the page.
+- Changes to the TV app itself: build the new `.ipk`, put it in `tv-app/`, and
+  point `tv-app/latest.json` at it. Then run `tv_install.py` in Pythonista. It
+  downloads whatever `latest.json` names, installs it only if it's newer than
+  what the TV has, and resets the Developer Mode timer either way.
+
 Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
 script in `index.html`.
 
