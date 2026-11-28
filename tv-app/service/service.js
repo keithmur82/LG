@@ -16,9 +16,10 @@
  * back whatever was on screen). "status" reports what it has seen, and the
  * Dashboard app shows that in its Settings.
  *
- * It also checks the home mode every 15 seconds, and when a mode listed in
- * FRONT_MODES starts (Morning, at 6:45 on weekdays), it brings the dashboard
- * to the front even if Sling or Hulu is playing. Other modes never interrupt.
+ * It also checks the home mode every 15 seconds. When the mode changes, it
+ * brings the dashboard to the front, even over Sling or Hulu, except for the
+ * modes in STAY_MODES (Movie), which never interrupt. A Watch TV change that
+ * names an app (Sling, Hulu, Netflix, Apple TV) opens that app instead.
  *
  * Written for the TV's Node (old), so no newer JavaScript syntax.
  */
@@ -35,10 +36,17 @@ var LAUNCH_DELAY_MS = 4000;        // let webOS restore the last app first
 var MIN_BETWEEN_MS = 60 * 1000;    // never open twice for one wake-up
 
 // Home mode (the same read-only row the dashboard watches)
-var MODE_URL = 'https://vtmdwhtzdirlvwdllpot.supabase.co/rest/v1/current_mode?select=mode,changed_at&id=eq.1';
+var MODE_URL = 'https://vtmdwhtzdirlvwdllpot.supabase.co/rest/v1/current_mode?select=mode,app,changed_at&id=eq.1';
 var MODE_KEY = 'sb_publishable_esNe-qHebaet2vhbyPBAyg_E_qHtSuE';
 var MODE_POLL_MS = 15 * 1000;
-var FRONT_MODES = ['morning'];     // these switch the TV to the dashboard
+var STAY_MODES = ['movie'];        // every other mode change brings the dashboard to the front
+var APP_IDS = {                     // app names set-mode stores -> webOS app ids
+  sling: 'com.movenetworks.app.sling-tv-sling-production',
+  hulu: 'hulu',
+  netflix: 'netflix',
+  appletv: 'com.apple.appletv'
+};
+function squash(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 var modeSeen = null, modeName = '', modeError = '';
 
 var started = false, keepAlive = null, powerSub = null;
@@ -61,6 +69,14 @@ function openDashboard(why) {
       else { opens++; note('opened (' + why + ')'); }
     });
   }, LAUNCH_DELAY_MS);
+}
+
+function launchApp(id, name) {
+  service.call('luna://com.webos.applicationManager/launch', { id: id }, function (m) {
+    var p = (m && m.payload) || {};
+    if (p.returnValue === false) note('could not open ' + name + ': ' + (p.errorText || p.errorCode));
+    else note('opened ' + name);
+  });
 }
 
 function watchPower() {
@@ -99,7 +115,10 @@ function checkMode() {
       modeSeen = stamp;
       if (row.mode !== modeName) { modeName = row.mode; note('mode ' + modeName); }
       // Only a change that happens while we're watching counts; never the mode we found on start.
-      if (fresh && FRONT_MODES.indexOf(String(row.mode).toLowerCase()) >= 0) {
+      if (!fresh) return;
+      if (row.app && APP_IDS[row.app]) {
+        launchApp(APP_IDS[row.app], row.app);
+      } else if (STAY_MODES.indexOf(squash(row.mode)) < 0) {
         lastOpen = 0;                            // a mode change always gets its own open
         openDashboard('mode ' + row.mode);
       }
