@@ -4,7 +4,12 @@ tv_install.py: install or update the Dashboard app on the LG TV, from Pythonista
 Just run it. It gets the newest version of the app from GitHub (keithmur82/LG,
 tv-app/), checks what the TV has, and installs only when there's something
 newer. There is nothing to download by hand, and this script never needs
-replacing: new versions of the app are picked up from GitHub.
+replacing: it updates itself from GitHub too, then carries on.
+
+It also makes sure the app's background helper is running (it switches the TV
+to the dashboard when the mode changes). The helper survives the TV being
+turned off, but not a full restart: after one, just run this again. It starts
+the helper quietly, without leaving what's on screen.
 
 First run only: it asks for the TV's IP and the Developer Mode passphrase, and
 Key Server must be ON in the Developer Mode app so it can fetch the TV's key.
@@ -26,6 +31,7 @@ import urllib.request
 import paramiko
 
 APP_ID = 'com.keith.tvdash'
+SERVICE = 'com.keith.tvdash.service'
 LATEST_URL = 'https://raw.githubusercontent.com/keithmur82/LG/main/tv-app/'
 FORCE = False       # True reinstalls even when the TV already has the newest version
 
@@ -87,6 +93,40 @@ def vtuple(v):
 def fetch(url, timeout=30):
     req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache'})
     return urllib.request.urlopen(req, timeout=timeout).read()
+
+
+def parse_json(text):
+    try:
+        return json.loads(text[text.index('{'):])
+    except ValueError:
+        return {}
+
+
+# ---------- keeping this script current ----------
+def self_update():
+    """If GitHub has a newer tv_install.py, save it over this file and run that instead. True if it did."""
+    if os.environ.get('TV_INSTALL_FRESH'):
+        return False
+    me = os.path.abspath(__file__)
+    try:
+        new = fetch(LATEST_URL + 'tv_install.py?t={}'.format(int(time.time())), timeout=20).decode('utf-8')
+        with open(me, encoding='utf-8') as f:
+            old = f.read()
+        if new == old or 'def main(' not in new:
+            return False
+        compile(new, me, 'exec')            # never swap in something that won't run
+    except Exception:
+        return False
+    with open(me, 'w', encoding='utf-8') as f:
+        f.write(new)
+    say('Updated this script from GitHub.')
+    import runpy
+    os.environ['TV_INSTALL_FRESH'] = '1'
+    try:
+        runpy.run_path(me, run_name='__main__')
+    finally:
+        os.environ.pop('TV_INSTALL_FRESH', None)   # Pythonista keeps this between runs
+    return True
 
 
 # ---------- the newest app package ----------
@@ -220,6 +260,19 @@ def connect(ip, key):
     return client
 
 
+def start_helper(client):
+    """Start the app's background helper without changing what's on screen. Returns a line to show."""
+    code, out, _ = run(client, "{} -n 1 luna://{}/start '{{}}'".format(LUNA, SERVICE), timeout=30)
+    if parse_json(out).get('returnValue') is True:
+        time.sleep(3)                       # let it check the mode once
+        code, out, _ = run(client, "{} -n 1 luna://{}/status '{{}}'".format(LUNA, SERVICE), timeout=15)
+        mode = parse_json(out).get('mode')
+        return 'Helper is running' + (', mode {}'.format(mode) if mode else '') + '.'
+    # The TV wouldn't let us start it directly; opening the app starts it too.
+    run(client, "{} -n 1 luna://com.webos.applicationManager/launch '{}'".format(LUNA, json.dumps({'id': APP_ID})))
+    return 'Started the helper by opening the Dashboard app.'
+
+
 def renew(token):
     """Reset the Developer Mode timer. Falls back to copying the link."""
     url = RENEW_URL.format(token)
@@ -237,6 +290,8 @@ def renew(token):
 
 # ---------- main ----------
 def main():
+    if self_update():
+        return
     s = load_settings()
 
     say('1/5  Checking GitHub for the newest version ...')
@@ -322,6 +377,8 @@ def main():
             run(client, "{} -n 1 luna://com.webos.applicationManager/launch '{}'".format(
                 LUNA, json.dumps({'id': APP_ID})))
             say('\nDone. The Dashboard app {} is on the TV.'.format(version))
+
+        say(start_helper(client))
 
         code, token, _ = run(client, '/bin/cat /var/luna/preferences/devmode_enabled')
         token = token.strip()

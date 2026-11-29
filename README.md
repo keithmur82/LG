@@ -22,7 +22,9 @@ Updating:
 - Changes to the TV app itself: build the new `.ipk`, put it in `tv-app/`, and
   point `tv-app/latest.json` at it. Then run `tv_install.py` in Pythonista. It
   downloads whatever `latest.json` names, installs it only if it's newer than
-  what the TV has, and resets the Developer Mode timer either way.
+  what the TV has, and resets the Developer Mode timer either way. It also
+  starts the background helper (which a full TV restart stops), and replaces
+  itself with `tv-app/tv_install.py` from main whenever that changes.
 
 Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
 script in `index.html`.
