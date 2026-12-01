@@ -524,7 +524,7 @@ html[data-theme="terminal"]{
 @keyframes kblink{ 0%, 100%{ opacity:.18; } 45%{ opacity:.95; } 60%{ opacity:.55; } }
 #k-mid{ flex:1 1 auto; min-height:0; display:flex; align-items:stretch; gap:1.6rem; }
 #k-meters{ flex:0 0 auto; display:flex; gap:.9rem; }
-.kmeter{ display:flex; flex-direction:column; align-items:center; gap:.35rem; width:4.6rem; }
+.kmeter{ display:flex; flex-direction:column; align-items:center; gap:.35rem; width:3.8rem; }
 .kmeter .segs{ flex:1 1 auto; width:100%; display:flex; flex-direction:column-reverse; gap:.22rem; }
 .kmeter .segs i{ flex:1 1 0; border-radius:.18rem; background:var(--k-faint); transition:background .6s; }
 .kmeter .segs i.on{ background:var(--a1); }
@@ -541,9 +541,17 @@ html[data-theme="terminal"]{
 #k-ring-v{ font-size:3.6rem; font-weight:700; line-height:.9; color:var(--k-ink); font-variant-numeric:tabular-nums; }
 #k-ring-u{ font-size:1.2rem; color:var(--a3); margin-left:.2rem; }
 #k-ring-l{ margin-top:.3rem; font-family:var(--km); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--k-dim); }
-#k-nums{ flex:1 1 auto; min-width:0; display:grid; grid-template-columns:repeat(5, 1fr); align-content:center; gap:.45rem 1rem;
-  font-size:1.45rem; font-weight:600; color:var(--k-dim); font-variant-numeric:tabular-nums; text-align:right; }
+#k-nums{ flex:0 0 8.4rem; min-width:0; display:grid; grid-template-columns:repeat(2, 1fr); align-content:center; gap:.45rem .8rem;
+  font-size:1.35rem; font-weight:600; color:var(--k-dim); font-variant-numeric:tabular-nums; text-align:right; }
 #k-nums b{ font-weight:600; transition:color 1.2s; }
+/* the viewscreen: NASA's picture of the day (Earth from DSCOVR when the APOD is a video) */
+#k-view{ flex:1 1 auto; min-width:0; position:relative; overflow:hidden; border:2px solid var(--a4); border-radius:0 1rem 1rem 0;
+  background:#000 center/cover no-repeat; transition:border-color .6s; }
+#k-view::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:.5rem; background:var(--a2); z-index:1; transition:background .6s; }
+#k-view-cap{ position:absolute; left:0; right:0; bottom:0; padding:2.2rem 1rem .6rem 1.4rem; background:linear-gradient(transparent, rgba(0,0,0,.88)); }
+#k-view-t{ font-size:1.55rem; font-weight:600; letter-spacing:.03em; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#k-view-s{ margin-top:.2rem; font-family:var(--km); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--a3); }
+[data-theme="core"][data-mode="night"] #k-view, [data-theme="core"][data-mode="movie"] #k-view{ opacity:.7; }
 #k-nums b.hi{ color:var(--a3); } #k-nums b.hot{ color:var(--a2); } #k-nums b.lo{ color:var(--k-faint); }
 #k-status{ align-self:center; display:flex; align-items:center; gap:.7rem; padding:.35rem 1.4rem; border:2px solid var(--k-line);
   border-radius:2rem; font-family:var(--km); font-size:.95rem; letter-spacing:.16em; text-transform:uppercase; color:var(--k-ink);
@@ -703,6 +711,7 @@ html[data-theme="terminal"]{
         <div id="k-ring-c"><div><span id="k-ring-v">--</span><span id="k-ring-u"></span></div><div id="k-ring-l">&nbsp;</div></div>
       </div>
       <div id="k-nums"></div>
+      <div id="k-view"><div id="k-view-cap"><div id="k-view-t">Picture of the day</div><div id="k-view-s">NASA</div></div></div>
     </div>
     <div class="kblocks" id="k-blocks-c"></div>
     <div id="k-status"><span class="dot"></span><span id="k-status-t">Starting up</span></div>
@@ -1434,7 +1443,7 @@ function buildCore(){
     return '<div class="kmeter"><div class="segs">' + s + '</div><div class="v">--</div><div class="l">&nbsp;</div></div>';
   }).join('');
   var n = '';
-  for(var j = 0; j < 20; j++) n += '<b>' + rnd4() + '</b>';
+  for(var j = 0; j < 8; j++) n += '<b>' + rnd4() + '</b>';
   $('k-nums').innerHTML = n;
   setInterval(function(){                       /* a couple of readouts change at a time */
     if(modeKey() === 'movie') return;
@@ -1499,12 +1508,7 @@ function cardFor(m){
     var hrs = wearState && wearState.hours ? wearState.hours.map(function(x){ return dayCell(x.d, x.k, x.t, null, x.p); }).join('') : '';
     return ['Out the door', 'Somerville', wearBlock() + '<div class="kc-days">' + hrs + '</div>'];
   }
-  if(m === 'evening'){
-    var pic = apod && apod.img
-      ? '<div class="kc-pic" style="flex-basis:34%;background-image:url(&quot;' + esc(apod.img) + '&quot;)"><div class="cap">' + esc(apod.title || '') + '</div></div>' : '';
-    return [wearState && wearState.tomorrow ? 'Tomorrow' : 'Rest of today', 'NASA picture of the day',
-            wearBlock(pic ? 34 : 42) + forecastDays(1, pic ? 2 : 4) + pic];
-  }
+  if(m === 'evening') return [wearState && wearState.tomorrow ? 'Tomorrow' : 'Rest of today', 'Somerville', wearBlock() + forecastDays(1, 4)];
   if(m === 'night') return [wearState && wearState.tomorrow ? 'Tomorrow' : 'Rest of today', 'Quiet hours', wearBlock() + forecastDays(1, 3)];
   if(m === 'away'){
     return ['Away', 'Somerville', '<div class="kc-col" style="flex:0 0 34%"><div class="kc-big">Nobody home</div><div class="kc-why">'
@@ -1550,7 +1554,21 @@ function railRows(){
     rows.push('<div class="krow"><div class="top"><span class="k">' + (up ? 'Sunset' : 'Sunrise') + '</span><span class="v">'
       + esc(clockTime(sunT)) + '</span></div><div class="s">' + esc(moon.name) + ' · ' + Math.round(moon.illum * 100) + '% lit</div></div>');
   }
+  if(neo){
+    var space = storms && storms.peak >= NASA_KP_MIN
+      ? 'Kp ' + storms.peak.toFixed(1) + ' \u00b7 ' + (storms.peak >= 7 ? 'aurora possible here' : 'geomagnetic storm')
+      : neo.closest ? 'Closest ' + neo.closest.ld.toFixed(1) + ' lunar distances' : 'Passing Earth today';
+    rows.push('<div class="krow' + (storms && storms.peak >= 7 ? ' warn' : '') + '"><div class="top"><span class="k">Space</span><span class="v">'
+      + neo.count + '<small>asteroids today</small></span></div><div class="s">' + esc(space) + '</div></div>');
+  }
   return rows.join('');
+}
+function paintView(){
+  var useApod = apod && apod.img, img = useApod ? apod.img : (epic && epic.img ? epic.img : '');
+  var vw = $('k-view');
+  if(vw._img !== img){ vw._img = img; vw.style.backgroundImage = img ? 'url("' + img.replace(/"/g, '%22') + '")' : 'none'; }
+  kText('k-view-t', useApod ? (apod.title || 'Picture of the day') : img ? 'Earth today' : (apod && apod.title) || 'Picture of the day');
+  kText('k-view-s', useApod ? 'NASA \u00b7 picture of the day' : img ? 'NASA \u00b7 from a million miles out' : 'NASA');
 }
 function paintTicker(){
   var sig = newsAll.map(function(s){ return s.title; }).join('|');
@@ -1619,6 +1637,7 @@ function paintCore(){
   kText('k-card-tab', card[0]); kText('k-card-r', card[1]);
   kSet($('k-card-body'), card[2]);
   paintTicker();
+  paintView();
 }
 
 /* ── Start ─────────────────────────────────────────────────── */
