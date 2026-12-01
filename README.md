@@ -29,9 +29,17 @@ Updating:
 Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
 script in `index.html`.
 
-Three looks, picked by `THEME_DEFAULT` in `index.html` or by adding `?theme=` to the
-address in the TV app: `console` (instrument panel, the default), `terminal`
+Four looks, picked by `THEME_DEFAULT` in `index.html` or by adding `?theme=` to the
+address in the TV app: `core` (the default), `console` (instrument panel), `terminal`
 (green phosphor screen) and `panel` (matches the wall panel).
+
+`core` is a ship's-computer wall: a big clock, an animated core panel (its meters and
+ring show the next Red Line and 83 bus and the chance of rain), a status column, a card
+that changes with the mode, and the headlines as a ticker. Each mode has its own colours
+and card: Morning (what to wear and the day hour by hour), Working (forecast), Evening
+(tomorrow plus the NASA picture), Night (dimmed, slower, tomorrow), Away, Movie (dimmed,
+motion stopped) and Watch TV (the picker). An MBTA alert on the 83 or the Red Line turns
+it red until it clears. It reads the same data as the other looks; nothing extra is fetched.
 
 Home mode: the page watches the current mode in the Home Supabase project
 (`current_mode`, changed by the `set-mode` function) and shows it as the MODE chip.

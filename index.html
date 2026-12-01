@@ -7,15 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
-/* Look: 'console' (instrument panel, the default), 'panel' (matches the wall panel)
-   or 'terminal' (phosphor screen). ?theme=... in the address wins. */
-var THEME_DEFAULT = 'console';
-var THEME = (/[?&]theme=(panel|console|terminal)\b/.exec(location.search) || [])[1] || THEME_DEFAULT;
+/* Look: 'core' (ship's-computer wall with a version per mode, the default), 'console'
+   (instrument panel), 'panel' (matches the wall panel) or 'terminal' (phosphor screen).
+   ?theme=... in the address wins. */
+var THEME_DEFAULT = 'core';
+var THEME = (/[?&]theme=(panel|console|terminal|core)\b/.exec(location.search) || [])[1] || THEME_DEFAULT;
 document.documentElement.setAttribute('data-theme', THEME);
 document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' + {
   panel:    'family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500',
   console:  'family=Orbitron:wght@500;700&family=Chakra+Petch:wght@400;500;600',
-  terminal: 'family=VT323'
+  terminal: 'family=VT323',
+  core:     'family=Antonio:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500'
 }[THEME] + '&display=swap">');
 </script>
 <!--
@@ -449,6 +451,179 @@ html[data-theme="terminal"]{
 [data-theme="terminal"] .story .age{ font-size:1.25rem; }
 [data-theme="terminal"] #news-dots i{ border-radius:0; background:var(--g-deep); }
 [data-theme="terminal"] #news-dots i.on{ background:var(--bg); box-shadow:none; }
+
+/* ══ Look: core ═══════════════════════════════════════════════════
+   A ship's-computer wall: a big clock, an animated core panel whose
+   bars and rings follow the trains and the weather, a status column,
+   a card that changes with the mode, and the headlines running along
+   the bottom. Each mode has its own colours; a service alert on your
+   own lines turns everything red until it clears.
+   Motion is cheap on purpose (opacity and one slow rotation, nothing
+   blurred), and calms down for Night and stops for Movie. */
+[data-theme="core"]{
+  --k-bg:#03050b; --k-panel:#080d18; --k-line:#18223a; --k-ink:#e3eaf7; --k-dim:#6c7a97; --k-faint:#2a3550;
+  --a1:#4aa3ff; --a2:#f2a93b; --a3:#8fd9ff; --a4:#21406e;
+  --kf:"Antonio", "Arial Narrow", sans-serif;
+  --km:"IBM Plex Mono", ui-monospace, monospace;
+}
+[data-theme="core"][data-mode="morning"]{ --a1:#f2a93b; --a2:#ffd37f; --a3:#6cc0ff; --a4:#6a4514; }
+[data-theme="core"][data-mode="evening"]{ --a1:#a08bff; --a2:#ff8fb3; --a3:#62d4e8; --a4:#3c2f78; }
+[data-theme="core"][data-mode="night"]  { --a1:#c9473f; --a2:#9b4a62; --a3:#e2925f; --a4:#3d1514; --k-ink:#c9b9b4; }
+[data-theme="core"][data-mode="away"]   { --a1:#93a7c4; --a2:#f2a93b; --a3:#cbd6e6; --a4:#2a3446; }
+[data-theme="core"][data-mode="movie"]  { --a1:#2fb8a8; --a2:#4f7394; --a3:#86d8cd; --a4:#143633; }
+[data-theme="core"][data-mode="watch-tv"]{ --a1:#4aa3ff; --a2:#36d38c; --a3:#8fd9ff; --a4:#1e4a6a; }
+[data-theme="core"][data-alert="on"]   { --a1:#ff4b4b; --a2:#ff9a72; --a3:#ffb3a6; --a4:#5c1515; }
+
+[data-theme="core"] body{ background:var(--k-bg); color:var(--k-ink); font-family:var(--kf); }
+[data-theme="core"] #wall{ display:none; }
+#core{ display:none; }
+[data-theme="core"] #core{
+  display:grid; height:100%; padding:1.6rem 1.8rem; gap:1rem 1.2rem;
+  grid-template-columns:1fr 29rem;
+  grid-template-rows:8.4rem minmax(0, 1.6fr) minmax(0, 1fr) 3.4rem;
+  grid-template-areas:"head head" "core rail" "card rail" "tick tick";
+}
+
+/* frames: a dark panel, a coloured spine down the left, and a tab across the top */
+#core .kf{ position:relative; min-height:0; background:var(--k-panel); border:2px solid var(--k-line);
+  border-radius:0 1.4rem 1.4rem 0; padding:3.2rem 1.4rem 1.2rem 2.2rem; overflow:hidden; }
+#core .kf::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:.9rem; background:var(--a1);
+  border-radius:0 0 0 0; transition:background .6s; }
+#core .ktab{ position:absolute; left:.9rem; top:0; right:0; height:2.2rem; display:flex; align-items:center; gap:.8rem; }
+#core .ktab b{ height:100%; display:flex; align-items:center; padding:0 1.2rem 0 1rem; background:var(--a2); color:#05070d;
+  font-weight:700; font-size:1.25rem; letter-spacing:.08em; text-transform:uppercase; border-radius:0 0 1.1rem 0;
+  transition:background .6s; }
+#core .ktab i{ flex:1 1 auto; height:.55rem; background:var(--a4); border-radius:.3rem; transition:background .6s; }
+#core .ktab span{ font-family:var(--km); font-size:.85rem; letter-spacing:.14em; text-transform:uppercase; color:var(--k-dim);
+  padding-right:1.2rem; white-space:nowrap; }
+
+/* header */
+#k-head{ grid-area:head; display:flex; align-items:stretch; gap:1.4rem; min-width:0; }
+#k-spine{ flex:0 0 1.2rem; border-radius:.6rem 0 0 .6rem; background:var(--a1); transition:background .6s; }
+#k-time{ display:flex; align-items:flex-start; font-weight:700; color:var(--k-ink); line-height:.86; }
+#k-clock{ font-size:8.6rem; letter-spacing:.01em; font-variant-numeric:tabular-nums; }
+#k-mer{ font-size:2.2rem; margin:.5rem 0 0 .5rem; color:var(--a3); letter-spacing:.06em; }
+#k-datecol{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:.4rem; }
+#k-date{ font-size:2.6rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--a2); line-height:1; transition:color .6s; }
+#k-sub{ margin-top:.6rem; font-family:var(--km); font-size:1rem; letter-spacing:.16em; text-transform:uppercase; color:var(--k-dim);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#k-rule{ display:flex; gap:.4rem; margin-top:.8rem; height:.6rem; }
+#k-rule i{ border-radius:.3rem; background:var(--a1); transition:background .6s; }
+#k-rule i:nth-child(1){ flex:6 1 0; } #k-rule i:nth-child(2){ flex:1 1 0; background:var(--a3); }
+#k-rule i:nth-child(3){ flex:.5 1 0; background:var(--a2); } #k-rule i:nth-child(4){ flex:2 1 0; background:var(--a4); }
+#k-modebox{ flex:0 0 29rem; display:flex; flex-direction:column; justify-content:center; align-items:flex-end;
+  border-right:1.2rem solid var(--a2); border-radius:0 .6rem .6rem 0; padding-right:1.2rem; transition:border-color .6s; }
+#k-mode{ font-size:4.6rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; line-height:.9; color:var(--a1); transition:color .6s; }
+#k-since{ margin-top:.5rem; font-family:var(--km); font-size:.95rem; letter-spacing:.14em; text-transform:uppercase; color:var(--k-dim); }
+
+/* the core panel */
+#k-core{ grid-area:core; display:flex; flex-direction:column; gap:.8rem; }
+.kblocks{ display:flex; gap:.35rem; flex:0 0 auto; }
+.kblocks i{ flex:1 1 0; height:1rem; border-radius:.2rem; background:var(--a4); opacity:.35; animation:kblink 3s infinite; }
+.kblocks i.c1{ background:var(--a1); } .kblocks i.c2{ background:var(--a2); } .kblocks i.c3{ background:var(--a3); }
+@keyframes kblink{ 0%, 100%{ opacity:.18; } 45%{ opacity:.95; } 60%{ opacity:.55; } }
+#k-mid{ flex:1 1 auto; min-height:0; display:flex; align-items:stretch; gap:1.6rem; }
+#k-meters{ flex:0 0 auto; display:flex; gap:.9rem; }
+.kmeter{ display:flex; flex-direction:column; align-items:center; gap:.35rem; width:4.6rem; }
+.kmeter .segs{ flex:1 1 auto; width:100%; display:flex; flex-direction:column-reverse; gap:.22rem; }
+.kmeter .segs i{ flex:1 1 0; border-radius:.18rem; background:var(--k-faint); transition:background .6s; }
+.kmeter .segs i.on{ background:var(--a1); }
+.kmeter:nth-child(2) .segs i.on{ background:var(--a3); }
+.kmeter:nth-child(3) .segs i.on{ background:var(--a2); }
+.kmeter .v{ font-size:1.6rem; font-weight:600; line-height:1; color:var(--k-ink); font-variant-numeric:tabular-nums; }
+.kmeter .l{ font-family:var(--km); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--k-dim); }
+#k-ring{ flex:0 0 auto; position:relative; width:11.4rem; align-self:center; height:11.4rem; margin:0 1rem; }
+#k-ring svg{ position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; }
+#k-ring .spin{ transform-box:fill-box; transform-origin:center; animation:kspin 24s linear infinite; }
+#k-ring .spin2{ transform-box:fill-box; transform-origin:center; animation:kspin 40s linear infinite reverse; }
+@keyframes kspin{ to{ transform:rotate(360deg); } }
+#k-ring-c{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; }
+#k-ring-v{ font-size:3.6rem; font-weight:700; line-height:.9; color:var(--k-ink); font-variant-numeric:tabular-nums; }
+#k-ring-u{ font-size:1.2rem; color:var(--a3); margin-left:.2rem; }
+#k-ring-l{ margin-top:.3rem; font-family:var(--km); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--k-dim); }
+#k-nums{ flex:1 1 auto; min-width:0; display:grid; grid-template-columns:repeat(5, 1fr); align-content:center; gap:.45rem 1rem;
+  font-size:1.45rem; font-weight:600; color:var(--k-dim); font-variant-numeric:tabular-nums; text-align:right; }
+#k-nums b{ font-weight:600; transition:color 1.2s; }
+#k-nums b.hi{ color:var(--a3); } #k-nums b.hot{ color:var(--a2); } #k-nums b.lo{ color:var(--k-faint); }
+#k-status{ align-self:center; display:flex; align-items:center; gap:.7rem; padding:.35rem 1.4rem; border:2px solid var(--k-line);
+  border-radius:2rem; font-family:var(--km); font-size:.95rem; letter-spacing:.16em; text-transform:uppercase; color:var(--k-ink);
+  max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#k-status .dot{ flex:0 0 auto; width:.7rem; height:.7rem; border-radius:50%; background:var(--a1); animation:kpulse 2s ease-in-out infinite; }
+@keyframes kpulse{ 50%{ opacity:.25; } }
+
+/* the status column */
+#k-rail{ grid-area:rail; display:flex; flex-direction:column; }
+#k-rows{ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
+.krow{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; justify-content:center; border-bottom:2px solid var(--k-line); padding:.3rem 0; }
+.krow:last-child{ border-bottom:0; }
+.krow .top{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+.krow .k{ font-size:1.4rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--a3); white-space:nowrap; }
+.krow .v{ font-size:2.3rem; font-weight:700; color:var(--k-ink); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.krow .v small{ font-size:1.1rem; color:var(--k-dim); margin-left:.25rem; letter-spacing:.04em; }
+.krow .s{ font-family:var(--km); font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; color:var(--k-dim);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.krow .bar{ height:.4rem; margin-top:.35rem; border-radius:.2rem; background:var(--k-faint); overflow:hidden; }
+.krow .bar i{ display:block; height:100%; background:var(--a1); border-radius:.2rem; transition:width .6s; }
+.krow.warn .k, .krow.warn .v{ color:var(--a2); }
+
+/* the mode card */
+#k-card{ grid-area:card; display:flex; flex-direction:column; }
+#k-card-body{ flex:1 1 auto; min-height:0; display:flex; gap:1.6rem; align-items:stretch; }
+.kc-big{ font-size:3rem; font-weight:700; line-height:1; color:var(--k-ink); }
+.kc-big.accent{ color:var(--a2); }
+.kc-why{ margin-top:.6rem; font-family:var(--km); font-size:1rem; letter-spacing:.1em; text-transform:uppercase; color:var(--k-dim); }
+.kc-col{ display:flex; flex-direction:column; justify-content:center; min-width:0; }
+.kc-days{ flex:1 1 auto; min-width:0; display:flex; gap:.6rem; }
+.kc-day{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.35rem;
+  border-left:2px solid var(--k-line); }
+.kc-day:first-child{ border-left:0; }
+.kc-day .d{ font-size:1.3rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--a3); }
+.kc-day svg{ width:2.6rem; height:2.6rem; color:var(--a2); }
+.kc-day .t{ font-size:1.7rem; font-weight:700; color:var(--k-ink); white-space:nowrap; }
+.kc-day .t span{ color:var(--k-dim); font-weight:600; }
+.kc-day .p{ font-family:var(--km); font-size:.85rem; color:var(--a3); min-height:1rem; }
+.kc-now{ flex:0 0 auto; display:flex; align-items:center; gap:1rem; padding-right:1.4rem; border-right:2px solid var(--k-line); }
+.kc-now svg{ width:4.6rem; height:4.6rem; color:var(--a2); }
+.kc-now .t{ font-size:5rem; font-weight:700; line-height:.9; }
+.kc-now .s{ font-family:var(--km); font-size:.9rem; letter-spacing:.12em; text-transform:uppercase; color:var(--k-dim); margin-top:.4rem; }
+.kc-pic{ flex:0 0 40%; min-width:0; border-radius:0 1rem 1rem 0; background:#000 center/cover no-repeat; position:relative; }
+.kc-pic .cap{ position:absolute; left:0; right:0; bottom:0; padding:1.6rem 1rem .6rem; background:linear-gradient(transparent, rgba(0,0,0,.85));
+  font-size:1.4rem; font-weight:600; letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* the ticker */
+#k-tick{ grid-area:tick; display:flex; align-items:stretch; gap:.8rem; min-width:0; }
+#k-tick-tag{ flex:0 0 auto; display:flex; align-items:center; padding:0 1.2rem; background:var(--a2); color:#05070d; font-weight:700;
+  font-size:1.35rem; letter-spacing:.1em; text-transform:uppercase; border-radius:1.7rem 0 0 1.7rem; transition:background .6s; }
+#k-tick-win{ flex:1 1 auto; min-width:0; overflow:hidden; position:relative; border-top:2px solid var(--k-line); border-bottom:2px solid var(--k-line); }
+#k-tick-strip{ position:absolute; left:0; top:0; bottom:0; display:flex; align-items:center; white-space:nowrap; will-change:transform; }
+#k-tick-strip .it{ font-size:1.65rem; font-weight:600; color:var(--k-ink); padding-right:3rem; letter-spacing:.02em; }
+#k-tick-strip .src{ color:var(--a3); margin-right:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+#k-tick-strip .sq{ display:inline-block; width:.7rem; height:.7rem; background:var(--a2); margin-right:.8rem; vertical-align:.15rem; }
+@keyframes ktick{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-50%,0,0); } }
+#k-tick-n{ flex:0 0 auto; display:flex; align-items:center; padding:0 1.2rem; background:var(--a4); border-radius:0 1.7rem 1.7rem 0;
+  font-family:var(--km); font-size:.9rem; letter-spacing:.14em; color:var(--k-ink); transition:background .6s; }
+
+/* moods */
+[data-theme="core"][data-mode="night"] #core{ opacity:.72; }
+[data-theme="core"][data-mode="night"] .kblocks i{ animation-duration:9s !important; }
+[data-theme="core"][data-mode="night"] #k-ring .spin, [data-theme="core"][data-mode="night"] #k-ring .spin2{ animation-duration:90s; }
+[data-theme="core"][data-mode="movie"] #core{ opacity:.55; }
+[data-theme="core"][data-mode="movie"] .kblocks i, [data-theme="core"][data-mode="movie"] #k-ring .spin,
+[data-theme="core"][data-mode="movie"] #k-ring .spin2, [data-theme="core"][data-mode="movie"] #k-tick-strip,
+[data-theme="core"][data-mode="movie"] #k-status .dot{ animation-play-state:paused; }
+[data-theme="core"][data-alert="on"] #k-status{ border-color:var(--a1); }
+
+/* Watch TV picker, in these colours */
+[data-theme="core"] #watch{ background:var(--k-bg); font-family:var(--kf); }
+[data-theme="core"] #watch-head .eyebrow{ font-family:var(--kf); font-size:1.8rem; font-weight:700; letter-spacing:.1em; color:var(--a2); }
+[data-theme="core"] #watch-clock{ font-family:var(--kf); font-size:3.4rem; color:var(--k-ink); }
+[data-theme="core"] .wtile{ background:var(--k-panel); border:2px solid var(--k-line); border-radius:0 1.4rem 1.4rem 0; }
+[data-theme="core"] .wtile::before{ left:0; right:auto; top:0; bottom:0; width:.9rem; height:auto; border-radius:0; opacity:1; }
+[data-theme="core"] .wtile .wname{ font-family:var(--kf); font-size:3.4rem; letter-spacing:.04em; text-transform:uppercase; }
+[data-theme="core"] .wtile.small .wname{ font-size:1.9rem; }
+[data-theme="core"] .wtile .wnote{ font-family:var(--km); color:var(--k-dim); }
+[data-theme="core"] .wtile.focus{ border-color:var(--a2); box-shadow:0 0 0 .2rem var(--a2); }
+[data-theme="core"] #watch-foot{ font-family:var(--km); color:var(--k-dim); }
 </style>
 </head>
 <body>
@@ -498,6 +673,53 @@ html[data-theme="terminal"]{
     <div id="news-list"></div>
   </section>
 
+</div>
+
+<div id="core">
+  <header id="k-head">
+    <div id="k-spine"></div>
+    <div id="k-time"><span id="k-clock">--:--</span><span id="k-mer"></span></div>
+    <div id="k-datecol">
+      <div id="k-date">&nbsp;</div>
+      <div id="k-sub">&nbsp;</div>
+      <div id="k-rule"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="k-modebox"><div id="k-mode">Home</div><div id="k-since">&nbsp;</div></div>
+  </header>
+  <section id="k-core" class="kf">
+    <div class="ktab"><b id="k-core-tab">Home core</b><i></i><span id="k-core-r"></span></div>
+    <div class="kblocks" id="k-blocks-a"></div>
+    <div id="k-mid">
+      <div id="k-meters"></div>
+      <div id="k-ring">
+        <svg viewBox="0 0 200 200">
+          <circle class="spin" cx="100" cy="100" r="96" fill="none" style="stroke:var(--a4)" stroke-width="3" stroke-dasharray="46 10"/>
+          <circle class="spin2" cx="100" cy="100" r="86" fill="none" style="stroke:var(--a1)" stroke-width="5" stroke-dasharray="120 18 30 18 60 24"/>
+          <circle cx="100" cy="100" r="74" fill="none" style="stroke:var(--k-faint)" stroke-width="9"/>
+          <circle id="k-arc" cx="100" cy="100" r="74" fill="none" style="stroke:var(--a3)" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="0 465" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="62" fill="none" style="stroke:var(--k-line)" stroke-width="2"/>
+        </svg>
+        <div id="k-ring-c"><div><span id="k-ring-v">--</span><span id="k-ring-u"></span></div><div id="k-ring-l">&nbsp;</div></div>
+      </div>
+      <div id="k-nums"></div>
+    </div>
+    <div class="kblocks" id="k-blocks-c"></div>
+    <div id="k-status"><span class="dot"></span><span id="k-status-t">Starting up</span></div>
+  </section>
+  <aside id="k-rail" class="kf">
+    <div class="ktab"><b>Status</b><i></i><span id="k-rail-r"></span></div>
+    <div id="k-rows"></div>
+  </aside>
+  <section id="k-card" class="kf">
+    <div class="ktab"><b id="k-card-tab">Forecast</b><i></i><span id="k-card-r"></span></div>
+    <div id="k-card-body"></div>
+  </section>
+  <footer id="k-tick">
+    <div id="k-tick-tag">News</div>
+    <div id="k-tick-win"><div id="k-tick-strip"></div></div>
+    <div id="k-tick-n"></div>
+  </footer>
 </div>
 
 <section id="watch" hidden>
@@ -610,6 +832,7 @@ function tick(){
   h = h % 12 || 12;
   $('clock').innerHTML = h + ':' + pad(d.getMinutes()) + '<span class="mer">' + mer + '</span>';
   $('date').textContent = d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  paintCoreClock();
 }
 function paintChips(){
   var chips = [], moon = moonPhase(Date.now());
@@ -663,6 +886,7 @@ function fetchWeather(){
     + '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&timeformat=unixtime&forecast_days=6';
   return getJSON(u).then(function(d){
     var c = d.current, dl = d.daily;
+    wxData = d;
     wx = { sunrise:dl.sunrise[0] * 1000, sunset:dl.sunset[0] * 1000 };
     $('wx-place').textContent = LOCATION.name;
     $('wx-icon').innerHTML = icon(iconKey(c.weather_code, !!c.is_day));
@@ -730,17 +954,20 @@ function paintWear(h){
   document.querySelector('#wx-wear .wear-main').textContent = (tomorrow ? 'Tomorrow: ' : '') + main + '.';
   document.querySelector('#wx-wear .wear-why').textContent = why.join(' \u00b7 ');
 
-  var cells = '';
+  var cells = '', hours = [];
   idx.forEach(function(i){
     var hr = new Date(h.time[i] * 1000).getHours();
     if((hr - OUT_FROM) % 2 !== 0) return;
     var p = h.precipitation_probability[i] || 0;
+    hours.push({ d:hourLabel(h.time[i] * 1000).replace(' ', ''), k:iconKey(h.weather_code[i], hr >= 6 && hr < 18),
+                 t:Math.round(h.temperature_2m[i]), p:p });
     cells += '<div class="day"><div class="d">' + esc(hourLabel(h.time[i] * 1000).replace(' ', '')) + '</div>'
       + icon(iconKey(h.weather_code[i], hr >= 6 && hr < 18))
       + '<div class="t num">' + Math.round(h.temperature_2m[i]) + '°</div>'
       + '<div class="p">' + (p >= 20 ? p + '%' : '') + '</div></div>';
   });
   $('wx-hours').innerHTML = cells;
+  wearState = { main:(tomorrow ? 'Tomorrow: ' : '') + main + '.', why:why.join(' \u00b7 '), hours:hours, tomorrow:tomorrow };
 }
 
 /* ── MBTA ──────────────────────────────────────────────────── */
@@ -990,6 +1217,7 @@ function interleave(items){
 function fetchNews(){
   return getJSON(NEWS_URL + '?_=' + Date.now(), { cache:'no-store' }).then(function(d){
     var items = interleave((d.items || []).filter(function(i){ return i.title; }));
+    newsAll = items;
     newsPages = [];
     for(var i = 0; i < items.length; i += NEWS_PER_PAGE) newsPages.push(items.slice(i, i + NEWS_PER_PAGE));
     if(newsPage >= newsPages.length) newsPage = 0;
@@ -1039,6 +1267,8 @@ function applyState(rec){
   var stamp = stampOf(rec.changed_at), first = modeSeen === null, fresh = !first && stamp !== '' && stamp !== modeSeen;
   if(!first && !fresh && rec.mode === mode) return;
   modeSeen = stamp;
+  if(typeof stamp === 'number') modeSince = stamp;
+  if(rec.source) modeSource = rec.source;
   if(rec.mode !== mode){
     mode = rec.mode;
     document.documentElement.setAttribute('data-mode', mode.toLowerCase().replace(/[^a-z]+/g, '-'));
@@ -1055,7 +1285,7 @@ function applyState(rec){
 }
 function pollMode(){
   modeLastPoll = Date.now();
-  return getJSON(MODE_URL + '/rest/v1/current_mode?select=mode,app,changed_at&id=eq.1',
+  return getJSON(MODE_URL + '/rest/v1/current_mode?select=mode,app,source,changed_at&id=eq.1',
                  { headers:{ apikey:MODE_KEY }, cache:'no-store' })
     .then(function(rows){ if(rows && rows[0]) applyState(rows[0]); })
     .catch(function(){});
@@ -1172,6 +1402,225 @@ setInterval(function(){
   if(Date.now() - modeLastPoll >= (modeLive ? MODE_CHECK_MS : MODE_POLL_MS)) pollMode();
 }, 5000);
 
+/* ── Look: core ────────────────────────────────────────────── */
+/* Everything here reads what the other cards already fetched (weather,
+   trains, alerts, headlines, the NASA picture, the mode) and repaints
+   every 2 seconds, touching the page only where something changed. */
+var CORE = THEME === 'core';
+var wxData = null, wearState = null, newsAll = [], modeSince = null, modeSource = '';
+var CORE_COMMUTE = { '':1, morning:1, working:1, 'watch-tv':1 };
+var CORE_STATUS = { morning:'Morning routine', working:'All systems normal', evening:'Evening · winding down',
+  night:'Night · quiet hours', away:'Away mode', movie:'Movie · resting', 'watch-tv':'Watch TV' };
+var CORE_SOURCE = { shortcut:'shortcut', schedule:'schedule', button:'button', siri:'Siri' };
+
+function kSet(el, html){ if(el && el._h !== html){ el.innerHTML = html; el._h = html; } }
+function kText(id, t){ var el = $(id); if(el && el.textContent !== t) el.textContent = t; }
+function modeKey(){ return document.documentElement.getAttribute('data-mode') || ''; }
+function rnd4(){ return String(1000 + Math.floor(Math.random() * 9000)); }
+
+function buildCore(){
+  ['k-blocks-a', 'k-blocks-c'].forEach(function(id){
+    var h = '';
+    for(var i = 0; i < 30; i++){
+      var r = Math.random(), cls = r < .36 ? 'c1' : r < .56 ? 'c3' : r < .68 ? 'c2' : '';
+      h += '<i class="' + cls + '" style="animation-duration:' + (1.8 + Math.random() * 4).toFixed(2) + 's;animation-delay:-'
+         + (Math.random() * 6).toFixed(2) + 's"></i>';
+    }
+    $(id).innerHTML = h;
+  });
+  $('k-meters').innerHTML = [0, 1, 2].map(function(){
+    var s = '';
+    for(var i = 0; i < 12; i++) s += '<i></i>';
+    return '<div class="kmeter"><div class="segs">' + s + '</div><div class="v">--</div><div class="l">&nbsp;</div></div>';
+  }).join('');
+  var n = '';
+  for(var j = 0; j < 20; j++) n += '<b>' + rnd4() + '</b>';
+  $('k-nums').innerHTML = n;
+  setInterval(function(){                       /* a couple of readouts change at a time */
+    if(modeKey() === 'movie') return;
+    var cells = $('k-nums').children;
+    for(var k = 0; k < 2; k++){
+      var c = cells[Math.floor(Math.random() * cells.length)], r = Math.random();
+      c.textContent = rnd4();
+      c.className = r < .25 ? 'hi' : r < .35 ? 'hot' : r < .55 ? 'lo' : '';
+    }
+  }, 900);
+}
+
+function legRows(i){ var st = legState[i]; return st && st.rows ? st.rows.slice(0, MBTA_COUNT) : null; }
+function minsOf(r){ return r.mins <= 0 ? 'Now' : String(r.mins); }
+function soonFrac(r){ return r ? Math.max(0, Math.min(1, 1 - r.mins / MBTA_SOON)) : 0; }
+function rainNext12(){
+  if(!wxData || !wxData.hourly) return null;
+  var h = wxData.hourly, now = Date.now(), best = 0, seen = false;
+  for(var i = 0; i < h.time.length; i++){
+    var t = h.time[i] * 1000;
+    if(t >= now - 3600e3 && t <= now + 12 * 3600e3){ seen = true; best = Math.max(best, h.precipitation_probability[i] || 0); }
+  }
+  return seen ? best : null;
+}
+function meterSet(el, frac, value, label){
+  var segs = el.querySelectorAll('.segs i'), lit = Math.round(frac * segs.length);
+  for(var i = 0; i < segs.length; i++){ var on = i < lit; if(segs[i]._on !== on){ segs[i].className = on ? 'on' : ''; segs[i]._on = on; } }
+  var v = el.querySelector('.v'), l = el.querySelector('.l');
+  if(v.textContent !== value) v.textContent = value;
+  if(l.textContent !== label) l.textContent = label;
+}
+function dayCell(name, key, hi, lo, p){
+  return '<div class="kc-day"><div class="d">' + esc(name) + '</div>' + icon(key)
+    + '<div class="t">' + hi + '°' + (lo == null ? '' : ' <span>' + lo + '°</span>') + '</div>'
+    + '<div class="p">' + (p >= 20 ? p + '%' : '') + '</div></div>';
+}
+function forecastDays(from, count){
+  if(!wxData) return '';
+  var dl = wxData.daily, h = '';
+  for(var i = from; i < Math.min(from + count, dl.time.length); i++){
+    var name = new Date(dl.time[i] * 1000 + 12 * 3600e3).toLocaleDateString('en-US', { weekday:'short', timeZone:'America/New_York' });
+    h += dayCell(name, iconKey(dl.weather_code[i], true), Math.round(dl.temperature_2m_max[i]), Math.round(dl.temperature_2m_min[i]),
+                 dl.precipitation_probability_max[i]);
+  }
+  return '<div class="kc-days">' + h + '</div>';
+}
+function nowBlock(){
+  if(!wxData) return '<div class="kc-now"><div class="kc-col"><div class="kc-big">—</div><div class="kc-why">Checking the sky</div></div></div>';
+  var c = wxData.current, dl = wxData.daily;
+  return '<div class="kc-now">' + icon(iconKey(c.weather_code, !!c.is_day))
+    + '<div class="kc-col"><div class="t">' + Math.round(c.temperature_2m) + '°</div>'
+    + '<div class="s">' + esc(SKY[c.weather_code] || '') + ' · H ' + Math.round(dl.temperature_2m_max[0]) + '° L '
+    + Math.round(dl.temperature_2m_min[0]) + '°</div></div></div>';
+}
+function wearBlock(w){
+  return '<div class="kc-col" style="flex:0 0 ' + (w || 42) + '%"><div class="kc-big accent">' + esc(wearState ? wearState.main : 'Checking the forecast')
+    + '</div><div class="kc-why">' + esc(wearState ? wearState.why : '') + '</div></div>';
+}
+function cardFor(m){
+  var since = modeSince && typeof modeSince === 'number' ? clockTime(modeSince) : '';
+  if(m === 'morning'){
+    var hrs = wearState && wearState.hours ? wearState.hours.map(function(x){ return dayCell(x.d, x.k, x.t, null, x.p); }).join('') : '';
+    return ['Out the door', 'Somerville', wearBlock() + '<div class="kc-days">' + hrs + '</div>'];
+  }
+  if(m === 'evening'){
+    var pic = apod && apod.img
+      ? '<div class="kc-pic" style="flex-basis:34%;background-image:url(&quot;' + esc(apod.img) + '&quot;)"><div class="cap">' + esc(apod.title || '') + '</div></div>' : '';
+    return [wearState && wearState.tomorrow ? 'Tomorrow' : 'Rest of today', 'NASA picture of the day',
+            wearBlock(pic ? 34 : 42) + forecastDays(1, pic ? 2 : 4) + pic];
+  }
+  if(m === 'night') return [wearState && wearState.tomorrow ? 'Tomorrow' : 'Rest of today', 'Quiet hours', wearBlock() + forecastDays(1, 3)];
+  if(m === 'away'){
+    return ['Away', 'Somerville', '<div class="kc-col" style="flex:0 0 34%"><div class="kc-big">Nobody home</div><div class="kc-why">'
+      + (since ? 'Away since ' + esc(since) : 'Away') + '</div></div>' + forecastDays(0, 5)];
+  }
+  if(m === 'movie'){
+    return ['Movie', 'Resting', '<div class="kc-col"><div class="kc-big">Enjoy the movie</div>'
+      + '<div class="kc-why">The dashboard rests until the mode changes</div></div>'];
+  }
+  return ['Forecast', 'Somerville', nowBlock() + forecastDays(1, 5)];
+}
+function railRows(){
+  var rows = [], legs = [[1, 'Red Line'], [0, 'Bus 83']];
+  legs.forEach(function(L){
+    var r = legRows(L[0]), leg = MBTA_LEGS[L[0]];
+    if(!r || !r.length){
+      rows.push('<div class="krow"><div class="top"><span class="k">' + L[1] + '</span><span class="v">—</span></div>'
+        + '<div class="s">' + (r ? 'Nothing running' : 'Unavailable') + '</div><div class="bar"><i style="width:0"></i></div></div>');
+      return;
+    }
+    var to = String(r[0].to || leg.toward || '').split(',')[0];
+    rows.push('<div class="krow"><div class="top"><span class="k">' + L[1] + '</span><span class="v">' + minsOf(r[0])
+      + (r[0].mins > 0 ? '<small>min</small>' : '') + '</span></div>'
+      + '<div class="s">' + (r.length > 1 ? 'then ' + r.slice(1).map(minsOf).join(' · ') + ' · ' : '') + 'to ' + esc(to)
+      + (r[0].scheduled ? ' · timetable' : '') + '</div>'
+      + '<div class="bar"><i style="width:' + (soonFrac(r[0]) * 100).toFixed(0) + '%"></i></div></div>');
+  });
+  var mine = mbtaAlerts ? mbtaAlerts.filter(function(a){ return a.mine; }) : [];
+  var others = mbtaAlerts ? mbtaAlerts.length - mine.length : 0;
+  rows.push('<div class="krow' + (mine.length ? ' warn' : '') + '"><div class="top"><span class="k">Service</span><span class="v">'
+    + (mbtaAlerts === null ? '—' : mine.length ? mine.length + (mine.length > 1 ? ' alerts' : ' alert') : 'Good') + '</span></div>'
+    + '<div class="s">' + esc(mbtaAlerts === null ? 'Checking' : mine.length ? mine[0].text
+      : others ? others + ' elsewhere on the T' : 'No delays on the T') + '</div></div>');
+  if(wxData){
+    var c = wxData.current, dl = wxData.daily;
+    rows.push('<div class="krow"><div class="top"><span class="k">Outside</span><span class="v">' + Math.round(c.temperature_2m)
+      + '°<small>' + esc(SKY[c.weather_code] || '') + '</small></span></div><div class="s">Feels ' + Math.round(c.apparent_temperature)
+      + '° · H ' + Math.round(dl.temperature_2m_max[0]) + '° L ' + Math.round(dl.temperature_2m_min[0])
+      + '° · wind ' + Math.round(c.wind_speed_10m) + ' mph</div></div>');
+    var now = Date.now(), up = now < dl.sunset[0] * 1000;
+    var sunT = up ? dl.sunset[0] * 1000 : (dl.sunrise[1] || dl.sunrise[0]) * 1000;
+    var moon = moonPhase(now);
+    rows.push('<div class="krow"><div class="top"><span class="k">' + (up ? 'Sunset' : 'Sunrise') + '</span><span class="v">'
+      + esc(clockTime(sunT)) + '</span></div><div class="s">' + esc(moon.name) + ' · ' + Math.round(moon.illum * 100) + '% lit</div></div>');
+  }
+  return rows.join('');
+}
+function paintTicker(){
+  var sig = newsAll.map(function(s){ return s.title; }).join('|');
+  var strip = $('k-tick-strip');
+  if(strip._sig === sig) return;
+  strip._sig = sig;
+  if(!newsAll.length){ strip.innerHTML = '<span class="it">Waiting for headlines</span>'; strip.style.animation = 'none'; return; }
+  var one = newsAll.map(function(s){
+    return '<span class="it"><span class="sq"></span><span class="src">' + esc(s.source) + '</span>' + esc(s.title) + '</span>';
+  }).join('');
+  strip.innerHTML = one + one;                     /* twice, so the loop is seamless */
+  var half = strip.scrollWidth / 2;
+  strip.style.animation = 'ktick ' + Math.max(30, Math.round(half / 70)) + 's linear infinite';
+  kText('k-tick-n', newsAll.length + ' STORIES');
+}
+function paintCoreClock(){
+  if(!CORE) return;
+  var d = new Date(), h = d.getHours();
+  kText('k-clock', (h % 12 || 12) + ':' + pad(d.getMinutes()));
+  kText('k-mer', h >= 12 ? 'PM' : 'AM');
+  kText('k-date', d.toLocaleDateString('en-US', { weekday:'long' }) + ' ' + pad(d.getDate()) + ' '
+    + d.toLocaleDateString('en-US', { month:'long' }));
+}
+function paintCore(){
+  if(!CORE) return;
+  var m = modeKey();
+  var mine = mbtaAlerts ? mbtaAlerts.filter(function(a){ return a.mine; }) : [];
+  var alert = mine.length > 0;
+  if(document.documentElement.getAttribute('data-alert') !== (alert ? 'on' : 'off'))
+    document.documentElement.setAttribute('data-alert', alert ? 'on' : 'off');
+
+  /* header */
+  kText('k-mode', mode || 'Home');
+  var since = modeSince && typeof modeSince === 'number' ? 'Since ' + clockTime(modeSince) : '';
+  kText('k-since', [since, CORE_SOURCE[modeSource] || ''].filter(Boolean).join(' · ') || 'Home');
+  var sub = [LOCATION.name];
+  if(wxData) sub.push(Math.round(wxData.current.temperature_2m) + '° ' + (SKY[wxData.current.weather_code] || ''));
+  sub.push('Moon ' + Math.round(moonPhase(Date.now()).illum * 100) + '%');
+  kText('k-sub', sub.join('  ·  '));
+
+  /* core: meters, ring, status */
+  var red = legRows(1), bus = legRows(0), rain = rainNext12();
+  var meters = $('k-meters').children;
+  meterSet(meters[0], soonFrac(red && red[0]), red && red[0] ? minsOf(red[0]) : '--', 'Red');
+  meterSet(meters[1], soonFrac(bus && bus[0]), bus && bus[0] ? minsOf(bus[0]) : '--', '83');
+  meterSet(meters[2], rain == null ? 0 : rain / 100, rain == null ? '--' : rain + '%', 'Rain');
+  var v = '--', u = '', l = '', f = 0;
+  if(CORE_COMMUTE[m] && red && red[0]){
+    v = red[0].mins <= 0 ? 'Now' : String(red[0].mins); u = red[0].mins > 0 ? 'min' : ''; l = 'Red Line'; f = soonFrac(red[0]);
+  }else if(wxData){
+    var t = Math.round(wxData.current.temperature_2m);
+    v = t + '°'; l = 'Outside'; f = Math.max(0, Math.min(1, t / 100));
+  }
+  kText('k-ring-v', v); kText('k-ring-u', u); kText('k-ring-l', l);
+  var arc = $('k-arc'), da = (465 * f).toFixed(1) + ' 465';
+  if(arc.getAttribute('stroke-dasharray') !== da) arc.setAttribute('stroke-dasharray', da);
+  kText('k-status-t', alert ? 'Service alert · ' + mine[0].text : (CORE_STATUS[m] || 'All systems normal'));
+  var live = legState.some(function(st){ return st.rows && st.rows.slice(0, MBTA_COUNT).some(function(r){ return !r.scheduled; }); });
+  kText('k-core-r', legState.some(function(st){ return st.rows && st.rows.length; }) ? (live ? 'MBTA · live' : 'MBTA · timetable') : 'MBTA · offline');
+  kText('k-core-tab', m === 'morning' ? 'Commute core' : 'Home core');
+
+  /* status column, mode card, ticker */
+  kSet($('k-rows'), railRows());
+  kText('k-rail-r', clockTime(Date.now()));
+  var card = cardFor(m);
+  kText('k-card-tab', card[0]); kText('k-card-r', card[1]);
+  kSet($('k-card-body'), card[2]);
+  paintTicker();
+}
+
 /* ── Start ─────────────────────────────────────────────────── */
 tick(); paintChips(); paintMbta(); paintNews();
 setInterval(tick, 1000);
@@ -1182,6 +1631,7 @@ fetchAlerts();   setInterval(fetchAlerts, 5 * 60 * 1000);
 fetchNasa();     setInterval(fetchNasa, 60 * 60 * 1000);
 fetchNews();     setInterval(fetchNews, 10 * 60 * 1000);
 pollMode();      connectMode();
+if(CORE){ buildCore(); paintCore(); setInterval(paintCore, 2000); }
 setInterval(nextNewsPage, NEWS_PAGE_MS);
 </script>
 </body>
