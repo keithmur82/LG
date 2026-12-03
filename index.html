@@ -1451,22 +1451,22 @@ function buildCore(){
   var n = '';
   for(var j = 0; j < 8; j++) n += '<b>' + rnd4() + '</b>';
   $('k-nums').innerHTML = n;
+  // One beat every 2 s for everything that changes on the page, so the TV redraws once instead of at two
+  // different rhythms (each redraw can make the scrolling ticker stutter): 14 blocks fade to a new level and
+  // two readouts change. A third as often at night; nothing during a movie.
   var kBeat = 0;
-  setInterval(function(){                       /* ten blocks fade to a new level at a time; a third as often at night */
+  setInterval(function(){
     var m = modeKey();
     if(m === 'movie' || document.hidden || (m === 'night' && kBeat++ % 3)) return;
     var bs = document.querySelectorAll('#core .kblocks i');
-    for(var k = 0; k < 10; k++) bs[Math.floor(Math.random() * bs.length)].style.opacity = kLevel();
-  }, 1400);
-  setInterval(function(){                       /* a couple of readouts change at a time */
-    if(modeKey() === 'movie' || document.hidden) return;
+    for(var k = 0; k < 14; k++) bs[Math.floor(Math.random() * bs.length)].style.opacity = kLevel();
     var cells = $('k-nums').children;
-    for(var k = 0; k < 2; k++){
+    for(var q = 0; q < 2; q++){
       var c = cells[Math.floor(Math.random() * cells.length)], r = Math.random();
       c.textContent = rnd4();
       c.className = r < .25 ? 'hi' : r < .35 ? 'hot' : r < .55 ? 'lo' : '';
     }
-  }, 900);
+  }, 2000);
 }
 
 function legRows(i){ var st = legState[i]; return st && st.rows ? st.rows.slice(0, MBTA_COUNT) : null; }
@@ -1596,7 +1596,9 @@ function paintTicker(){
   var half = Math.round(strip.scrollWidth / 2), kf = $('k-tick-kf');
   if(!kf){ kf = document.createElement('style'); kf.id = 'k-tick-kf'; document.head.appendChild(kf); }
   kf.textContent = '@keyframes ktickpx{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-' + half + 'px,0,0); } }';
-  strip.style.animation = 'ktickpx ' + Math.max(30, Math.round(half / 70)) + 's linear infinite';
+  // Exactly one pixel per frame (60 px a second on the TV's 60 Hz screen). Uneven steps, like the old 1.17 px a
+  // frame, made the text judder as it snapped between 1 and 2 pixel moves.
+  strip.style.animation = 'ktickpx ' + (half / 60).toFixed(3) + 's linear infinite';
   kText('k-tick-n', newsAll.length + ' STORIES');
 }
 function paintCoreClock(){
