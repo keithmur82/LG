@@ -45,7 +45,7 @@ RENEW_URL = 'https://developer.lge.com/secure/ResetDevModeSession.dev?sessionTok
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEY_FILES = ('webos_rsa', 'webos_rsa.txt')
 SETTINGS_FILE = os.path.join(HERE, 'tv_settings.json')
-DEFAULT_IP = '192.168.0.168'
+DEFAULT_IP = '192.168.0.18'          # the TV's wired address (Ethernet since Dec 3, 2026)
 
 
 # ---------- small helpers (work in Pythonista and on a desktop) ----------
