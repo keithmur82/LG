@@ -606,10 +606,16 @@ html[data-theme="terminal"]{
 #k-tick-tag{ flex:0 0 auto; display:flex; align-items:center; padding:0 1.2rem; background:var(--a2); color:#05070d; font-weight:700;
   font-size:1.35rem; letter-spacing:.1em; text-transform:uppercase; border-radius:1.7rem 0 0 1.7rem; transition:background .6s; }
 #k-tick-win{ flex:1 1 auto; min-width:0; overflow:hidden; position:relative; border-top:2px solid var(--k-line); border-bottom:2px solid var(--k-line); }
-#k-tick-strip{ position:absolute; left:0; top:0; bottom:0; display:flex; align-items:center; white-space:nowrap; will-change:transform; }
-#k-tick-strip .it{ font-size:1.65rem; font-weight:600; color:var(--k-ink); padding-right:3rem; letter-spacing:.02em; }
-#k-tick-strip .src{ color:var(--a3); margin-right:.8rem; letter-spacing:.08em; text-transform:uppercase; }
-#k-tick-strip .sq{ display:inline-block; width:.7rem; height:.7rem; background:var(--a2); margin-right:.8rem; vertical-align:.15rem; }
+/* One headline at a time, fading into the next every 8 s (16 s at night): no scrolling, so almost no work for the TV.
+   Two slots on top of each other, each its own layer, so the fade is the GPU's job. */
+#k-tick-win .kt{ position:absolute; left:0; right:0; top:0; bottom:0; display:flex; align-items:center; padding:0 .6rem;
+  font-size:1.65rem; font-weight:600; color:var(--k-ink); letter-spacing:.02em; white-space:nowrap; overflow:hidden;
+  opacity:0; will-change:opacity; transition:opacity .9s ease-in-out; }
+#k-tick-win .kt.on{ opacity:1; }
+#k-tick-win .kt.long{ font-size:1.3rem; }
+#k-tick-win .tt{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+#k-tick-win .src{ flex:0 0 auto; color:var(--a3); margin-right:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+#k-tick-win .sq{ flex:0 0 auto; width:.7rem; height:.7rem; background:var(--a2); margin-right:.8rem; }
 #k-tick-n{ flex:0 0 auto; display:flex; align-items:center; padding:0 1.2rem; background:var(--a4); border-radius:0 1.7rem 1.7rem 0;
   font-family:var(--km); font-size:.9rem; letter-spacing:.14em; color:var(--k-ink); transition:background .6s; }
 
@@ -622,7 +628,7 @@ html[data-theme="terminal"]{
 [data-theme="core"][data-mode="night"] #k-ring .spin, [data-theme="core"][data-mode="night"] #k-ring .spin2{ animation-duration:90s; }
 [data-theme="core"][data-mode="movie"] #core::after{ opacity:.45; }
 [data-theme="core"][data-mode="movie"] #k-ring .spin,
-[data-theme="core"][data-mode="movie"] #k-ring .spin2, [data-theme="core"][data-mode="movie"] #k-tick-strip,
+[data-theme="core"][data-mode="movie"] #k-ring .spin2,
 [data-theme="core"][data-mode="movie"] #k-status .dot{ animation-play-state:paused; }
 [data-theme="core"][data-alert="on"] #k-status{ border-color:var(--a1); }
 
@@ -731,7 +737,7 @@ html[data-theme="terminal"]{
   </section>
   <footer id="k-tick">
     <div id="k-tick-tag">News</div>
-    <div id="k-tick-win"><div id="k-tick-strip"></div></div>
+    <div id="k-tick-win"><div class="kt"></div><div class="kt"></div></div>
     <div id="k-tick-n"></div>
   </footer>
 </div>
@@ -1583,24 +1589,38 @@ function paintView(){
   kText('k-view-t', useApod ? (apod.title || 'Picture of the day') : img ? 'Earth today' : (apod && apod.title) || 'Picture of the day');
   kText('k-view-s', useApod ? 'NASA \u00b7 picture of the day' : img ? 'NASA \u00b7 from a million miles out' : 'NASA');
 }
+var tickAt = -1, tickSlot = 0, tickBeat = 0;
 function paintTicker(){
-  var sig = newsAll.map(function(s){ return s.title; }).join('|');
-  var strip = $('k-tick-strip');
-  if(strip._sig === sig) return;
-  strip._sig = sig;
-  if(!newsAll.length){ strip.innerHTML = '<span class="it">Waiting for headlines</span>'; strip.style.animation = 'none'; return; }
-  var one = newsAll.map(function(s){
-    return '<span class="it"><span class="sq"></span><span class="src">' + esc(s.source) + '</span>' + esc(s.title) + '</span>';
-  }).join('');
-  strip.innerHTML = one + one;                     /* twice, so the loop is seamless */
-  var half = Math.round(strip.scrollWidth / 2), kf = $('k-tick-kf');
-  if(!kf){ kf = document.createElement('style'); kf.id = 'k-tick-kf'; document.head.appendChild(kf); }
-  kf.textContent = '@keyframes ktickpx{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(-' + half + 'px,0,0); } }';
-  // Exactly one pixel per frame (60 px a second on the TV's 60 Hz screen). Uneven steps, like the old 1.17 px a
-  // frame, made the text judder as it snapped between 1 and 2 pixel moves.
-  strip.style.animation = 'ktickpx ' + (half / 60).toFixed(3) + 's linear infinite';
-  kText('k-tick-n', newsAll.length + ' STORIES');
+  var win = $('k-tick-win'), sig = newsAll.map(function(s){ return s.title; }).join('|');
+  if(win._sig === sig) return;
+  win._sig = sig;
+  tickAt = -1;
+  nextHeadline();
 }
+/* Fades the next headline in over the last one. A long one gets a smaller size, then an ellipsis. */
+function nextHeadline(){
+  var slots = $('k-tick-win').children, el = slots[tickSlot = 1 - tickSlot], old = slots[1 - tickSlot];
+  if(!newsAll.length){
+    el.innerHTML = '<span class="tt">Waiting for headlines</span>';
+    kText('k-tick-n', '');
+  } else {
+    tickAt = (tickAt + 1) % newsAll.length;
+    var st = newsAll[tickAt];
+    el.innerHTML = '<span class="sq"></span><span class="src">' + esc(st.source) + '</span><span class="tt">' + esc(st.title) + '</span>';
+    kText('k-tick-n', (tickAt + 1) + ' OF ' + newsAll.length);
+  }
+  el.className = 'kt';
+  var tt = el.querySelector('.tt');
+  if(tt && tt.scrollWidth > tt.clientWidth + 2) el.className = 'kt long';
+  el.className += ' on';
+  old.className = old.className.replace(/ on$/, '');
+}
+setInterval(function(){
+  var m = modeKey();
+  if(!CORE || m === 'movie' || document.hidden || newsAll.length < 2 || (m === 'night' && tickBeat++ % 2)) return;
+  nextHeadline();
+}, 8000);
+
 function paintCoreClock(){
   if(!CORE) return;
   var d = new Date(), h = d.getHours();
