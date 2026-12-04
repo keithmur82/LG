@@ -1,35 +1,287 @@
 {
- "updated": "2026-12-03T04:52:52+00:00",
+ "updated": "2026-12-04T05:52:53+00:00",
  "items": [
   {
-   "title": "Trump administration proposes new school lunch rules and a definition of ultraprocessed food",
-   "url": "https://www.npr.org/2026/12/02/nx-s1-6062911/trump-administration-proposes-new-school-lunch-rules-and-a-definition-of-ultraprocessed-food",
-   "published": 1796272356000,
+   "title": "Bitcoin hits two-year low over AI encryption fears",
+   "url": "https://www.bbc.co.uk/news/articles/cw5y12262y5no?at_medium=RSS&at_campaign=rss",
+   "published": 1796363105000,
+   "source": "BBC"
+  },
+  {
+   "title": "Imagine a Christmas tree on its side rolling down Huntington Avenue",
+   "url": "https://www.universalhub.com/2026/imagine-christmas-tree-its-side-rolling-down-huntington-avenue",
+   "published": 1796360842000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her murder",
+   "url": "https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&at_campaign=rss",
+   "published": 1796359128000,
+   "source": "BBC"
+  },
+  {
+   "title": "Exiled opposition leader Edmundo González returns to Venezuela",
+   "url": "https://www.bbc.co.uk/news/articles/c3702117kdj5o?at_medium=RSS&at_campaign=rss",
+   "published": 1796358151000,
+   "source": "BBC"
+  },
+  {
+   "title": "US 'concerned' by reported plans to fund BBC with streaming service fee",
+   "url": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss",
+   "published": 1796355576000,
+   "source": "BBC"
+  },
+  {
+   "title": "Number of billionaires hits record high, banking giant says",
+   "url": "https://www.bbc.co.uk/news/articles/cm742wxl49p1o?at_medium=RSS&at_campaign=rss",
+   "published": 1796349116000,
+   "source": "BBC"
+  },
+  {
+   "title": "Ex-Nasa contractor stole moon rover wheel to sell on Facebook",
+   "url": "https://www.bbc.co.uk/news/articles/c6rmgld3l4p1o?at_medium=RSS&at_campaign=rss",
+   "published": 1796348474000,
+   "source": "BBC"
+  },
+  {
+   "title": "How 2026 became one of the most extraordinary weather years on record",
+   "url": "https://www.bbc.co.uk/weather/articles/ck4gn6504462o?at_medium=RSS&at_campaign=rss",
+   "published": 1796345760000,
+   "source": "BBC"
+  },
+  {
+   "title": "Taylor Swift addresses why she has not released photos of her wedding dress",
+   "url": "https://www.bbc.co.uk/news/articles/c69vwx1rdx18o?at_medium=RSS&at_campaign=rss",
+   "published": 1796345516000,
+   "source": "BBC"
+  },
+  {
+   "title": "Tesla shareholders lavish praise on Elon Musk and his robots — and avoid SpaceX merger talks",
+   "url": "https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence",
+   "published": 1796342785000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Silicon Valley, is this your king?",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
+   "published": 1796339700000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Rumors of the encryption AI apocalypse keep coming",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
+   "published": 1796338754000,
+   "source": "The Verge"
+  },
+  {
+   "title": "The NSA's six steps to prepare for post-quantum cryptography",
+   "url": "https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/",
+   "published": 1796337976000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Man dies after eating cheesesteak, deepening mystery of tick-linked allergy",
+   "url": "https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/",
+   "published": 1796336850000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "How working toward climate goals might affect housing affordability",
+   "url": "https://news.mit.edu/2026/how-working-toward-climate-goals-might-affect-housing-affordability-1203",
+   "published": 1796335800000,
+   "source": "MIT News"
+  },
+  {
+   "title": "Could AI be used to predict pregnancy complications?",
+   "url": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203",
+   "published": 1796335200000,
+   "source": "MIT News"
+  },
+  {
+   "title": "Supreme Court rules against parent challenging state vaccine laws on religious grounds",
+   "url": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs",
+   "published": 1796334901000,
    "source": "NPR"
+  },
+  {
+   "title": "9 big moments from Jensen Huang’s hearing",
+   "url": "https://www.theverge.com/tech/1049951/jensen-huang-congress-testimony-biggest-moments",
+   "published": 1796334438000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Amazon tightens safety rules after AI toys teach kids about knives and sex",
+   "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/",
+   "published": 1796333910000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Congress to Jensen: Seriously?",
+   "url": "https://www.theverge.com/policy/1049918/jensen-huang-nvidia-senate-banking-hearing",
+   "published": 1796333816000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Seeing the future with enterprise AI",
+   "url": "https://news.mit.edu/2026/seeing-future-with-enterprise-ai-kalyan-veeramachaneni-1203",
+   "published": 1796333700000,
+   "source": "MIT News"
+  },
+  {
+   "title": "Twitch’s new CEO says gaming prepared him to become an executive",
+   "url": "https://www.theverge.com/tech/1049976/twitch-new-ceo-stephen-gillett-gaming",
+   "published": 1796333590000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Google’s easy-to-use mesh router is on sale for nearly a third of its usual price",
+   "url": "https://www.theverge.com/gadgets/1049855/google-nest-wifi-pro-mesh-router-cyber-week-deal-sale-2026",
+   "published": 1796333287000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Harvard postpones Congressional orientation, 60 Democrats pledge boycott",
+   "url": "https://www.cambridgeday.com/2026/12/03/harvard-congressional-orientation-democrats-boycott/",
+   "published": 1796330700000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "Two intact royal tombs discovered in Guatemalan jungle",
+   "url": "https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/",
+   "published": 1796330100000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "OpenAI slapped with a human rights complaint over its climate pollution",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+   "published": 1796329366000,
+   "source": "The Verge"
+  },
+  {
+   "title": "The Apollo 11 memorabilia hiding in Rocky for 50 years",
+   "url": "https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/",
+   "published": 1796329352000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Your View: Cambridge student to perform in Boston Ballet’s ‘The Nutcracker’",
+   "url": "https://www.cambridgeday.com/2026/12/03/cambridge-boston-ballet-the-nutcracker/",
+   "published": 1796328107000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "Google gives Googlebook OS some much-needed attention in big December update",
+   "url": "https://arstechnica.com/gadgets/2026/12/first-major-googlebook-update-improves-virtual-desktops-file-management-and-more/",
+   "published": 1796328102000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Ukraine’s robot missions and Russian war casualties both reach record highs",
+   "url": "https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/",
+   "published": 1796327434000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "State decides to replace venerable Beades Bridge with a higher fixed span rather than another drawbridge",
+   "url": "https://www.universalhub.com/2026/state-decides-replace-venerable-beades-bridge-higher-fixed-span-rather",
+   "published": 1796327010000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "NSA advises immediate transition to quantum-safe crypto. What you should know.",
+   "url": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
+   "published": 1796326082000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "What we learned from Nvidia CEO Jensen Huang's Senate testimony",
+   "url": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony",
+   "published": 1796325422000,
+   "source": "NPR"
+  },
+  {
+   "title": "Under scrutiny, Smithsonian announces new director of African American museum",
+   "url": "https://www.npr.org/2026/12/03/nx-s1-6063558/smithsonian-african-american-museum",
+   "published": 1796320097000,
+   "source": "NPR"
+  },
+  {
+   "title": "Councilors approve controversial federal, state security grants, but say Boston won't ease up on ICE",
+   "url": "https://www.universalhub.com/2026/councilors-approve-controversial-federal-state-security-grants-say",
+   "published": 1796319778000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "Greetings from Bahrain, whose ancient fort stands as empires come and go",
+   "url": "https://www.npr.org/2026/12/03/nx-s1-6060476/bahrain-fort-qalat-al-bahrain",
+   "published": 1796319294000,
+   "source": "NPR"
+  },
+  {
+   "title": "Letter: Housing in Cambridge needs bridges within the community",
+   "url": "https://www.cambridgeday.com/2026/12/03/housing-cambridge-needs-bridges/",
+   "published": 1796315277000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "Adrienne Kennedy, a trailblazing playwright, has died at 95",
+   "url": "https://www.npr.org/2026/12/03/1186267326/adrienne-kennedy-obit",
+   "published": 1796314855000,
+   "source": "NPR"
+  },
+  {
+   "title": "Mario sought for repeatedly accosting women at Children's Hospital",
+   "url": "https://www.universalhub.com/2026/mario-sought-repeatedly-accosting-people-childrens-hospital",
+   "published": 1796312914000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "There's a better way to FaceTime with your grandkids",
+   "url": "https://www.npr.org/2026/12/03/g-s1-156611/theres-a-better-way-to-facetime-with-your-grandkids",
+   "published": 1796311696000,
+   "source": "NPR"
+  },
+  {
+   "title": "Three films present diverse views of the American Dream",
+   "url": "https://www.cambridgeday.com/2026/12/03/films-diverse-views-american-dream/",
+   "published": 1796310000000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "India's parliament expansion draws scrutiny over gerrymandering, Modi gains",
+   "url": "https://www.npr.org/2026/12/03/g-s1-156762/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains",
+   "published": 1796307960000,
+   "source": "NPR"
+  },
+  {
+   "title": "Events this week in Cambridge and Somerville: Tree and menorah lightings, solstice celebration and cancer research benefit",
+   "url": "https://www.cambridgeday.com/2026/12/03/events-this-week-cambridge-somerville-14/",
+   "published": 1796307521000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "A mystery Western and a trip down the Yellow Brick Road",
+   "url": "https://www.cambridgeday.com/2026/12/03/mystery-western-yellow-brick-road/",
+   "published": 1796306400000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "SCOTUS skeptical in gun case. And, Nolan Wells' parents discuss fight for answers",
+   "url": "https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells",
+   "published": 1796300642000,
+   "source": "NPR"
+  },
+  {
+   "title": "Exploring the “quality of life” factor in drug development",
+   "url": "https://news.mit.edu/2026/thea-appelbaum-licht-quality-life-drug-development-1203",
+   "published": 1796274000000,
+   "source": "MIT News"
   },
   {
    "title": "School Committee reviews district plan and adopts new meeting rules",
    "url": "https://www.cambridgeday.com/2026/12/02/school-committee-strategic-plan/",
    "published": 1796270616000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "Fort Hood attacker to appeal firing squad execution to US Supreme Court",
-   "url": "https://www.bbc.co.uk/news/articles/cm3rg7gpewl7o?at_medium=RSS&at_campaign=rss",
-   "published": 1796270614000,
-   "source": "BBC"
-  },
-  {
-   "title": "Trump condemns decision to strip John Wayne's name from California airport",
-   "url": "https://www.bbc.co.uk/news/articles/cqj3k8gj8xlgo?at_medium=RSS&at_campaign=rss",
-   "published": 1796269566000,
-   "source": "BBC"
-  },
-  {
-   "title": "Afghans face deportation from US despite fears for their safety",
-   "url": "https://www.bbc.co.uk/news/articles/ck9q8y9zgqe5o?at_medium=RSS&at_campaign=rss",
-   "published": 1796268751000,
-   "source": "BBC"
   },
   {
    "title": "Revolutionary War letter praises “the enchanting bowers of Cambridge”",
@@ -44,118 +296,10 @@
    "source": "Universal Hub"
   },
   {
-   "title": "US charges four British men in kidnapping-for-crypto case",
-   "url": "https://www.bbc.co.uk/news/articles/crgj3n3jpxn7o?at_medium=RSS&at_campaign=rss",
-   "published": 1796267012000,
-   "source": "BBC"
-  },
-  {
-   "title": "Nvidia’s head lawyer just made Jensen Huang look even worse",
-   "url": "https://www.theverge.com/policy/1049204/tim-teter-jensen-huang-congress-interview",
-   "published": 1796264845000,
-   "source": "The Verge"
-  },
-  {
-   "title": "The Papers: 'Harry denied police guard' and 'Bank on a hack'",
-   "url": "https://www.bbc.co.uk/news/articles/cqzr5kd7p138o?at_medium=RSS&at_campaign=rss",
-   "published": 1796261442000,
-   "source": "BBC"
-  },
-  {
-   "title": "Got the winter itch? Here's why - and how to treat it",
-   "url": "https://www.bbc.co.uk/news/articles/cv5y12pelzkro?at_medium=RSS&at_campaign=rss",
-   "published": 1796259465000,
-   "source": "BBC"
-  },
-  {
-   "title": "Here's what we know about China's recent test of a space weapon",
-   "url": "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/",
-   "published": 1796259275000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Hospitals, schools and power plants to be banned from paying hacker ransoms",
-   "url": "https://www.bbc.co.uk/news/articles/c804wv23dk5yo?at_medium=RSS&at_campaign=rss",
-   "published": 1796259158000,
-   "source": "BBC"
-  },
-  {
-   "title": "Change of striker but same story as lack of killer instinct hurts Arsenal",
-   "url": "https://www.bbc.co.uk/sport/football/articles/ck24e60gdq1zo?at_medium=RSS&at_campaign=rss",
-   "published": 1796258217000,
-   "source": "BBC"
-  },
-  {
-   "title": "Letter: Multi-family housing helps counter climate change",
-   "url": "https://www.cambridgeday.com/2026/12/02/letter-mfho-counters-climate-change/",
-   "published": 1796257104000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "In Supreme Court gun case arguments, no slam dunk for either side",
-   "url": "https://www.npr.org/2026/12/02/nx-s1-6061846/supreme-court-gun-case-ar15-connecticut-illinois",
-   "published": 1796255637000,
-   "source": "NPR"
-  },
-  {
-   "title": "GameStop is auctioning off the ‘Game Informer Vault’",
-   "url": "https://www.theverge.com/games/1049178/gamestop-game-informer-vault-auction",
-   "published": 1796254064000,
-   "source": "The Verge"
-  },
-  {
-   "title": "The iPhone Duo might have more hinge issues",
-   "url": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
-   "published": 1796252670000,
-   "source": "The Verge"
-  },
-  {
-   "title": "'No parent should have to fight this hard' says Nolan Wells' mother",
-   "url": "https://www.npr.org/2026/12/02/nx-s1-6060762/nolan-wells-parents-elmore-wonsley-christine-wonsley-death-congress-investigation",
-   "published": 1796250734000,
-   "source": "NPR"
-  },
-  {
-   "title": "Regattabar looks to hit new notes, will go on ‘tour’ during renovation",
-   "url": "https://www.cambridgeday.com/2026/12/02/regattabar-tour-during-renovations/",
-   "published": 1796249015000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "Google Meet’s new ‘Capturing’ badge shows a call is being recorded",
-   "url": "https://www.theverge.com/tech/1049126/google-meet-capturing-badge-call-recorded-transcribed",
-   "published": 1796248959000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Our 24 favorite Michael Caine performances",
-   "url": "https://arstechnica.com/features/2026/12/our-24-favorite-michael-caine-performances/",
-   "published": 1796248752000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Independent testing shows Army detonation didn’t spread lead through Iowa",
-   "url": "https://arstechnica.com/health/2026/12/iowa-scientists-back-up-epa-findings-of-little-to-no-lead-from-army-detonation/",
-   "published": 1796247700000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "Three years after South Boston's community center re-opened after major renovations, it needs more major renovations",
    "url": "https://www.universalhub.com/2026/three-years-after-south-bostons-community-center-re-opened-after-major",
    "published": 1796246430000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Cricut’s Joy 2 is $60 off and comes with enough supplies for 150 projects",
-   "url": "https://www.theverge.com/gadgets/1048894/cricut-joy-2-bundle-cyber-monday-2026-deal-sale",
-   "published": 1796245200000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Court forces Kalshi to stop offering underage sports gambling in New York",
-   "url": "https://arstechnica.com/tech-policy/2026/12/court-forces-kalshi-to-stop-offering-underage-sports-gambling-in-new-york/",
-   "published": 1796243719000,
-   "source": "Ars Technica"
   },
   {
    "title": "Boston City Council calls for a mostly elected School Committee, in measure mayor says she'll veto",
@@ -170,124 +314,16 @@
    "source": "Universal Hub"
   },
   {
-   "title": "Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost",
-   "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
-   "published": 1796239296000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Second Epstein transparency bill heads to Trump after a unanimous Senate vote",
-   "url": "https://www.npr.org/2026/12/02/nx-s1-6061936/jeffrey-epstein-transparency-house-congress",
-   "published": 1796238702000,
-   "source": "NPR"
-  },
-  {
-   "title": "The CPL’s top 10 November reads",
-   "url": "https://www.cambridgeday.com/2026/12/02/cpls-top-10-november-reads/",
-   "published": 1796238668000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
-   "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
-   "published": 1796238103000,
-   "source": "The Verge"
-  },
-  {
    "title": "Protective casing for microbes may enable therapies for bacterial vaginosis, improving women’s health globally",
    "url": "https://news.mit.edu/2026/protective-casing-microbes-may-enable-bacterial-vaginosis-therapies-1202",
    "published": 1796238000000,
    "source": "MIT News"
   },
   {
-   "title": "Xbox is cracking down on achievement stacking",
-   "url": "https://www.theverge.com/games/1048934/xbox-achievement-stacking-playtest-review",
-   "published": 1796238000000,
-   "source": "The Verge"
-  },
-  {
-   "title": "This big and bold Bose Bluetooth speaker is $120 off right now",
-   "url": "https://www.theverge.com/gadgets/1048776/bose-soundlink-max-lego-fortnite-battle-bus-deal-sale",
-   "published": 1796237553000,
-   "source": "The Verge"
-  },
-  {
-   "title": "City considers selling some municipal buildings",
-   "url": "https://www.cambridgeday.com/2026/12/02/cambridge-may-sell-buildings/",
-   "published": 1796234361000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "'The Havana Syndrome' authors detail mysterious attacks on U.S. diplomats and spies",
-   "url": "https://www.npr.org/2026/12/02/nx-s1-6054029/the-havana-syndrome-authors-detail-mysterious-attacks-on-u-s-diplomats-and-spies",
-   "published": 1796231772000,
-   "source": "NPR"
-  },
-  {
-   "title": "How new materials can beat copper for internal chip wiring",
-   "url": "https://arstechnica.com/science/2026/12/building-nanowires-that-conduct-better-as-they-get-thinner/",
-   "published": 1796231118000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Letter: Leave the multifamily housing ordinance alone",
-   "url": "https://www.cambridgeday.com/2026/12/02/leave-mfho-alone/",
-   "published": 1796230997000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "Amazon agrees to stop dumping hazardous waste in California, pay $20M in fines",
-   "url": "https://arstechnica.com/tech-policy/2026/12/amazon-to-pay-20m-to-settle-california-fight-over-hazardous-waste-dumping/",
-   "published": 1796229153000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Photos: A deluge of rain triggers flooding and mudslides in Southern California",
-   "url": "https://www.npr.org/sections/the-picture-show/2026/12/02/nx-s1-6061788/photos-southern-california-storm",
-   "published": 1796227641000,
-   "source": "NPR"
-  },
-  {
    "title": "Bond-breaking reactions have a surprising preference for loops",
    "url": "https://news.mit.edu/2026/bond-breaking-reactions-have-surprising-preference-for-loops-1202",
    "published": 1796227200000,
    "source": "MIT News"
-  },
-  {
-   "title": "When a judge seemed like she might order ICE to unshackle two immigrants from their GPS ankle bracelets, ICE found another way to monitor them 24/7",
-   "url": "https://www.universalhub.com/2026/when-judge-seemed-she-might-order-ice-unshackle-two-immigrants-their",
-   "published": 1796226472000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Man held without bail for beating this past spring of an 11-year-old outside the Eliot School in the North End",
-   "url": "https://www.universalhub.com/crime/2026/man-held-without-bail-beating-past-spring-11-year-old-outside",
-   "published": 1796220555000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Professor says West Point fired him for challenging climate science censorship",
-   "url": "https://arstechnica.com/tech-policy/2026/12/professor-says-west-point-fired-him-for-challenging-climate-science-censorship/",
-   "published": 1796220081000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "A bigger Parliament, redrawn districts: What Modi's plan could mean for India",
-   "url": "https://www.npr.org/2026/12/02/g-s1-156571/a-bigger-parliament-redrawn-districts-what-modis-plan-could-mean-for-india",
-   "published": 1796216353000,
-   "source": "NPR"
-  },
-  {
-   "title": "Takeaways from Nvidia CEO's closed-door questioning. And, remembering Warren Buffett",
-   "url": "https://www.npr.org/2026/12/02/g-s1-156566/up-first-newsletter-jensen-huang-california-storms-warren-buffett-senate-majority-leader",
-   "published": 1796213190000,
-   "source": "NPR"
-  },
-  {
-   "title": "Letter: Cambridge led the nation on disability rights. Let’s make it state law.",
-   "url": "https://www.cambridgeday.com/2026/12/01/letter-cambridge-disability-rights-state-law/",
-   "published": 1796171948000,
-   "source": "Cambridge Day"
   },
   {
    "title": "Children, AI, and chatbots",
@@ -299,42 +335,6 @@
    "title": "A new form of memory helps robots learn complex skills",
    "url": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
    "published": 1796160900000,
-   "source": "MIT News"
-  },
-  {
-   "title": "Balancing performance while transforming as an integrated power business",
-   "url": "https://news.mit.edu/2026/balancing-performance-while-transforming-integrated-power-business-1201",
-   "published": 1796159400000,
-   "source": "MIT News"
-  },
-  {
-   "title": "An unexpected player in the response to low oxygen",
-   "url": "https://news.mit.edu/2026/unexpected-player-response-to-low-oxygen-1201",
-   "published": 1796158800000,
-   "source": "MIT News"
-  },
-  {
-   "title": "Lincoln Laboratory’s Pamela Evans appointed chair of Air Force Scientific Advisory Board",
-   "url": "https://news.mit.edu/2026/pamela-evans-appointed-air-force-scientific-advisory-board-chair-1201",
-   "published": 1796157900000,
-   "source": "MIT News"
-  },
-  {
-   "title": "Who but W.B. Mason would get pre-storrowed by a tree?",
-   "url": "https://www.universalhub.com/2026/who-wb-mason-would-get-pre-storrowed-tree",
-   "published": 1796156796000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Suspect in June murder in Dorchester nabbed at Roslindale take-out place, police say",
-   "url": "https://www.universalhub.com/2026/suspect-june-murder-dorchester-nabbed-roslindale-take-out-place-police",
-   "published": 1796155940000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "New study improves error correction in quantum systems",
-   "url": "https://news.mit.edu/2026/new-study-improves-error-correction-in-quantum-systems-1201",
-   "published": 1796101200000,
    "source": "MIT News"
   }
  ]
