@@ -1,6 +1,6 @@
 {
   "name": "com.keith.tvdash.service",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Opens the Dashboard app when the TV turns on",
   "main": "service.js",
   "author": "Keith",

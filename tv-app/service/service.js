@@ -16,12 +16,11 @@
  * back whatever was on screen). "status" reports what it has seen, and the
  * Dashboard app shows that in its Settings.
  *
- * Since 1.4.0 it also starts itself when the TV boots: a persistent activity
- * asks the activity manager to call "start" once webOS signals core-boot-done
- * (the way the webOS homebrew community autostarts services), so a power cut,
- * an unplug or the TV restarting no longer leaves it off until the Dashboard
- * app is opened. If the TV refuses the activity, "status" says why
- * (bootArm), and opening the Dashboard app still starts it as before.
+ * Since 1.4.0 it also tries to start itself after the TV reboots, with a
+ * persistent activity (see armBoot), so a power cut, an unplug or the TV
+ * restarting no longer leaves it off until the Dashboard app is opened. If
+ * the TV refuses every way, "status" says why (bootArm), and opening the
+ * Dashboard app still starts it as before.
  *
  * It also checks the home mode every 2 seconds. When the mode changes, it
  * brings the dashboard to the front, even over Sling or Hulu, except for the
@@ -154,28 +153,49 @@ function tick() {
   }
 }
 
-// Asks the activity manager to call "start" every time the TV finishes booting. Persistent, so it survives
-// reboots; "replace" keeps a single copy however often this runs.
-function armBoot() {
-  service.call('luna://com.webos.service.activitymanager/create', {
-    activity: {
-      name: BOOT_ACTIVITY,
-      description: 'Starts the Dashboard helper when the TV boots',
-      type: { foreground: true, persist: true, continuous: true },
-      trigger: {
-        method: 'luna://com.webos.bootManager/getBootStatus',
-        params: { subscribe: true },
-        where: { prop: ['signals', 'core-boot-done'], op: '=', val: true }
-      },
-      callback: { method: 'luna://' + pkgInfo.name + '/start', params: {} }
-    },
-    start: true,
-    replace: true
-  }, function (m) {
+// Asks the activity manager to start this service by itself after a reboot. LG doesn't document which activities a
+// developer app may create, so it tries three ways, best first, and keeps the first one the TV accepts:
+//   boot   - call "start" when webOS signals core-boot-done (1.4.0 tried only this; refused on Keith's TV);
+//   every  - call "start" every 5 minutes, which also covers a reboot (start does nothing if already running);
+//   launch - open the Dashboard app at boot, which starts this service the way opening it by hand does.
+// Persistent activities survive reboots; "replace" keeps a single copy however often this runs.
+var BOOT_TRIGGER = {
+  method: 'luna://com.webos.bootManager/getBootStatus',
+  params: { subscribe: true },
+  where: { prop: ['signals', 'core-boot-done'], op: '=', val: true }
+};
+var SELF_START = { method: 'luna://' + pkgInfo.name + '/start', params: {} };
+var BOOT_WAYS = [
+  { key: 'boot', type: { foreground: true, persist: true, continuous: true }, trigger: BOOT_TRIGGER, callback: SELF_START },
+  { key: 'every', type: { background: true, persist: true }, schedule: { interval: '5m' }, callback: SELF_START },
+  { key: 'launch', type: { foreground: true, persist: true, continuous: true }, trigger: BOOT_TRIGGER,
+    callback: { method: 'luna://com.webos.applicationManager/launch', params: { id: APP_ID, params: { from: 'boot' } } } }
+];
+var bootTried = [];
+
+function armBoot(i) {
+  i = i || 0;
+  if (i >= BOOT_WAYS.length) { bootArm = 'refused (' + bootTried.join('; ') + ')'; note('boot start refused every way'); return; }
+  var way = BOOT_WAYS[i], activity = { name: BOOT_ACTIVITY + '.' + way.key, description: 'Starts the Dashboard helper after a reboot',
+    type: way.type, callback: way.callback };
+  if (way.trigger) activity.trigger = way.trigger;
+  if (way.schedule) activity.schedule = way.schedule;
+  service.call('luna://com.webos.service.activitymanager/create', { activity: activity, start: true, replace: true }, function (m) {
     var p = (m && m.payload) || {};
-    bootArm = p.returnValue === false ? 'refused: ' + (p.errorText || p.errorCode || '?') : 'armed';
-    note('boot start ' + bootArm);
+    if (p.returnValue === false) {
+      bootTried.push(way.key + ': ' + (p.errorText || p.errorCode || '?'));
+      armBoot(i + 1);
+    } else {
+      bootArm = way.key === 'boot' ? 'armed' : 'armed (' + way.key + ')';
+      note('boot start ' + bootArm);
+    }
   });
+}
+
+// An activity that called "start" has to be completed (and restarted) so it fires again next time.
+function finishActivity(act) {
+  if (!act || !act.activityId) return;
+  service.call('luna://com.webos.service.activitymanager/complete', { activityId: act.activityId, restart: true }, function () {});
 }
 
 function start() {
@@ -193,7 +213,8 @@ function start() {
 
 service.register('start', function (message) {
   var p = (message && message.payload) || {};
-  if (p.$activity && !started) { bootStart = true; note('started at boot'); }
+  if (p.$activity && !started) { bootStart = true; note('started by the TV'); }
+  if (p.$activity) finishActivity(p.$activity);
   start();
   message.respond({ returnValue: true, started: started });
 });
