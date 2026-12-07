@@ -16,6 +16,13 @@
  * back whatever was on screen). "status" reports what it has seen, and the
  * Dashboard app shows that in its Settings.
  *
+ * Since 1.4.0 it also starts itself when the TV boots: a persistent activity
+ * asks the activity manager to call "start" once webOS signals core-boot-done
+ * (the way the webOS homebrew community autostarts services), so a power cut,
+ * an unplug or the TV restarting no longer leaves it off until the Dashboard
+ * app is opened. If the TV refuses the activity, "status" says why
+ * (bootArm), and opening the Dashboard app still starts it as before.
+ *
  * It also checks the home mode every 2 seconds. When the mode changes, it
  * brings the dashboard to the front, even over Sling or Hulu, except for the
  * modes in STAY_MODES (Movie), which never interrupt. A Watch TV change that
@@ -51,6 +58,8 @@ function squash(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, 
 var modeSeen = null, modeName = '', modeError = '';
 
 var started = false, keepAlive = null, powerSub = null;
+var BOOT_ACTIVITY = 'com.keith.tvdash.service.boot';
+var bootArm = '', bootStart = false;
 var powerState = '', powerOk = null, powerError = '';
 var lastTick = Date.now(), lastOpen = 0, opens = 0, log = [];
 
@@ -94,6 +103,8 @@ function watchPower() {
     powerOk = true;
     var key = String(p.state || '') + (p.processing ? ' (' + p.processing + ')' : '');
     if (key !== powerState) note('power ' + key);
+    // Started by the boot activity with the screen on (someone turned the TV on after a power cut): show the dashboard.
+    if (bootStart && !powerState && key === 'Active') openDashboard('boot', 6000);
     // Back to plain "Active" from any other state = the TV came on.
     if (key === 'Active' && powerState && powerState !== 'Active') openDashboard('power on');
     powerState = key;
@@ -143,9 +154,34 @@ function tick() {
   }
 }
 
+// Asks the activity manager to call "start" every time the TV finishes booting. Persistent, so it survives
+// reboots; "replace" keeps a single copy however often this runs.
+function armBoot() {
+  service.call('luna://com.webos.service.activitymanager/create', {
+    activity: {
+      name: BOOT_ACTIVITY,
+      description: 'Starts the Dashboard helper when the TV boots',
+      type: { foreground: true, persist: true, continuous: true },
+      trigger: {
+        method: 'luna://com.webos.bootManager/getBootStatus',
+        params: { subscribe: true },
+        where: { prop: ['signals', 'core-boot-done'], op: '=', val: true }
+      },
+      callback: { method: 'luna://' + pkgInfo.name + '/start', params: {} }
+    },
+    start: true,
+    replace: true
+  }, function (m) {
+    var p = (m && m.payload) || {};
+    bootArm = p.returnValue === false ? 'refused: ' + (p.errorText || p.errorCode || '?') : 'armed';
+    note('boot start ' + bootArm);
+  });
+}
+
 function start() {
   if (started) return;
   started = true;
+  armBoot();
   service.activityManager.create('keepAlive', function (activity) { keepAlive = activity; note('keepAlive on'); });
   watchPower();
   lastTick = Date.now();
@@ -156,6 +192,8 @@ function start() {
 }
 
 service.register('start', function (message) {
+  var p = (message && message.payload) || {};
+  if (p.$activity && !started) { bootStart = true; note('started at boot'); }
   start();
   message.respond({ returnValue: true, started: started });
 });
@@ -165,6 +203,7 @@ service.register('status', function (message) {
     returnValue: true,
     started: started,
     keepAlive: !!keepAlive,
+    bootArm: bootArm,
     powerState: powerState,
     powerOk: powerOk,
     powerError: powerError,

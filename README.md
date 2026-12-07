@@ -13,17 +13,21 @@ Dashboard for the living-room LG TV (43UQ7590PUB, webOS 22).
 - **`tv-app/`**: the webOS app that shows the page full screen, its source, and
   `tv_install.py`, the Pythonista installer. `tv-app/service/` is a small background
   service packaged with it (1.1.0+) that reopens the dashboard when the TV turns on;
-  its status shows at the bottom of the app's Settings. Package with
-  `ares-package app service`.
+  since 1.4.0 it also starts itself when the TV boots (a persistent boot activity),
+  so a power cut or unplug doesn't leave it off. Its status shows at the bottom of
+  the app's Settings, including "starts at boot". Package with
+  `python3 tv-app/build_ipk.py` (or `ares-package app service`).
 
 Updating:
 - Changes to `index.html` (the page) need nothing on the TV: GitHub Pages
   publishes them and the app loads the page.
-- Changes to the TV app itself: build the new `.ipk`, put it in `tv-app/`, and
-  point `tv-app/latest.json` at it. Then run `tv_install.py` in Pythonista. It
+- Changes to the TV app itself: bump the version in `app/appinfo.json` and
+  `service/package.json`, then run `python3 tv-app/build_ipk.py`, which builds the
+  `.ipk` in `tv-app/` and points `tv-app/latest.json` at it. Then run `tv_install.py` in Pythonista. It
   downloads whatever `latest.json` names, installs it only if it's newer than
   what the TV has, and resets the Developer Mode timer either way. It also
-  starts the background helper (which a full TV restart stops), and replaces
+  starts the background helper (needed after a full TV restart only if the boot
+  start is refused; see Settings), and replaces
   itself with `tv-app/tv_install.py` from main whenever that changes.
 
 Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
