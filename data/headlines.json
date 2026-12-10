@@ -1,17 +1,143 @@
 {
- "updated": "2026-12-09T23:24:08+00:00",
+ "updated": "2026-12-10T11:33:33+00:00",
  "items": [
+  {
+   "title": "Data of 1.7 million passengers stolen in Singapore Changi airport hack",
+   "url": "https://www.bbc.co.uk/news/articles/cmde1j27l2r8o?at_medium=RSS&at_campaign=rss",
+   "published": 1796901953000,
+   "source": "BBC"
+  },
+  {
+   "title": "Eritrean nationals blocked from visiting UK",
+   "url": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o?at_medium=RSS&at_campaign=rss",
+   "published": 1796901836000,
+   "source": "BBC"
+  },
+  {
+   "title": "FBI Director Kash Patel made unannounced Russia visit, US confirms",
+   "url": "https://www.bbc.co.uk/news/articles/c9m2jrd2re1lo?at_medium=RSS&at_campaign=rss",
+   "published": 1796901641000,
+   "source": "BBC"
+  },
+  {
+   "title": "Auschwitz survivor Ginette Kolinka dies aged 101",
+   "url": "https://www.bbc.co.uk/news/articles/cq20xydjgpp4o?at_medium=RSS&at_campaign=rss",
+   "published": 1796901094000,
+   "source": "BBC"
+  },
+  {
+   "title": "Flu cases in hospital hit record high as NHS warns of tough winter",
+   "url": "https://www.bbc.co.uk/news/articles/ck782yeq4nw5o?at_medium=RSS&at_campaign=rss",
+   "published": 1796901025000,
+   "source": "BBC"
+  },
+  {
+   "title": "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
+   "url": "https://www.bbc.co.uk/news/articles/c59vw2yyp737o?at_medium=RSS&at_campaign=rss",
+   "published": 1796900151000,
+   "source": "BBC"
+  },
+  {
+   "title": "Bristol City sack Skubala after Derby defeat",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cwj0l5rlpe80o?at_medium=RSS&at_campaign=rss",
+   "published": 1796898953000,
+   "source": "BBC"
+  },
+  {
+   "title": "Boos turn to cheers for Cummins before NZ dig in",
+   "url": "https://www.bbc.co.uk/sport/cricket/articles/c65y1z04y4mro?at_medium=RSS&at_campaign=rss",
+   "published": 1796898637000,
+   "source": "BBC"
+  },
+  {
+   "title": "This California city already had a soda tax. Voters just agreed to double it",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6049119/this-california-city-already-had-a-soda-tax-voters-just-agreed-to-double-it",
+   "published": 1796896800000,
+   "source": "NPR"
+  },
+  {
+   "title": "Nvidia finally releases Reflex 2 to reduce latency on all GeForce RTX GPUs",
+   "url": "https://www.theverge.com/news/1052753/nvidia-reflex-2-release-date-the-finals",
+   "published": 1796896800000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Morning news brief",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6064818/morning-news-brief",
+   "published": 1796896061000,
+   "source": "NPR"
+  },
+  {
+   "title": "What to know about Israel's new government",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government",
+   "published": 1796895884000,
+   "source": "NPR"
+  },
+  {
+   "title": "Napoleon's sword outlived his empire. Now it could fetch millions",
+   "url": "https://www.npr.org/2026/12/10/nx-s1-6071489/napoleon-sword-auction-paris",
+   "published": 1796886794000,
+   "source": "NPR"
+  },
+  {
+   "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
+   "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+   "published": 1796878800000,
+   "source": "MIT News"
+  },
+  {
+   "title": "No GPS? No problem.",
+   "url": "https://news.mit.edu/2026/no-gps-no-problem-1210",
+   "published": 1796878800000,
+   "source": "MIT News"
+  },
+  {
+   "title": "Baseus’ solar-powered dash cam watches your parked car for two weeks, inside and out",
+   "url": "https://www.theverge.com/tech/1053106/baseus-security-v2-pro-dash-cam-4k-parking-sentry-solar-powered",
+   "published": 1796878800000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Your View: Lights and holiday decor from around the community",
+   "url": "https://www.cambridgeday.com/2026/12/09/lights-and-holiday-decor/",
+   "published": 1796874153000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "House passes bill that would ban lawmakers from buying stocks",
+   "url": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
+   "published": 1796868427000,
+   "source": "NPR"
+  },
+  {
+   "title": "Boston council wants legislature to let city bars and clubs stay open an hour later",
+   "url": "https://www.universalhub.com/2026/boston-council-wants-legislature-let-city-bars-and-clubs-stay-open",
+   "published": 1796866094000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "House House confirms it pulled Untitled Goose Game from Xbox",
+   "url": "https://www.theverge.com/games/1053497/untitled-goose-game-house-house-xbox-store-pulled-boycott",
+   "published": 1796863502000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Power is essential, even at Central",
+   "url": "https://www.universalhub.com/2026/power-essential-even-central",
+   "published": 1796861707000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+   "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
+   "published": 1796860059000,
+   "source": "NPR"
+  },
   {
    "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
    "published": 1796858344000,
    "source": "The Verge"
-  },
-  {
-   "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
-   "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
-   "published": 1796858054000,
-   "source": "BBC"
   },
   {
    "title": "NASA's Mars Odyssey orbiter runs out of fuel after 25 years",
@@ -20,34 +146,10 @@
    "source": "Ars Technica"
   },
   {
-   "title": "'It doesn't feel real yet': Robert Pattinson on Bond - as he makes his Dune debut",
-   "url": "https://www.bbc.co.uk/news/articles/cm879qxlp57qo?at_medium=RSS&at_campaign=rss",
-   "published": 1796856782000,
-   "source": "BBC"
-  },
-  {
-   "title": "Named midwife for every woman in maternity overhaul",
-   "url": "https://www.bbc.co.uk/news/articles/cmx201vnwxdpo?at_medium=RSS&at_campaign=rss",
-   "published": 1796855433000,
-   "source": "BBC"
-  },
-  {
-   "title": "Authorities warn adding BBC levy to council tax could see non-payment rise",
-   "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
-   "published": 1796855245000,
-   "source": "BBC"
-  },
-  {
    "title": "Microsoft finally addresses years of complaints about Windows Search",
    "url": "https://arstechnica.com/gadgets/2026/12/microsoft-finally-addresses-years-of-complaints-about-windows-search/",
    "published": 1796854703000,
    "source": "Ars Technica"
-  },
-  {
-   "title": "Real Madrid beat Arsenal in six-goal Champions League thriller",
-   "url": "https://www.bbc.co.uk/sport/football/videos/cmx2rvl9n63xo?at_medium=RSS&at_campaign=rss",
-   "published": 1796854642000,
-   "source": "BBC"
   },
   {
    "title": "Tackling society’s biggest challenges with interdisciplinary expertise",
@@ -62,12 +164,6 @@
    "source": "The Verge"
   },
   {
-   "title": "Inside the BBC funding crisis: Could it still clinch the deal it wants?",
-   "url": "https://www.bbc.co.uk/news/articles/cqj3kpkxyp08o?at_medium=RSS&at_campaign=rss",
-   "published": 1796853156000,
-   "source": "BBC"
-  },
-  {
    "title": "US babies may need extra measles shot as virus runs wild, pediatricians say",
    "url": "https://arstechnica.com/health/2026/12/pediatricians-say-more-babies-should-get-extra-measles-shot-as-outbreaks-rage/",
    "published": 1796852968000,
@@ -78,12 +174,6 @@
    "url": "https://news.mit.edu/2026/mit-science-bowl-high-school-invitational-sees-highest-number-teams-yet-1209",
    "published": 1796852700000,
    "source": "MIT News"
-  },
-  {
-   "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
-   "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss",
-   "published": 1796852494000,
-   "source": "BBC"
   },
   {
    "title": "A love letter to learning",
@@ -104,16 +194,16 @@
    "source": "Universal Hub"
   },
   {
+   "title": "A wit for the ages celebrated in new production",
+   "url": "https://www.cambridgeday.com/2026/12/09/works-jane-austen-abridged/",
+   "published": 1796850955000,
+   "source": "Cambridge Day"
+  },
+  {
    "title": "Unsealed texts show Alice Huang’s alleged role in smuggling Nvidia chips to China",
    "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/",
    "published": 1796850928000,
    "source": "Ars Technica"
-  },
-  {
-   "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
-   "url": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
-   "published": 1796850157000,
-   "source": "BBC"
   },
   {
    "title": "Just how shady is Trump’s Nvidia stock?",
@@ -158,22 +248,10 @@
    "source": "Universal Hub"
   },
   {
-   "title": "YouTube now shows different thumbnails to different people",
-   "url": "https://www.theverge.com/streaming/1053263/youtube-dynamic-different-thumbnails",
-   "published": 1796845671000,
-   "source": "The Verge"
-  },
-  {
    "title": "Harvard library evacuated due to bomb threat",
    "url": "https://www.universalhub.com/2026/harvard-library-evacuated-due-bomb-threat",
    "published": 1796844918000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Anker’s 140W charger can power four gadgets at once, and it’s down to $60",
-   "url": "https://www.theverge.com/gadgets/1053041/anker-charger-140w-4-port-pd-3-1-with-usb-c-cable-deal-sale",
-   "published": 1796844600000,
-   "source": "The Verge"
   },
   {
    "title": "Making social space for the neurodiverse",
@@ -192,12 +270,6 @@
    "url": "https://www.npr.org/2026/12/09/nx-s1-6068232/federal-reserve-trump-interest-rate-inflation",
    "published": 1796843141000,
    "source": "NPR"
-  },
-  {
-   "title": "SteelSeries’ lightweight gaming headset is on sale for under $70 for the first time",
-   "url": "https://www.theverge.com/gadgets/1052959/steelseries-arctis-nova-3-headset-macbook-neo-deal-sale",
-   "published": 1796841106000,
-   "source": "The Verge"
   },
   {
    "title": "Republicans are on divergent paths as they try to avoid another government shutdown",
@@ -224,12 +296,6 @@
    "source": "Universal Hub"
   },
   {
-   "title": "Jensen Huang didn't start the leather jacket trend, and he won't end it either",
-   "url": "https://www.npr.org/2026/12/09/nx-s1-6068124/leather-jacket-jensen-huang-nvidia",
-   "published": 1796833213000,
-   "source": "NPR"
-  },
-  {
    "title": "Opinion: The sun sets at 4 p.m., but kids still need to play",
    "url": "https://www.cambridgeday.com/2026/12/09/better-indoor-play-facilities/",
    "published": 1796832304000,
@@ -246,48 +312,6 @@
    "url": "https://www.universalhub.com/2026/boston-woman-charged-murder-chelsea-football-game",
    "published": 1796826990000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Hacks on water facilities more widespread than previously thought, new research finds",
-   "url": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
-   "published": 1796821200000,
-   "source": "NPR"
-  },
-  {
-   "title": "SCOTUS to weigh third-country deportation policy. And, CEO accused of helping Megaspeed",
-   "url": "https://www.npr.org/2026/12/09/g-s1-158286/up-first-newsletter-megaspeed-nvidia-third-country-removals-fed-rates-alexandria-ocasio-cortez",
-   "published": 1796818233000,
-   "source": "NPR"
-  },
-  {
-   "title": "MIT to site a Google quantum computer at its new Quantum Systems Laboratory",
-   "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
-   "published": 1796815800000,
-   "source": "MIT News"
-  },
-  {
-   "title": "The best games of 2026, picked by NPR's staff",
-   "url": "https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda",
-   "published": 1796810400000,
-   "source": "NPR"
-  },
-  {
-   "title": "Syrians celebrate the anniversary of the fall of a dictator",
-   "url": "https://www.npr.org/2026/12/09/nx-s1-6069812/syria-revolution-war-anniversary",
-   "published": 1796810400000,
-   "source": "NPR"
-  },
-  {
-   "title": "Are you shopping for ACA health insurance? Tell us about your experience",
-   "url": "https://www.npr.org/2026/12/09/g-s1-157512/aca-health-insurance-callout-27",
-   "published": 1796810400000,
-   "source": "NPR"
-  },
-  {
-   "title": "A better way to identify unknown molecules",
-   "url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
-   "published": 1796810400000,
-   "source": "MIT News"
   },
   {
    "title": "CDD MFHO amendments will take time to digest",
@@ -308,33 +332,9 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "Recreo Coffee in West Roxbury re-opens Wednesday",
-   "url": "https://www.universalhub.com/2026/recreo-coffee-west-roxbury-re-opens-wednesday",
-   "published": 1796781420000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Boston councilors consider asking the legislature to allow 3 a.m. bar, club closing times",
-   "url": "https://www.universalhub.com/2026/boston-councilors-consider-asking-legislature-allow-3-am-bar-closing",
-   "published": 1796780122000,
-   "source": "Universal Hub"
-  },
-  {
    "title": "Less than half of Cambridge, Somerville residents have flu shots",
    "url": "https://www.cambridgeday.com/2026/12/08/cambridge-somerville-residents-flu-shots/",
    "published": 1796765373000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "Civic assembly endorses public safety technology with strict conditions",
-   "url": "https://www.cambridgeday.com/2026/12/08/civic-assembly-public-safety-technology/",
-   "published": 1796755666000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "Four women- and non-binary owned businesses coming to Inman Square",
-   "url": "https://www.cambridgeday.com/2026/12/08/women-business-owners-inman-square/",
-   "published": 1796754031000,
    "source": "Cambridge Day"
   }
  ]
