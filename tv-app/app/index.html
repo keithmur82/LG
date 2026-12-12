@@ -185,10 +185,28 @@
 
   // ---------- keep awake ----------
   function keepAwake() {
+    if (scene) { var q = ka.play(); if (q && q.catch) q.catch(function () {}); return; }   // a scene keeps it awake too
     if (cfg.keepAwake) {
       ka.hidden = false;
       var p = ka.play(); if (p && p.catch) p.catch(function () {});
     } else { ka.pause(); ka.hidden = true; }
+  }
+
+  // ---------- scenes ----------
+  // The page can ask for a full-screen video behind it (the fireplace in Reading mode). A webOS app plays one video
+  // at a time, so the scene takes the keep-awake video's place, and the stage turns see-through; the page does too.
+  var scene = '';
+  function setScene(name, src) {
+    scene = name || '';
+    if (scene) {
+      if (ka.getAttribute('src') !== src) ka.setAttribute('src', src);
+      ka.hidden = false;
+      stage.style.background = 'transparent';
+    } else {
+      stage.style.background = '';
+      if (ka.getAttribute('src') !== 'keepawake.mp4') ka.setAttribute('src', 'keepawake.mp4');
+    }
+    keepAwake();
   }
 
   // ---------- loading the dashboard ----------
@@ -367,6 +385,11 @@
     if (m.action === 'keys') {
       pageKeys = !!m.on;
       if (pageKeys) closeBar();
+    } else if (m.action === 'scene') {
+      var src = String(m.src || '');
+      if (m.scene && src.indexOf(pageOrigin() + '/') !== 0) return;     // only video from the dashboard's own site
+      setScene(m.scene, src);
+      toPage({ type: 'tvdash', action: m.scene ? 'scene-on' : 'scene-off' });
     } else if (m.action === 'launch') {
       var id = APPS[m.app];
       if (!id) { toPage({ type: 'tvdash', action: 'launched', app: m.app, ok: false, error: 'unknown app' }); return; }

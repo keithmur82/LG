@@ -643,9 +643,23 @@ html[data-theme="terminal"]{
 [data-theme="core"] .wtile .wnote{ font-family:var(--km); color:var(--k-dim); }
 [data-theme="core"] .wtile.focus{ border-color:var(--a2); box-shadow:0 0 0 .2rem var(--a2); }
 [data-theme="core"] #watch-foot{ font-family:var(--km); color:var(--k-dim); }
+/* Reading: a fireplace with a small warm clock. The TV app plays the fire (media/fireplace.mp4) behind this page, in
+   the one video slot a webOS app gets, and the page turns see-through; anywhere else (or with an older TV app) the
+   still frame shows instead. */
+#fire{ display:none; position:fixed; left:0; top:0; right:0; bottom:0; z-index:60; overflow:hidden;
+  background:#000 url(media/fireplace.jpg) center / cover no-repeat; }
+#fire.live{ background:transparent; }
+html[data-mode="reading"] #fire{ display:block; }
+html[data-mode="reading"] #wall, html[data-mode="reading"] #core, html[data-mode="reading"] #watch{ display:none !important; }
+html[data-mode="reading"].fire-live, html[data-mode="reading"].fire-live body{ background:transparent !important; }
+#fire-ui{ position:absolute; left:4.2rem; top:3.2rem; color:#ffb877; opacity:.82; text-shadow:0 .1rem 1.4rem rgba(0,0,0,.85); }
+#fire-time{ font-family:'Antonio', 'Arial Narrow', sans-serif; font-weight:600; font-size:6.4rem; line-height:1; letter-spacing:.01em; }
+#fire-time span{ font-size:2rem; margin-left:.5rem; vertical-align:top; position:relative; top:.55rem; color:#e09a5c; }
+#fire-sub{ font-family:'IBM Plex Mono', monospace; font-size:1.15rem; letter-spacing:.16em; text-transform:uppercase; color:#d48a55; margin-top:.9rem; }
 </style>
 </head>
 <body>
+<div id="fire" aria-hidden="true"><div id="fire-ui"><div id="fire-time"></div><div id="fire-sub"></div></div></div>
 <div id="wall">
 
   <section id="now">
@@ -848,6 +862,7 @@ function moonPhase(when){
 }
 var wx = null;
 function tick(){
+  if(fireOn) paintFireClock();
   var d = new Date(), h = d.getHours(), mer = h >= 12 ? 'PM' : 'AM';
   h = h % 12 || 12;
   $('clock').innerHTML = h + ':' + pad(d.getMinutes()) + '<span class="mer">' + mer + '</span>';
@@ -1292,6 +1307,7 @@ function applyState(rec){
   if(rec.mode !== mode){
     mode = rec.mode;
     document.documentElement.setAttribute('data-mode', mode.toLowerCase().replace(/[^a-z]+/g, '-'));
+    paintFire();
     paintChips();
     paintMbta();
   }
@@ -1371,9 +1387,13 @@ window.addEventListener('message', function(e){
   if(m.type !== 'tvdash') return;
   if(m.action === 'hello'){
     hostReady = true;
+    if(fireOn){ fireOn = false; paintFire(); }      /* ask again: the app may have loaded us before it could listen */
     if(!$('watch').hidden) toHost({ action:'keys', on:true });
   }else if(m.action === 'key' && !$('watch').hidden){
     watchKey(m.key);
+  }else if(m.action === 'scene-on' && fireOn){
+    $('fire').className = 'live';
+    document.documentElement.classList.add('fire-live');
   }else if(m.action === 'launched' && !m.ok){
     watchSay('Couldn\u2019t open ' + appName(m.app) + (m.error ? ' (' + m.error + ')' : ''));
   }
@@ -1436,6 +1456,31 @@ var CORE_SOURCE = { shortcut:'shortcut', schedule:'schedule', button:'button', s
 function kSet(el, html){ if(el && el._h !== html){ el.innerHTML = html; el._h = html; } }
 function kText(id, t){ var el = $(id); if(el && el.textContent !== t) el.textContent = t; }
 function modeKey(){ return document.documentElement.getAttribute('data-mode') || ''; }
+
+/* ---------- Reading: the fireplace ----------
+   A webOS app gets one video at a time and the TV app's keep-awake video already holds it, so the page asks the app
+   ('scene') to play the fire behind it; the app answers 'scene-on' and the page turns see-through. Until then, or
+   in a browser, the still frame shows. */
+var FIRE_URL = 'media/fireplace.mp4', fireOn = false, fireText = '';
+function paintFire(){
+  var on = modeKey() === 'reading';
+  if(on !== fireOn){
+    fireOn = on;
+    toHost({ action:'scene', scene:on ? 'fire' : '', src:on ? new URL(FIRE_URL, location.href).href : '' });
+    if(!on){ $('fire').className = ''; document.documentElement.classList.remove('fire-live'); }
+  }
+  if(on) paintFireClock();
+}
+function paintFireClock(){
+  var d = new Date(), h = d.getHours();
+  var t = ((h % 12) || 12) + ':' + pad(d.getMinutes()), ap = h < 12 ? 'AM' : 'PM';
+  var sub = d.toLocaleDateString('en-US', { weekday:'long' }) + ' ' + d.getDate() + ' ' + d.toLocaleDateString('en-US', { month:'long' });
+  if(wxData && wxData.current) sub += '  \u00b7  ' + Math.round(wxData.current.temperature_2m) + '\u00b0 ' + (SKY[wxData.current.weather_code] || '');
+  if(t + ap + sub === fireText) return;
+  fireText = t + ap + sub;
+  $('fire-time').innerHTML = t + '<span>' + ap + '</span>';
+  $('fire-sub').textContent = sub;
+}
 function rnd4(){ return String(1000 + Math.floor(Math.random() * 9000)); }
 var K_LEVELS = [.18, .18, .35, .55, .95];
 function kLevel(){ return K_LEVELS[Math.floor(Math.random() * K_LEVELS.length)]; }
@@ -1463,7 +1508,7 @@ function buildCore(){
   var kBeat = 0;
   setInterval(function(){
     var m = modeKey();
-    if(m === 'movie' || document.hidden || (m === 'night' && kBeat++ % 3)) return;
+    if(m === 'movie' || m === 'reading' || document.hidden || (m === 'night' && kBeat++ % 3)) return;
     var bs = document.querySelectorAll('#core .kblocks i');
     for(var k = 0; k < 14; k++) bs[Math.floor(Math.random() * bs.length)].style.opacity = kLevel();
     var cells = $('k-nums').children;
@@ -1617,7 +1662,7 @@ function nextHeadline(){
 }
 setInterval(function(){
   var m = modeKey();
-  if(!CORE || m === 'movie' || document.hidden || newsAll.length < 2 || (m === 'night' && tickBeat++ % 2)) return;
+  if(!CORE || m === 'movie' || m === 'reading' || document.hidden || newsAll.length < 2 || (m === 'night' && tickBeat++ % 2)) return;
   nextHeadline();
 }, 8000);
 

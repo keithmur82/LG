@@ -30,6 +30,11 @@ Updating:
   start is refused; see Settings), and replaces
   itself with `tv-app/tv_install.py` from main whenever that changes.
 
+Reading mode shows a fireplace with a small clock: `media/fireplace.mp4`, a 24-second loop drawn by
+`scripts/fireplace/` (no outside footage). A webOS app plays one video at a time and the TV app's keep-awake
+video holds it, so the page asks the TV app (1.5.0+) to play the fire behind it and turns see-through; in a
+browser or an older TV app the still `media/fireplace.jpg` shows instead.
+
 Settings (location, MBTA stops, NASA key, headline paging) are at the top of the
 script in `index.html`.
 
