@@ -58,7 +58,7 @@ var modeSeen = null, modeName = '', modeError = '';
 
 var started = false, keepAlive = null, powerSub = null;
 var BOOT_ACTIVITY = 'com.keith.tvdash.service.boot';
-var bootArm = '', bootStart = false;
+var bootArm = '', bootStart = false, closeError = '';
 var powerState = '', powerOk = null, powerError = '';
 var lastTick = Date.now(), lastOpen = 0, opens = 0, log = [];
 
@@ -79,6 +79,20 @@ function openDashboard(why, delay) {
       else { opens++; note('opened (' + why + ')'); }
     });
   }, delay === undefined ? LAUNCH_DELAY_MS : delay);
+}
+
+// Since 1.5.1: when a mode change brings the dashboard back, close the streaming apps a few seconds later. A
+// suspended Sling kept enough of the TV's memory that the dashboard was killed and restarted every 30 seconds.
+// Closing an app that isn't running just errors, which is ignored; any other refusal shows in status.
+function closeStreaming() {
+  Object.keys(APP_IDS).forEach(function (k) {
+    service.call('luna://com.webos.applicationManager/closeByAppId', { id: APP_IDS[k] }, function (m) {
+      var p = (m && m.payload) || {};
+      if (p.returnValue !== false) { note('closed ' + k); return; }
+      var why = String(p.errorText || p.errorCode || '');
+      if (!/not running|isn.t running|no such|not found|-101|-102/i.test(why)) closeError = why;
+    });
+  });
 }
 
 function launchApp(id, name) {
@@ -137,6 +151,7 @@ function checkMode() {
       } else if (STAY_MODES.indexOf(squash(row.mode)) < 0) {
         lastOpen = 0;                            // a mode change always gets its own open
         openDashboard('mode ' + row.mode, 0);
+        if (squash(row.mode) !== 'watchtv') setTimeout(closeStreaming, 3000);
       }
     });
   });
@@ -225,6 +240,7 @@ service.register('status', function (message) {
     started: started,
     keepAlive: !!keepAlive,
     bootArm: bootArm,
+    closeError: closeError,
     powerState: powerState,
     powerOk: powerOk,
     powerError: powerError,

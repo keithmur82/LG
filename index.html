@@ -1206,7 +1206,9 @@ function paintNasa(){
     $('apod-title').textContent = apod.title || 'No picture today';
     $('apod-credit').textContent = 'Today\'s APOD is a video · Astronomy Picture of the Day';
   }
-  if(epic && epic.img){
+  // Earth's picture is 1024 px square: only fetch it where it shows (the classic card, or the core viewscreen on
+  // days with no picture of the day), to keep the TV's memory free.
+  if(epic && epic.img && (!CORE || !(apod && apod.img))){
     var el = $('epic'), img = new Image();
     img.onload = function(){ el.style.backgroundImage = 'url("' + epic.img + '")'; };
     img.onerror = function(){ if(epic.fallback) el.style.backgroundImage = 'url("' + epic.fallback + '")'; };

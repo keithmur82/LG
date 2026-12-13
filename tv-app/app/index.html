@@ -491,6 +491,7 @@
       else if (r.powerOk === false) t = 'Open at power-on: on, watching for the TV waking (power state not allowed)';
       else t = 'Open at power-on: on' + (r.opens ? ' \u00b7 opened ' + r.opens + '\u00d7' : '');
       if (r.bootArm) t += ' \u00b7 starts at boot: ' + (r.bootArm.indexOf('armed') === 0 ? 'yes' + r.bootArm.slice(5) : r.bootArm);
+      if (r.closeError) t += ' \u00b7 can\u2019t close apps (' + r.closeError + ')';
       if (r.modeError) t += ' \u00b7 mode check failing (' + r.modeError + ')';
       else if (r.mode) t += ' \u00b7 mode ' + r.mode;
       if (r.log && r.log.length) t += ' \u00b7 last: ' + r.log[r.log.length - 1];
