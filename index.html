@@ -1043,7 +1043,7 @@ function rowsFrom(d, scheduled){
     var rel = p.relationships || {};
     var rid = rel.route && rel.route.data && rel.route.data.id;
     var r = routes[rid] || {};
-    out.push({ mins:mins, to:(r.direction_destinations || [])[a.direction_id] || '',
+    out.push({ mins:mins, at:new Date(t).getTime(), to:(r.direction_destinations || [])[a.direction_id] || '',
                trip:(rel.trip && rel.trip.data && rel.trip.data.id) || '', scheduled:scheduled });
   });
   return out.sort(function(x, y){ return x.mins - y.mins; });
@@ -1057,6 +1057,21 @@ function serviceMinTime(){   // GTFS days run past midnight: 12:30am is 24:30
   if(h < 3) h += 24;
   return pad(h) + ':' + pad(d.getMinutes());
 }
+/* Arrival times are kept with their clock time, so the last good ones keep counting down (for up to ten minutes)
+   when a check fails or the page has just restarted, instead of the T rows going blank. The MBTA allows 20 checks
+   a minute without an API key, and a page restarting over and over can use that up. */
+var LEG_KEEP_MS = 10 * 60 * 1000;
+function ageRows(rows){
+  var now = Date.now();
+  return (rows || []).filter(function(r){ return r.at; }).map(function(r){
+    var c = {}; for(var k in r) c[k] = r[k];
+    c.mins = Math.round((r.at - now) / 60000);
+    return c;
+  }).filter(function(r){ return r.mins >= 0; });
+}
+function keepLegs(){
+  cacheSet('legs', legState.map(function(st){ return { rows:st.rows, all:st.all, at:st.at || 0 }; }));
+}
 function fetchLeg(leg, st){
   var base = { 'filter[stop]':leg.stop, 'filter[route]':leg.route, include:'route',
                'filter[direction_id]':(leg.dir === 0 || leg.dir === 1) ? String(leg.dir) : null };
@@ -1064,6 +1079,7 @@ function fetchLeg(leg, st){
     .then(function(d){
       st.all = rowsFrom(d, false);
       st.rows = toward(leg, st.all);
+      st.at = Date.now();
       if(st.rows.length >= MBTA_COUNT) return;
       /* Buses stop being tracked long before they stop running: top up from the timetable. */
       return getJSON(mbtaURL('schedules', Object.assign({ sort:'departure_time', 'page[limit]':'10',
@@ -1076,10 +1092,28 @@ function fetchLeg(leg, st){
           st.rows = toward(leg, st.all);
         }).catch(function(){});
     })
-    .catch(function(){ st.rows = null; st.all = null; });
+    .catch(function(){
+      var keep = st.at && Date.now() - st.at < LEG_KEEP_MS;
+      st.rows = keep ? ageRows(st.rows) : null;
+      st.all = keep ? ageRows(st.all) : null;
+    });
 }
 function fetchMbta(){
-  return Promise.all(MBTA_LEGS.map(function(leg, i){ return fetchLeg(leg, legState[i]); })).then(paintMbta);
+  return Promise.all(MBTA_LEGS.map(function(leg, i){ return fetchLeg(leg, legState[i]); })).then(function(){
+    keepLegs();
+    paintMbta();
+  });
+}
+/* On a (re)start, show the last times at once; and skip the first check if they're under 25 seconds old. */
+function restoreLegs(){
+  var c = cacheGet('legs', LEG_KEEP_MS), fresh = !!c;
+  if(!c) return false;
+  legState.forEach(function(st, i){
+    var v = c[i] || {};
+    st.rows = v.rows ? ageRows(v.rows) : null; st.all = v.all ? ageRows(v.all) : null; st.at = v.at || 0;
+    if(!st.at || Date.now() - st.at > 25000) fresh = false;
+  });
+  return fresh;
 }
 function fetchAlerts(){
   function q(extra){
@@ -1725,11 +1759,12 @@ function paintCore(){
 }
 
 /* ── Start ─────────────────────────────────────────────────── */
+var legsFresh = restoreLegs();
 tick(); paintChips(); paintMbta(); paintNews();
 setInterval(tick, 1000);
 setInterval(paintChips, 10 * 60 * 1000);
 fetchWeather();  setInterval(fetchWeather, 15 * 60 * 1000);
-fetchMbta();     setInterval(fetchMbta, 30 * 1000);
+if(!legsFresh) fetchMbta();  setInterval(fetchMbta, 30 * 1000);
 fetchAlerts();   setInterval(fetchAlerts, 5 * 60 * 1000);
 fetchNasa();     setInterval(fetchNasa, 60 * 60 * 1000);
 fetchNews();     setInterval(fetchNews, 10 * 60 * 1000);
