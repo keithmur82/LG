@@ -1,23 +1,185 @@
 {
- "updated": "2026-12-16T14:13:46+00:00",
+ "updated": "2026-12-16T22:20:28+00:00",
  "items": [
   {
    "title": "First look: A fairy-tale comedy about a troll, a ghost and a witch",
    "url": "https://www.bbc.co.uk/iplayer/episodes/m0033nbk/watch/p0prz4yh?at_mid=Mnkk9JFNu4&at_campaign=BBC_Trailer_The_Baddies&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m0033nbk&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=BBC_Trailer_The_Baddies&at_bbc_team=BBC",
-   "published": 1798213010000,
+   "published": 1798212960000,
    "source": "BBC"
   },
   {
-   "title": "Avride’s delivery robots are taking over Jersey City — your town could be next",
-   "url": "https://www.theverge.com/transportation/1056424/avride-jersey-city-delivery-robots-citywide-expansion",
-   "published": 1797429600000,
+   "title": "Google says it will let schools turn off its AI features following a $1B settlement",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
+   "published": 1797458502000,
+   "source": "NPR"
+  },
+  {
+   "title": "New BBC licence fee plan for every household set out by culture secretary",
+   "url": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
+   "published": 1797456462000,
+   "source": "BBC"
+  },
+  {
+   "title": "'Morning Edition' hosts revisit their favorite interviews of 2026",
+   "url": "https://www.npr.org/2026/12/16/g-s1-159699/morning-edition-favorite-interviews-2026",
+   "published": 1797454311000,
+   "source": "NPR"
+  },
+  {
+   "title": "Four UN peacekeepers killed by Israeli artillery in southern Syria, agency says",
+   "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&at_campaign=rss",
+   "published": 1797453994000,
+   "source": "BBC"
+  },
+  {
+   "title": "Police drop assault investigation into MP",
+   "url": "https://www.bbc.co.uk/news/articles/cx8dvzv938yvo?at_medium=RSS&at_campaign=rss",
+   "published": 1797453321000,
+   "source": "BBC"
+  },
+  {
+   "title": "This compact 45W power bank with two built-in cables is down to $30",
+   "url": "https://www.theverge.com/gadgets/1057643/baseus-picogo-ar11-power-bank-two-usb-c-cablesdeal-sale",
+   "published": 1797453000000,
    "source": "The Verge"
   },
   {
-   "title": "Playdate is getting a $30 price cut",
-   "url": "https://www.theverge.com/games/1057147/panic-playdate-price-cut",
-   "published": 1797429600000,
+   "title": "'Fear of race riots' led to grooming gang failings, ex-detective tells inquiry",
+   "url": "https://www.bbc.co.uk/news/articles/cm782p85ew04o?at_medium=RSS&at_campaign=rss",
+   "published": 1797452662000,
+   "source": "BBC"
+  },
+  {
+   "title": "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
+   "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply",
+   "published": 1797452516000,
    "source": "The Verge"
+  },
+  {
+   "title": "Alexa is coming to the Amazon Photos app",
+   "url": "https://www.theverge.com/tech/1057600/amazon-alexa-smart-assistant-photos-mobile-app-search",
+   "published": 1797451589000,
+   "source": "The Verge"
+  },
+  {
+   "title": "The gulls knew what was coming",
+   "url": "https://www.universalhub.com/2026/gulls-knew-what-was-coming",
+   "published": 1797451371000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "Sugidama serves lobster with a Japanese twist",
+   "url": "https://www.cambridgeday.com/2026/12/16/sugidama-serves-lobster-japanese-twist/",
+   "published": 1797451140000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "Proposed Nubian Square Ascends building loses five of seven stories, no longer includes Roxbury food hall or lab space",
+   "url": "https://www.universalhub.com/2026/proposed-nubian-square-ascends-building-loses-five-seven-stories-no",
+   "published": 1797450705000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "LG TV firmware suggests performance tuned for reviews site, not real-life content",
+   "url": "https://arstechnica.com/gadgets/2026/12/lg-tv-firmware-suggests-performance-tuned-for-reviews-site-not-real-life-content/",
+   "published": 1797450415000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Avengers: Doomsday is the quintessential Marvel disappointment",
+   "url": "https://www.theverge.com/entertainment/1057402/avengers-doomsday-review",
+   "published": 1797450340000,
+   "source": "The Verge"
+  },
+  {
+   "title": "'We had a great chat': New Harry Potter on meeting Daniel Radcliffe",
+   "url": "https://www.bbc.co.uk/news/videos/cqn83d823z4no?at_medium=RSS&at_campaign=rss",
+   "published": 1797450068000,
+   "source": "BBC"
+  },
+  {
+   "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
+   "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
+   "published": 1797446854000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Man who plotted terror attacks jailed for 20 years",
+   "url": "https://www.bbc.co.uk/news/articles/cmzx9l2w4920o?at_medium=RSS&at_campaign=rss",
+   "published": 1797446697000,
+   "source": "BBC"
+  },
+  {
+   "title": "A blue 5-gallon bucket went viral over the weekend. Yep, a bucket",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6079958/bucket-viral-bluesky-multipail",
+   "published": 1797446256000,
+   "source": "NPR"
+  },
+  {
+   "title": "I tested several cases for the Switch 2 and these are the best",
+   "url": "https://www.theverge.com/reviews/691319/best-switch-2-cases",
+   "published": 1797445900000,
+   "source": "The Verge"
+  },
+  {
+   "title": "You can talk to Muse on Meta’s AI smart glasses now",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+   "published": 1797445800000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Welsh teams 'not a serious option' to join Prem",
+   "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c3zxvjvp80yxo?at_medium=RSS&at_campaign=rss",
+   "published": 1797445731000,
+   "source": "BBC"
+  },
+  {
+   "title": "Google scraps plan to force schools to allow AI summaries to use search",
+   "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+   "published": 1797445259000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Even Apple can’t make ‘health age’ a good idea",
+   "url": "https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app",
+   "published": 1797444000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
+   "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+   "published": 1797443350000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "What can a Democrat-controlled Congress do with Trump in the White House?",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6080365/what-can-a-democrat-controlled-congress-do-with-trump-in-the-white-house",
+   "published": 1797439502000,
+   "source": "NPR"
+  },
+  {
+   "title": "A new maternity billing system starts Jan. 1 and it's no bundle of joy",
+   "url": "https://www.npr.org/2026/12/16/nx-s1-6072178/health-insurance-pregnancy-birth-costs-affordability",
+   "published": 1797438724000,
+   "source": "NPR"
+  },
+  {
+   "title": "Everett approves $1-billion electricity storage plant to replace part of a decaying fuel tank farm",
+   "url": "https://www.universalhub.com/2026/everett-approves-1-billion-electricity-storage-plant-replace-decaying",
+   "published": 1797435468000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips",
+   "url": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
+   "published": 1797434096000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Everyone's pivoting to military space—except this deep space startup",
+   "url": "https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/",
+   "published": 1797432196000,
+   "source": "Ars Technica"
   },
   {
    "title": "Greetings from India's Himalayan village dotted with 'ghost houses'",
@@ -26,82 +188,10 @@
    "source": "NPR"
   },
   {
-   "title": "How will the BBC licence fee change?",
-   "url": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
-   "published": 1797428885000,
-   "source": "BBC"
-  },
-  {
-   "title": "Cult hero Munyua aiming high on Ally Pally return",
-   "url": "https://www.bbc.co.uk/sport/darts/articles/ckgdp8722pjo?at_medium=RSS&at_campaign=rss",
-   "published": 1797428412000,
-   "source": "BBC"
-  },
-  {
-   "title": "Banksy unveils mysterious new artwork in Wales",
-   "url": "https://www.bbc.co.uk/news/articles/cw8dvznpd19yo?at_medium=RSS&at_campaign=rss",
-   "published": 1797428155000,
-   "source": "BBC"
-  },
-  {
-   "title": "Meta launches changes for teens in US following $18bn settlement",
-   "url": "https://www.bbc.co.uk/news/articles/cjzx9lrrnwl1o?at_medium=RSS&at_campaign=rss",
-   "published": 1797427915000,
-   "source": "BBC"
-  },
-  {
-   "title": "Meta will soon limit teens to two hours of scrolling a day and restrict use at night and during school",
-   "url": "https://www.theverge.com/report/1057043/meta-child-safety-settlement-time-limit-teens",
-   "published": 1797427800000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Man City will still qualify for Europe if they win EFL Cup",
-   "url": "https://www.bbc.co.uk/sport/football/articles/c6lyw05nr03eo?at_medium=RSS&at_campaign=rss",
-   "published": 1797427547000,
-   "source": "BBC"
-  },
-  {
-   "title": "Tommy Robinson given suspended jail sentence for harassing journalists",
-   "url": "https://www.bbc.co.uk/news/articles/cj62pyx5w6qgo?at_medium=RSS&at_campaign=rss",
-   "published": 1797427484000,
-   "source": "BBC"
-  },
-  {
-   "title": "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap",
-   "url": "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&at_campaign=rss",
-   "published": 1797427003000,
-   "source": "BBC"
-  },
-  {
-   "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
-   "published": 1797426786000,
-   "source": "The Verge"
-  },
-  {
    "title": "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
    "url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
    "published": 1797426003000,
    "source": "NPR"
-  },
-  {
-   "title": "Siri AI makes the HomePod Mini 2 smarter but slower",
-   "url": "https://www.theverge.com/tech/1055833/homepod-mini-2-siri-ai-hands-on",
-   "published": 1797426000000,
-   "source": "The Verge"
-  },
-  {
-   "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-   "published": 1797426000000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Avengers: Doomsday’s post-credits scene is exclusive to ‘Infinity Vision’",
-   "url": "https://www.theverge.com/entertainment/1057352/avengers-doomsday-post-credits-scene-infinity-vision",
-   "published": 1797425416000,
-   "source": "The Verge"
   },
   {
    "title": "Officer charged with murder in death of Alex Pretti. And, takeaways from G20",
@@ -116,46 +206,10 @@
    "source": "Ars Technica"
   },
   {
-   "title": "AI shopping is glitchy, messy, and maybe great for business",
-   "url": "https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism",
-   "published": 1797422400000,
-   "source": "The Verge"
-  },
-  {
    "title": "A Cambridge startup aims to make a bundle with better forecasting",
    "url": "https://www.cambridgeday.com/2026/12/16/heatshield-creator-uri-kartoun/",
    "published": 1797420300000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "'Screwed-up situation': Firm tied to Lutnick has secretive, Pentagon-funded customer",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6050906/rare-earth-lutnick-commerce-mine",
-   "published": 1797415200000,
-   "source": "NPR"
-  },
-  {
-   "title": "Border Patrol agent charged with murder in killing of Alex Pretti",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6080240/border-patrol-agent-charged-with-murder-in-killing-of-alex-pretti",
-   "published": 1797412176000,
-   "source": "NPR"
-  },
-  {
-   "title": "Speaker Mike Johnson delivers farewell speech",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6079912/speaker-mike-johnson-delivers-farewell-speech",
-   "published": 1797411852000,
-   "source": "NPR"
-  },
-  {
-   "title": "Morning news brief",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6075970/morning-news-brief",
-   "published": 1797411786000,
-   "source": "NPR"
-  },
-  {
-   "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
-   "published": 1797403698000,
-   "source": "NPR"
   },
   {
    "title": "From coding to choreography, Chase Vanias turns imagination into purpose",
@@ -212,39 +266,9 @@
    "source": "Universal Hub"
   },
   {
-   "title": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
-   "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
-   "published": 1797360560000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Google announces Lyria 4 music AI with more \"creative control\"",
-   "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
-   "published": 1797357631000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "24 states challenge Trump admin's \"unlawful power grab\" over sports gambling",
-   "url": "https://arstechnica.com/tech-policy/2026/12/24-states-sue-trump-admin-to-stop-sports-gambling-on-prediction-markets/",
-   "published": 1797356371000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "Board approves replacing Maverick Square hole in the ground with six-story apartment building",
    "url": "https://www.universalhub.com/2026/board-approves-replacing-maverick-square-hole-ground-six-story",
    "published": 1797355569000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Neanderthals used ocher to work reindeer hides during the last Ice Age",
-   "url": "https://arstechnica.com/science/2026/12/neanderthals-used-ocher-to-work-reindeer-hides-during-the-last-ice-age/",
-   "published": 1797354212000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "BPS to block AI-generated answers in school-based Google apps, including search",
-   "url": "https://www.universalhub.com/2026/bps-block-ai-school-based-google-apps-including-search",
-   "published": 1797352678000,
    "source": "Universal Hub"
   },
   {
@@ -278,18 +302,6 @@
    "source": "MIT News"
   },
   {
-   "title": "Arctic saw record greening, worsening ocean acidification in 2026",
-   "url": "https://arstechnica.com/science/2026/12/arctic-saw-record-greening-worsening-ocean-acidification-in-2026/",
-   "published": 1797348808000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Men stabbed at Downtown Crossing subway entrance",
-   "url": "https://www.universalhub.com/crime/2026/men-stabbed-downtown-crossing-subway-entrance",
-   "published": 1797345645000,
-   "source": "Universal Hub"
-  },
-  {
    "title": "Cambridge’s history didn’t begin in 1630: New marker tells an old story",
    "url": "https://www.cambridgeday.com/2026/12/15/cambride-history-indigenous-winthrop-square/",
    "published": 1797319061000,
@@ -312,18 +324,6 @@
    "url": "https://www.cambridgeday.com/2026/12/14/high-school-filmmakers-cctv/",
    "published": 1797305862000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "Powerful and compelling, ‘Mexodus’ is a feast for the ears and the eyes",
-   "url": "https://www.cambridgeday.com/2026/12/14/mexodus-review/",
-   "published": 1797304127000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "Wait, are roses supposed to be doing this in Boston in mid-December?",
-   "url": "https://www.universalhub.com/2026/wait-are-roses-supposed-be-doing-boston-mid-december",
-   "published": 1797287789000,
-   "source": "Universal Hub"
   },
   {
    "title": "Professor Emeritus C. Forbes Dewey Jr., remembered for fundamental discoveries in cardiovascular biology, dies at 91",
