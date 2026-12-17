@@ -1,64 +1,196 @@
 {
- "updated": "2026-12-17T09:39:46+00:00",
+ "updated": "2026-12-17T16:29:32+00:00",
  "items": [
   {
-   "title": "First look: A fairy-tale comedy about a troll, a ghost and a witch",
+   "title": "A fairy-tale comedy about a troll, a ghost and a witch",
    "url": "https://www.bbc.co.uk/iplayer/episodes/m0033nbk/watch/p0prz4yh?at_mid=Mnkk9JFNu4&at_campaign=BBC_Trailer_The_Baddies&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m0033nbk&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=BBC_Trailer_The_Baddies&at_bbc_team=BBC",
    "published": 1798212960000,
    "source": "BBC"
   },
   {
-   "title": "Trump vetoes Epstein files bill minutes before deadline",
-   "url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_medium=RSS&at_campaign=rss",
-   "published": 1797499868000,
+   "title": "US population grows at lowest rate since records began, as more people leave than enter",
+   "url": "https://www.bbc.co.uk/news/articles/cq4gnn299rddo?at_medium=RSS&at_campaign=rss",
+   "published": 1797524867000,
    "source": "BBC"
   },
   {
-   "title": "Morning news brief",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6075971/morning-news-brief",
-   "published": 1797499144000,
+   "title": "Does Andy Burnham's 10-year plan add up?",
+   "url": "https://www.bbc.co.uk/news/articles/cwvg22nvemm7o?at_medium=RSS&at_campaign=rss",
+   "published": 1797523881000,
+   "source": "BBC"
+  },
+  {
+   "title": "After taking abortion pills, most who go to the doctor want to be sure it worked",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6070804/abortion-mifepristone-misoprostol-guttmacher",
+   "published": 1797523200000,
    "source": "NPR"
   },
   {
-   "title": "The evolution of Arsenal - what is the next step for Arteta?",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cqvg2jnmw42no?at_medium=RSS&at_campaign=rss",
-   "published": 1797496999000,
+   "title": "Staircase Books releases first short story collection, ‘Life Drawing & Other Stories’",
+   "url": "https://www.cambridgeday.com/2026/12/17/staircase-books-short-story-collection/",
+   "published": 1797523200000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "Israel's new government condemned for advancing plans for 3,000 settler homes",
+   "url": "https://www.bbc.co.uk/news/articles/c5gm3327y983o?at_medium=RSS&at_campaign=rss",
+   "published": 1797522952000,
    "source": "BBC"
   },
   {
-   "title": "Poundland saved in last-minute rescue deal",
-   "url": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo?at_medium=RSS&at_campaign=rss",
-   "published": 1797495970000,
+   "title": "Sicily to offer €500 a month to stop young people leaving",
+   "url": "https://www.bbc.co.uk/news/articles/cmp3vvkwred1o?at_medium=RSS&at_campaign=rss",
+   "published": 1797522840000,
    "source": "BBC"
   },
   {
-   "title": "The Spurs player who returned four months after brain surgery",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cqrmgy3yn7ymo?at_medium=RSS&at_campaign=rss",
-   "published": 1797494347000,
+   "title": "Medical experts submit new report to challenge Letby appeal evidence",
+   "url": "https://www.bbc.co.uk/news/articles/cwkgrr3y0zreo?at_medium=RSS&at_campaign=rss",
+   "published": 1797522773000,
    "source": "BBC"
   },
   {
-   "title": "Allianz Stadium to stage more events to boost revenue",
-   "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cvwy00663nwro?at_medium=RSS&at_campaign=rss",
-   "published": 1797493398000,
+   "title": "The Halide camera app is now faster at capturing photos",
+   "url": "https://www.theverge.com/tech/1058134/slug-halide-mark-iii-update-faster-process-zero-capture-prora",
+   "published": 1797522656000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Nortje derails England's solid start to Fleming era",
+   "url": "https://www.bbc.co.uk/sport/cricket/articles/ckd6112259v1o?at_medium=RSS&at_campaign=rss",
+   "published": 1797522183000,
    "source": "BBC"
   },
   {
-   "title": "Miscarriage of justice victims deserve payouts for failings, report urges",
-   "url": "https://www.bbc.co.uk/news/articles/ck868z8017p6o?at_medium=RSS&at_campaign=rss",
-   "published": 1797491567000,
+   "title": "Spotify will let you stream your own uploaded music and podcast files anywhere",
+   "url": "https://www.theverge.com/entertainment/1058193/spotify-local-files-streaming-sharing",
+   "published": 1797522115000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Interest rates held at 4% in knife-edge vote but February rise possible",
+   "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+   "published": 1797521648000,
    "source": "BBC"
   },
   {
-   "title": "I've always been called slow & now I know why - Joyce",
-   "url": "https://www.bbc.co.uk/sport/boxing/articles/cme3d0g0wglno?at_medium=RSS&at_campaign=rss",
-   "published": 1797488418000,
-   "source": "BBC"
+   "title": "Events this week in Cambridge and Somerville: Lantern parade, Mexodus and Baroque New Year concert",
+   "url": "https://www.cambridgeday.com/2026/12/17/events-this-week-cambridge-somerville-16/",
+   "published": 1797519600000,
+   "source": "Cambridge Day"
   },
   {
-   "title": "Trump vetoes Epstein transparency bill, as lawmakers look to override",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6070704/donald-trump-veto-jeffrey-epstein",
-   "published": 1797485169000,
+   "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
+   "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+   "published": 1797519600000,
+   "source": "The Verge"
+  },
+  {
+   "title": "GTA VI had the biggest game launch in US history",
+   "url": "https://www.theverge.com/entertainment/1058062/gta-6-launch-sales-numbers-us",
+   "published": 1797519268000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app",
+   "url": "https://arstechnica.com/gadgets/2026/12/hands-on-with-microsofts-faster-lighter-rust-based-xbox-pc-app/",
+   "published": 1797516645000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Holiday movies, from the classic to the creepy",
+   "url": "https://www.cambridgeday.com/2026/12/17/holiday-movies-classic-to-creepy/",
+   "published": 1797516000000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "GTA VI has made me obsessed with virtual photography",
+   "url": "https://www.theverge.com/entertainment/1056276/gta-6-photography-photo-mode",
+   "published": 1797516000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
+   "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
+   "published": 1797514200000,
+   "source": "The Verge"
+  },
+  {
+   "title": "TikTok hit with record $1.6 billion EU fine over ‘addictive’ design",
+   "url": "https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features",
+   "published": 1797512841000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Science Corp. is making a \"living\" brain implant",
+   "url": "https://arstechnica.com/science/2026/12/science-corp-is-making-a-living-brain-implant/",
+   "published": 1797512401000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Your Govee smart Christmas lights could have given a hacker your home address",
+   "url": "https://www.theverge.com/tech/1057665/govee-hack-fix-15-million-accounts-remote-control-shenzhen-intellirocks",
+   "published": 1797512400000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Liz Breadon could have competition for her Allston/Brighton council seat",
+   "url": "https://www.universalhub.com/2026/liz-breadon-could-have-competition-her-allstonbrighton-council-seat",
+   "published": 1797510060000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "ESA member states approve 1% of funding required for human spaceflight program",
+   "url": "https://arstechnica.com/space/2026/12/esa-member-states-approve-1-of-funding-required-for-human-spaceflight-program/",
+   "published": 1797509724000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
+   "url": "https://www.npr.org/2026/12/17/g-s1-159899/up-first-newsletter-jeffrey-epstein-transparency-bill-trump-e-jean-carroll-howard-lutnick",
+   "published": 1797509604000,
+   "source": "NPR"
+  },
+  {
+   "title": "Open models had a moment this year: Here's what you need to know about them.",
+   "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
+   "published": 1797508805000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Forget the resolutions. 5 shifts to unlock joy",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-5996691/2027-resolutions-happiness-mindset-robert-waldinger",
+   "published": 1797508800000,
+   "source": "NPR"
+  },
+  {
+   "title": "Philippine senators find Sara Duterte guilty of having unexplained wealth",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial",
+   "published": 1797502953000,
+   "source": "NPR"
+  },
+  {
+   "title": "'Walking soccer' keeps athletes on the field into old age",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6078883/walking-soccer-senior-athletes-old-age-movement-aging",
+   "published": 1797501960000,
+   "source": "NPR"
+  },
+  {
+   "title": "The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6003539/china-shock-layoffs-lessons-for-ai",
+   "published": 1797501600000,
+   "source": "NPR"
+  },
+  {
+   "title": "WATCH LIVE: Commerce Secretary Howard Lutnick testifies to Senate amid Nvidia scandal",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6071882/commerce-howard-lutnick-senate-hearing-nvidia",
+   "published": 1797501600000,
+   "source": "NPR"
+  },
+  {
+   "title": "Federal prisons are at a breaking point. The head of the system says he has a plan",
+   "url": "https://www.npr.org/2026/12/17/nx-s1-6062490/federal-prison-staff-shortage-crisis-bop-director",
+   "published": 1797501600000,
    "source": "NPR"
   },
   {
@@ -98,40 +230,10 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "A Trump order led to an English-only federal voter registration form and a lawsuit",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6080202/federal-voter-registration-form-multilingual-support",
-   "published": 1797461826000,
-   "source": "NPR"
-  },
-  {
-   "title": "Rep. Henry Cuellar, who Trump pardoned, may now be facing a censure in the House",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6081614/henry-cuellar-house-ethics-committee",
-   "published": 1797461535000,
-   "source": "NPR"
-  },
-  {
-   "title": "Q was deported before she could apply for asylum. Months later, she was fatally beaten",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6072462/q-was-deported-before-she-could-apply-for-asylum-months-later-she-was-fatally-beaten",
-   "published": 1797460739000,
-   "source": "NPR"
-  },
-  {
    "title": "Snow!",
    "url": "https://www.universalhub.com/2026/snow",
    "published": 1797460622000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Google says it will let schools turn off its AI features following a $1B settlement",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
-   "published": 1797458502000,
-   "source": "NPR"
-  },
-  {
-   "title": "Supreme Court to hear Trump's appeal of E. Jean Carroll defamation verdict",
-   "url": "https://www.npr.org/2026/12/16/nx-s1-6081351/e-jean-carroll-trump-defamation-supreme-court",
-   "published": 1797457967000,
-   "source": "NPR"
   },
   {
    "title": "City Council gives City Manager a slightly lower score",
@@ -140,40 +242,10 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "'Morning Edition' hosts revisit their favorite interviews of 2026",
-   "url": "https://www.npr.org/2026/12/16/g-s1-159699/morning-edition-favorite-interviews-2026",
-   "published": 1797454311000,
-   "source": "NPR"
-  },
-  {
-   "title": "This compact 45W power bank with two built-in cables is down to $30",
-   "url": "https://www.theverge.com/gadgets/1057643/baseus-picogo-ar11-power-bank-two-usb-c-cablesdeal-sale",
-   "published": 1797453000000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
-   "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply",
-   "published": 1797452516000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Alexa is coming to the Amazon Photos app",
-   "url": "https://www.theverge.com/tech/1057600/amazon-alexa-smart-assistant-photos-mobile-app-search",
-   "published": 1797451589000,
-   "source": "The Verge"
-  },
-  {
    "title": "The gulls knew what was coming",
    "url": "https://www.universalhub.com/2026/gulls-knew-what-was-coming",
    "published": 1797451371000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Sugidama serves lobster with a Japanese twist",
-   "url": "https://www.cambridgeday.com/2026/12/16/sugidama-serves-lobster-japanese-twist/",
-   "published": 1797451140000,
-   "source": "Cambridge Day"
   },
   {
    "title": "Proposed Nubian Square Ascends building loses five of seven stories, no longer includes Roxbury food hall or lab space",
@@ -188,40 +260,10 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Avengers: Doomsday is the quintessential Marvel disappointment",
-   "url": "https://www.theverge.com/entertainment/1057402/avengers-doomsday-review",
-   "published": 1797450340000,
-   "source": "The Verge"
-  },
-  {
    "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
    "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
    "published": 1797446854000,
    "source": "Ars Technica"
-  },
-  {
-   "title": "I tested several cases for the Switch 2 and these are the best",
-   "url": "https://www.theverge.com/reviews/691319/best-switch-2-cases",
-   "published": 1797445900000,
-   "source": "The Verge"
-  },
-  {
-   "title": "You can talk to Muse on Meta’s AI smart glasses now",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-   "published": 1797445800000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Google scraps plan to force schools to allow AI summaries to use search",
-   "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-   "published": 1797445259000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Even Apple can’t make ‘health age’ a good idea",
-   "url": "https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app",
-   "published": 1797444000000,
-   "source": "The Verge"
   },
   {
    "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
@@ -242,34 +284,10 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Everyone's pivoting to military space—except this deep space startup",
-   "url": "https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/",
-   "published": 1797432196000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
-   "url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
-   "published": 1797423353000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "A Cambridge startup aims to make a bundle with better forecasting",
-   "url": "https://www.cambridgeday.com/2026/12/16/heatshield-creator-uri-kartoun/",
-   "published": 1797420300000,
-   "source": "Cambridge Day"
-  },
-  {
    "title": "From coding to choreography, Chase Vanias turns imagination into purpose",
    "url": "https://news.mit.edu/2026/chase-vanias-turns-imagination-into-purpose-1216",
    "published": 1797397200000,
    "source": "MIT News"
-  },
-  {
-   "title": "Surveillance recommendations now in City Council’s court",
-   "url": "https://www.cambridgeday.com/2026/12/15/civic-assembly-city-council/",
-   "published": 1797396626000,
-   "source": "Cambridge Day"
   },
   {
    "title": "Dead baby mice on glue boards among problems that got a Nubian Square take-out place shut down",
@@ -282,24 +300,6 @@
    "url": "https://www.universalhub.com/2026/two-announce-runs-large-council-seats",
    "published": 1797384805000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Riders might have gotten chokey when South Station became smoky",
-   "url": "https://www.universalhub.com/2026/riders-might-have-gotten-chokey-when-south-station-became-smoky",
-   "published": 1797382664000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "FDA approves unproven blood test for multiple cancers; experts wary",
-   "url": "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
-   "published": 1797377613000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Texas lawmakers beg Trump for \"Operation Warp Speed approach\" to screwworm surge",
-   "url": "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/",
-   "published": 1797363878000,
-   "source": "Ars Technica"
   },
   {
    "title": "Using computational materials science to engineer higher-burnup fuels",
