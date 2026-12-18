@@ -1,29 +1,125 @@
 {
- "updated": "2026-12-18T05:52:54+00:00",
+ "updated": "2026-12-18T12:33:25+00:00",
  "items": [
   {
-   "title": "A fairy-tale comedy about a troll, a ghost and a witch",
-   "url": "https://www.bbc.co.uk/iplayer/episodes/m0033nbk/watch/p0prz4yh?at_mid=Mnkk9JFNu4&at_campaign=BBC_Trailer_The_Baddies&at_medium=display_ad&at_campaign_type=owned&at_nation=NET&at_audience_id=SS&at_product=iplayer&at_brand=m0033nbk&at_ptr_name=bbc&at_ptr_type=media&at_format=image&at_objective=consumption&at_link_title=BBC_Trailer_The_Baddies&at_bbc_team=BBC",
-   "published": 1798212960000,
+   "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+   "url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&at_campaign=rss",
+   "published": 1797596765000,
    "source": "BBC"
   },
   {
-   "title": "Trump says he has 'nothing to hide' after Congress overrides Epstein files veto",
-   "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss",
-   "published": 1797572679000,
+   "title": "Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing",
+   "url": "https://www.npr.org/2026/12/18/g-s1-160229/up-first-newsletter-epstein-bill-veto-luigi-mangione-jacky-liang-lutnick-testimony",
+   "published": 1797596679000,
+   "source": "NPR"
+  },
+  {
+   "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
+   "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+   "published": 1797595201000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "How does parental leave affect consumption habits?",
+   "url": "https://www.npr.org/sections/planet-money/2026/12/18/nx-s1-6081713/how-does-parental-leave-affect-consumption-habits",
+   "published": 1797595200000,
+   "source": "NPR"
+  },
+  {
+   "title": "In 2026, we asked what TVs were really doing with our data",
+   "url": "https://www.theverge.com/tech/1057095/tv-privacy-2026-acr-spying",
+   "published": 1797595200000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Rivian thinks it can shrink Tesla’s self-driving lead — here’s how",
+   "url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+   "published": 1797595200000,
+   "source": "The Verge"
+  },
+  {
+   "title": "At least 14 migrants dead as dinghy hits rocks off Italian island",
+   "url": "https://www.bbc.co.uk/news/articles/c9gklllyxd5xo?at_medium=RSS&at_campaign=rss",
+   "published": 1797595020000,
    "source": "BBC"
   },
   {
-   "title": "The Papers: 'End of the peer show' and 'The King Lords it over PM'",
-   "url": "https://www.bbc.co.uk/news/articles/cq9vww0y23lwo?at_medium=RSS&at_campaign=rss",
-   "published": 1797571908000,
+   "title": "How one AI tool is supercharging hacking",
+   "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+   "published": 1797594973000,
    "source": "BBC"
   },
   {
-   "title": "Extra counter-terror resources could not have prevented Bondi attack, antisemitism inquiry says",
-   "url": "https://www.bbc.co.uk/news/articles/cqdj11emnmpno?at_medium=RSS&at_campaign=rss",
-   "published": 1797571093000,
+   "title": "TP-Link changed its name to Arqorem in the US",
+   "url": "https://www.theverge.com/gadgets/1059006/tp-link-arqorem-name-change-chinese-router-ban",
+   "published": 1797594956000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Pochettino happy with Rashford talks over nightclub appearance",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cm4gnnn93nzgo?at_medium=RSS&at_campaign=rss",
+   "published": 1797594753000,
    "source": "BBC"
+  },
+  {
+   "title": "Taxi driver accused of spying for Iran to face trial",
+   "url": "https://www.bbc.co.uk/news/articles/cm9d77zz319xo?at_medium=RSS&at_campaign=rss",
+   "published": 1797594104000,
+   "source": "BBC"
+  },
+  {
+   "title": "This year's whimsical Christmas trend is easy to create at home - here's how",
+   "url": "https://www.bbc.co.uk/news/articles/cjdx1py4dx2go?at_medium=RSS&at_campaign=rss",
+   "published": 1797593717000,
+   "source": "BBC"
+  },
+  {
+   "title": "US politicians pressure PM on details of a potential united Ireland vote",
+   "url": "https://www.bbc.co.uk/news/articles/cqm2554vnlgzo?at_medium=RSS&at_campaign=rss",
+   "published": 1797593109000,
+   "source": "BBC"
+  },
+  {
+   "title": "Kanye West settles lawsuit over house music sample on Donda 2",
+   "url": "https://www.bbc.co.uk/news/articles/ck62ppp9w4evo?at_medium=RSS&at_campaign=rss",
+   "published": 1797592624000,
+   "source": "BBC"
+  },
+  {
+   "title": "Secretary-General António Guterres bids farewell to the U.N. 'deeply troubled'",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6081624/un-secretary-general-antonio-guterres",
+   "published": 1797591600000,
+   "source": "NPR"
+  },
+  {
+   "title": "Lobster salads, famous Justins and a bucket — it's 2026's last news quiz!",
+   "url": "https://www.npr.org/2026/12/18/g-s1-159716/news-quiz-hilton-talarico-timberlake-uncrustables-bucket",
+   "published": 1797588000000,
+   "source": "NPR"
+  },
+  {
+   "title": "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026",
+   "url": "https://www.npr.org/2026/12/18/g-s1-156474/global-health-ai-ebola-foreign-aid-afghanistan-2026",
+   "published": 1797588000000,
+   "source": "NPR"
+  },
+  {
+   "title": "Washington ditched a plan to teach kids to read. New research suggests it was working",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6069541/reading-first-worked-phonics-literacy",
+   "published": 1797588000000,
+   "source": "NPR"
+  },
+  {
+   "title": "As data centers boom in Brazil, some Brazilians worry about climate impacts",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas",
+   "published": 1797588000000,
+   "source": "NPR"
+  },
+  {
+   "title": "Jacky Liang's family and community gather to mourn his death in Brooklyn",
+   "url": "https://www.npr.org/2026/12/18/nx-s1-6081656/jacky-liang-funeral",
+   "published": 1797588000000,
+   "source": "NPR"
   },
   {
    "title": "David Wade leaving WBZ",
@@ -36,30 +132,6 @@
    "url": "https://www.cambridgeday.com/2026/12/17/dune-3-review/",
    "published": 1797566888000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "Anthropic unveils hundreds of potential biological AI discoveries",
-   "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
-   "published": 1797563864000,
-   "source": "BBC"
-  },
-  {
-   "title": "Luigi Mangione faces up to life in prison at Friday sentencing",
-   "url": "https://www.bbc.co.uk/news/articles/cm3eglnlvn8po?at_medium=RSS&at_campaign=rss",
-   "published": 1797563639000,
-   "source": "BBC"
-  },
-  {
-   "title": "Analysis: Trump faces onslaught from Congress in preview of what's to come",
-   "url": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss",
-   "published": 1797561537000,
-   "source": "BBC"
-  },
-  {
-   "title": "Crypto thefts soar past $9bn to new high, researchers say",
-   "url": "https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss",
-   "published": 1797560008000,
-   "source": "BBC"
   },
   {
    "title": "Police say they've identified suspect in Ruggles anti-Asian incident; now seeking charges",
@@ -104,12 +176,6 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "The EU fines TikTok $2 billion over its 'addictive' design",
-   "url": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
-   "published": 1797545362000,
-   "source": "NPR"
-  },
-  {
    "title": "Googlebooks are getting a new Apps Lab for running Linux apps",
    "url": "https://www.theverge.com/tech/1058677/googlebooks-linux-apps-lab",
    "published": 1797544803000,
@@ -120,12 +186,6 @@
    "url": "https://www.cambridgeday.com/2026/12/17/supremacy-highest-court-seized-power/",
    "published": 1797544800000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "Congress found a guy they’re madder at than Jensen Huang",
-   "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
-   "published": 1797544583000,
-   "source": "The Verge"
   },
   {
    "title": "Gene therapy developed by MIT neuroscientists shows promise for rare neurodevelopment disorder",
@@ -152,12 +212,6 @@
    "source": "MIT News"
   },
   {
-   "title": "I’ve tested many Switch 2 controllers, and these are the best",
-   "url": "https://www.theverge.com/tech/791574/best-switch-2-controllers",
-   "published": 1797541200000,
-   "source": "The Verge"
-  },
-  {
    "title": "Celebrate the holidays with this nanoscale Christmas tree",
    "url": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree/",
    "published": 1797540674000,
@@ -174,12 +228,6 @@
    "url": "https://news.mit.edu/2026/day-life-mba-student-deanna-gutierrez-1217",
    "published": 1797539100000,
    "source": "MIT News"
-  },
-  {
-   "title": "Hoto’s electric PixelDrive screwdriver is matching its lowest price to date",
-   "url": "https://www.theverge.com/gadgets/1058254/hoto-pixeldrive-electric-screwdriver-nex-playground-deal-sale",
-   "published": 1797538500000,
-   "source": "The Verge"
   },
   {
    "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
@@ -200,12 +248,6 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
-   "published": 1797534258000,
-   "source": "NPR"
-  },
-  {
    "title": "TikTok fined $2 billion—largest yet under strict EU tech law",
    "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
    "published": 1797533185000,
@@ -218,12 +260,6 @@
    "source": "Universal Hub"
   },
   {
-   "title": "In combative Senate Banking Committee hearing, Lutnick defends his approach to Nvidia",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6078568/takeaways-lutnick-commerce-senate-nvidia",
-   "published": 1797531913000,
-   "source": "NPR"
-  },
-  {
    "title": "Gazelle's Ultimate C380+: A eurobike meets Class 3",
    "url": "https://arstechnica.com/gadgets/2026/12/gazelles-ultimate-c380-a-eurobike-meets-class-3/",
    "published": 1797530229000,
@@ -234,24 +270,6 @@
    "url": "https://arstechnica.com/cars/2026/12/caution-that-typeface-could-be-hazardous-to-your-driving/",
    "published": 1797526993000,
    "source": "Ars Technica"
-  },
-  {
-   "title": "California cops arrest cargo thieves accused of stealing Nvidia chips worth $200M",
-   "url": "https://arstechnica.com/tech-policy/2026/12/california-cops-arrest-cargo-thieves-accused-of-stealing-nvidia-chips-worth-200m/",
-   "published": 1797526298000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6078621/census-us-population-growth-slows",
-   "published": 1797525298000,
-   "source": "NPR"
-  },
-  {
-   "title": "After taking abortion pills, most who go to the doctor want to know the drugs worked",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6070804/abortion-mifepristone-misoprostol-guttmacher",
-   "published": 1797523200000,
-   "source": "NPR"
   },
   {
    "title": "Staircase Books releases first short story collection, ‘Life Drawing & Other Stories’",
@@ -276,24 +294,6 @@
    "url": "https://www.universalhub.com/2026/liz-breadon-could-have-competition-her-allstonbrighton-council-seat",
    "published": 1797510060000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
-   "url": "https://www.npr.org/2026/12/17/g-s1-159899/up-first-newsletter-jeffrey-epstein-transparency-bill-trump-e-jean-carroll-howard-lutnick",
-   "published": 1797509604000,
-   "source": "NPR"
-  },
-  {
-   "title": "Forget the resolutions. 5 shifts to unlock joy",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-5996691/2027-resolutions-happiness-mindset-robert-waldinger",
-   "published": 1797508800000,
-   "source": "NPR"
-  },
-  {
-   "title": "Philippine senators find Sara Duterte guilty of having unexplained wealth",
-   "url": "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial",
-   "published": 1797502953000,
-   "source": "NPR"
   },
   {
    "title": "From waste to walls: Growing buildings out of seaweed",
