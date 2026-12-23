@@ -1,58 +1,208 @@
 {
- "updated": "2026-12-23T09:04:25+00:00",
+ "updated": "2026-12-23T16:33:14+00:00",
  "items": [
   {
-   "title": "England retain Pope for final South Africa Tests",
-   "url": "https://www.bbc.co.uk/sport/cricket/articles/ck3rrl0jv0e3o?at_medium=RSS&at_campaign=rss",
-   "published": 1798015550000,
+   "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+   "published": 1798042041000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Medals stolen from ex armed forces minister's home",
+   "url": "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
+   "published": 1798041940000,
    "source": "BBC"
   },
   {
-   "title": "UK renews calls for release of Jimmy Lai following reports of hospitalisation",
-   "url": "https://www.bbc.co.uk/news/articles/cw8rrdmrgkzxo?at_medium=RSS&at_campaign=rss",
-   "published": 1798013066000,
+   "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+   "url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+   "published": 1798041739000,
    "source": "BBC"
   },
   {
-   "title": "Serbia's student movement finally agrees choice for PM two months after ousting Vučić",
-   "url": "https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o?at_medium=RSS&at_campaign=rss",
-   "published": 1798013026000,
+   "title": "US AI regulations, from principles to (a lack of) actions",
+   "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
+   "published": 1798041667000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Study may explain how the adult brain can learn new information quickly",
+   "url": "https://news.mit.edu/2026/study-may-explain-how-adult-brain-can-learn-new-information-quickly-1223",
+   "published": 1798041600000,
+   "source": "MIT News"
+  },
+  {
+   "title": "2026, shipped",
+   "url": "https://www.theverge.com/verge-product-updates/1060629/2026-shipped",
+   "published": 1798041600000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Arsenal must 'minimise risk' to Saka - Arteta",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cmvgglgjeln3o?at_medium=RSS&at_campaign=rss",
+   "published": 1798041583000,
    "source": "BBC"
   },
   {
-   "title": "A broken jaw and a thriving business - why is Paul still fighting?",
-   "url": "https://www.bbc.co.uk/sport/boxing/articles/cm3rgg9y72dwo?at_medium=RSS&at_campaign=rss",
-   "published": 1798010897000,
+   "title": "Starship’s triumph in Texas this week is a victory for NASA, too",
+   "url": "https://arstechnica.com/space/2026/12/starships-triumph-in-texas-this-week-is-a-victory-for-nasa-too/",
+   "published": 1798040087000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "We found the crypto wallets used to funnel hundreds of millions to Trump and his sons",
+   "url": "https://arstechnica.com/tech-policy/2026/12/we-found-the-crypto-wallets-used-to-funnel-hundreds-of-millions-to-trump-and-his-sons/",
+   "published": 1798039814000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "'Camera captures a lot if you allow it': Eastwood on being an introvert",
+   "url": "https://www.bbc.co.uk/news/videos/c8e33z3yg1d4o?at_medium=RSS&at_campaign=rss",
+   "published": 1798039012000,
    "source": "BBC"
   },
   {
-   "title": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+   "title": "Pikmin 4 is one of Nintendo’s best Switch games, and it’s $20 off today",
+   "url": "https://www.theverge.com/gadgets/1061429/pikmin-4-nintendo-switch-2-airpods-pro-3-deal-sale",
+   "published": 1798038942000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II",
+   "url": "https://www.npr.org/2026/12/23/nx-s1-6088943/julie-k-brown-jeffrey-epstein-investigation",
+   "published": 1798038940000,
+   "source": "NPR"
+  },
+  {
+   "title": "Claude is refusing to do a ton of math now",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+   "published": 1798038802000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Aquarium T stop getting wrapped up for Christmas",
+   "url": "https://www.universalhub.com/2026/aquarium-t-stop-getting-wrapped-christmas",
+   "published": 1798038639000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "Novelist William Kennedy, who made Albany his muse, dies at 98",
+   "url": "https://www.npr.org/2026/12/23/511471769/william-kennedy-dead",
+   "published": 1798038407000,
+   "source": "NPR"
+  },
+  {
+   "title": "Werwulf is Robert Eggers’ nastiest nightmare yet",
+   "url": "https://www.theverge.com/entertainment/1058313/werwulf-review-robert-eggers",
+   "published": 1798038000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Once more, the Blue Line is slow, because the signals still blow",
+   "url": "https://www.universalhub.com/2026/blue-line-once-more-slow-because-signals-still-blow",
+   "published": 1798037791000,
+   "source": "Universal Hub"
+  },
+  {
+   "title": "Slate starts truck production, says deliveries will start in 2026",
+   "url": "https://arstechnica.com/cars/2026/12/slates-sub-25k-electric-truck-goes-into-production/",
+   "published": 1798036895000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Samuel Madden named head of the Department of Electrical Engineering and Computer Science",
+   "url": "https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223",
+   "published": 1798036800000,
+   "source": "MIT News"
+  },
+  {
+   "title": "Deadly Russian strike on Kyiv damages residential buildings and a school",
+   "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
+   "published": 1798034892000,
+   "source": "BBC"
+  },
+  {
+   "title": "Why are players complaining of an Ally Pally draught?",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/c8g44q77q4p5o?at_medium=RSS&at_campaign=rss",
+   "published": 1798034650000,
+   "source": "BBC"
+  },
+  {
+   "title": "Friend’s AI pendant is now $999 per month",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+   "published": 1798034601000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Mother of Henry Nowak's killer refused major deportation appeal",
+   "url": "https://www.bbc.co.uk/news/articles/crd66qdx25e7o?at_medium=RSS&at_campaign=rss",
+   "published": 1798033117000,
+   "source": "BBC"
+  },
+  {
+   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
    "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-   "published": 1798010486000,
+   "published": 1798033046000,
    "source": "BBC"
   },
   {
-   "title": "'What happened to us can happen today' - Man Utd's relegation warning",
-   "url": "https://www.bbc.co.uk/sport/football/articles/cmvggd7dd0w6o?at_medium=RSS&at_campaign=rss",
-   "published": 1798009044000,
-   "source": "BBC"
+   "title": "I tested five of the latest MacBook Neo competitors — they’re surprisingly good",
+   "url": "https://www.theverge.com/tech/1061321/macbook-neo-vs-windows-laptops-acer-asus-hp-dell-lenovo-8gb-review",
+   "published": 1798032600000,
+   "source": "The Verge"
   },
   {
-   "title": "The Papers: 'Is any woman safe?' and 'Solstice lights up Stonehenge'",
-   "url": "https://www.bbc.co.uk/news/articles/crd66qx9q6w3o?at_medium=RSS&at_campaign=rss",
-   "published": 1798008571000,
-   "source": "BBC"
+   "title": "The year wearables got creepy",
+   "url": "https://www.theverge.com/tech/1060464/2026-wearables-surveillance-meta-smart-glasses-apple-watch-siri-recap",
+   "published": 1798030800000,
+   "source": "The Verge"
   },
   {
-   "title": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
-   "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
-   "published": 1798006528000,
-   "source": "BBC"
+   "title": "Trump, Eisenkot signal new approach to war. And, what to expect from holiday travel",
+   "url": "https://www.npr.org/2026/12/23/g-s1-160904/up-first-newsletter-trump-gadi-eisenkot-american-red-cross-holiday-travel",
+   "published": 1798028077000,
+   "source": "NPR"
   },
   {
-   "title": "Trump says he and Israel's Eisenkot have 'no immediate plan' for new military action against Iran",
-   "url": "https://www.npr.org/2026/12/23/nx-s1-6089887/trump-eisenkot",
-   "published": 1798006274000,
+   "title": "Trump admin cites BAAJA to dismiss Washington tribe’s burial grounds lawsuit",
+   "url": "https://arstechnica.com/tech-policy/2026/12/trump-admin-cites-baaja-to-dismiss-washington-tribes-burial-grounds-lawsuit/",
+   "published": 1798027255000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Ars Technica's top video games of 2026",
+   "url": "https://arstechnica.com/gaming/2026/12/ars-technicas-top-video-games-of-2026/",
+   "published": 1798027248000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Rep. Rick Larsen on whether Democrats can stop Trump's plan to sell Red Cross HQ",
+   "url": "https://www.npr.org/2026/12/23/nx-s1-6088890/rep-rick-larsen-on-whether-democrats-can-stop-trumps-plan-to-sell-red-cross-hq",
+   "published": 1798026103000,
+   "source": "NPR"
+  },
+  {
+   "title": "Trump upended education in America. What can a new Congress do about it?",
+   "url": "https://www.npr.org/2026/12/23/nx-s1-6044234/trump-education-department-democrat-controlled-congress",
+   "published": 1798020000000,
+   "source": "NPR"
+  },
+  {
+   "title": "AI toys this Christmas? Not so fast, Santa. Experts say they're a bad idea",
+   "url": "https://www.npr.org/2026/12/23/nx-s1-6088076/ai-toys-common-sense-media-child-development",
+   "published": 1798020000000,
+   "source": "NPR"
+  },
+  {
+   "title": "Senate Democrats ask watchdog to probe the integrity of U.S. statistics under Trump",
+   "url": "https://www.npr.org/2026/12/23/nx-s1-6089069/gao-data-integrity-labor-statistics-census",
+   "published": 1798020000000,
+   "source": "NPR"
+  },
+  {
+   "title": "Women are becoming grandmothers later. What that means for families",
+   "url": "https://www.npr.org/2026/12/23/nx-s1-6060467/women-grandmothers-older-families-childcare",
+   "published": 1798020000000,
    "source": "NPR"
   },
   {
@@ -80,12 +230,6 @@
    "source": "Universal Hub"
   },
   {
-   "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-   "published": 1797980075000,
-   "source": "The Verge"
-  },
-  {
    "title": "SpaceX just seized the \"holy grail\" of rocketry on the mudflats of South Texas",
    "url": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/",
    "published": 1797978619000,
@@ -98,22 +242,10 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "Unusual helpers: Helicopter tree trimmers and railway robots with chainsaws",
-   "url": "https://arstechnica.com/gadgets/2026/12/unusual-helpers-helicopter-tree-trimmers-and-railway-robots-with-chainsaws/",
-   "published": 1797972868000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "Judge orders man jailed through at least April on charges he threatened to kill the judge in the Turtleboy case",
    "url": "https://www.universalhub.com/2026/judge-orders-man-jailed-through-least-april-charges-he-threatened-kill",
    "published": 1797972532000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-   "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-   "published": 1797971445000,
-   "source": "Ars Technica"
   },
   {
    "title": "MIT community in 2026: A year in review",
@@ -128,88 +260,16 @@
    "source": "MIT News"
   },
   {
-   "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers",
-   "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/",
-   "published": 1797969305000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Mathematicians challenge OpenAI to show its receipts",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
-   "published": 1797968590000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Xbox service is ‘back to normal’ after this morning’s outage",
-   "url": "https://www.theverge.com/games/1060896/xbox-live-down-outage-sign-in-issues",
-   "published": 1797968024000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Live-action Legend of Zelda gets first trailer",
-   "url": "https://arstechnica.com/culture/2026/12/live-action-legend-of-zelda-gets-first-trailer/",
-   "published": 1797967818000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "CDC releases a measles-response plan, but it's short on specifics",
-   "url": "https://www.npr.org/2026/12/22/nx-s1-6088934/cdc-releases-a-measles-response-plan-but-its-short-on-specifics",
-   "published": 1797961878000,
-   "source": "NPR"
-  },
-  {
-   "title": "Steam’s Winter Sale is a great chance to grab some of our favorite games of 2026",
-   "url": "https://www.theverge.com/gadgets/1060604/steam-winter-sale-2026-pc-game-deals-shark-chillpill-fan-sale",
-   "published": 1797961784000,
-   "source": "The Verge"
-  },
-  {
    "title": "Nur twins look for breakout senior year",
    "url": "https://www.cambridgeday.com/2026/12/22/crls-basketball-mohamed-mustafa-nur/",
    "published": 1797961071000,
    "source": "Cambridge Day"
   },
   {
-   "title": "Congress just made it a lot harder for Trump to keep his trade truce with China",
-   "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
-   "published": 1797960026000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "$2,000 fine for mailman who says he dumped mail in a South Shore self-storage locker because he was overwhelmed by the rough streets on his routes in Dorchester and Mattapan",
    "url": "https://www.universalhub.com/2026/2000-fine-mailman-who-says-he-dumped-mail-south-shore-self-storage",
    "published": 1797958258000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "OpenAI agents wrote poetry and organized a 'wedding'",
-   "url": "https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding",
-   "published": 1797955929000,
-   "source": "NPR"
-  },
-  {
-   "title": "Amazon is now knocking more than 80 percent off select streaming services",
-   "url": "https://www.theverge.com/gadgets/1059690/amazon-prime-video-digital-deals-week-2026-amc-crunchyroll-starz-deal-sale",
-   "published": 1797955200000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Watchdogs, Democrats slam Trump's plan to sell Red Cross D.C. HQ to his foundation",
-   "url": "https://www.npr.org/2026/12/22/nx-s1-6088752/red-cross-dc-hq-trump-library",
-   "published": 1797954520000,
-   "source": "NPR"
-  },
-  {
-   "title": "Uh-oh—Congress is no longer reaffirming support for its favorite rocket",
-   "url": "https://arstechnica.com/space/2026/12/congress-is-no-longer-reaffirming-the-space-launch-system/",
-   "published": 1797952945000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "FTC sues Roblox for allegedly misleading parents about child safety",
-   "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
-   "published": 1797952780000,
-   "source": "The Verge"
   },
   {
    "title": "Man charged with October point-blank murder in Roxbury",
@@ -224,28 +284,10 @@
    "source": "MIT News"
   },
   {
-   "title": "Cheap stuff that doesn’t suck, take 4",
-   "url": "https://www.theverge.com/gadgets/1059105/cheap-gadgets-tech-under-50-controllers-chargers-bluetooth-trackers",
-   "published": 1797950651000,
-   "source": "The Verge"
-  },
-  {
-   "title": "As famine looms, the people of the world's youngest nation are losing hope",
-   "url": "https://www.npr.org/2026/12/22/g-s1-159952/famine-healthcare-south-sudan",
-   "published": 1797950601000,
-   "source": "NPR"
-  },
-  {
    "title": "Well, well, well: More Blue Line hell",
    "url": "https://www.universalhub.com/2026/well-well-well-more-blue-line-hell",
    "published": 1797950561000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Hyrule comes to life in the first Legend of Zelda movie trailer",
-   "url": "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer",
-   "published": 1797948576000,
-   "source": "The Verge"
   },
   {
    "title": "MIT in the media: 2026 in review",
@@ -254,57 +296,15 @@
    "source": "MIT News"
   },
   {
-   "title": "Stalled rule at secretive export control office highlights U.S. AI chips dysfunction",
-   "url": "https://www.npr.org/2026/12/22/g-s1-160673/commerce-export-controls-stalled-rule",
-   "published": 1797946200000,
-   "source": "NPR"
-  },
-  {
-   "title": "China warns of countermeasures if U.S. enacts Congress' AI export controls",
-   "url": "https://www.npr.org/2026/12/22/g-s1-160810/china-warns-of-countermeasures-if-u-s-enacts-congress-ai-export-controls",
-   "published": 1797945590000,
-   "source": "NPR"
-  },
-  {
-   "title": "North Korean leader Kim calls for further expansion of nuclear forces in 2027",
-   "url": "https://www.npr.org/2026/12/22/g-s1-160808/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027",
-   "published": 1797945203000,
-   "source": "NPR"
-  },
-  {
    "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
    "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
    "published": 1797933600000,
    "source": "MIT News"
   },
   {
-   "title": "Two sought as Cop Slide vandal dumbasses",
-   "url": "https://www.universalhub.com/2026/two-sought-cop-slide-vandal-dumbasses",
-   "published": 1797916630000,
-   "source": "Universal Hub"
-  },
-  {
    "title": "Study: Raising flood insurance subsidies for homeowners would save the government money",
    "url": "https://news.mit.edu/2026/raising-flood-insurance-subsidies-homeowners-would-save-government-money-1222",
    "published": 1797915600000,
-   "source": "MIT News"
-  },
-  {
-   "title": "Creating flexible electronic devices to save lives",
-   "url": "https://news.mit.edu/2026/canan-dagdeviren-creates-flexible-electronic-devices-to-save-lives-1222",
-   "published": 1797915600000,
-   "source": "MIT News"
-  },
-  {
-   "title": "BC men's hockey team gets put in the penalty box for hazing",
-   "url": "https://www.universalhub.com/2026/hazing-gets-bc-mens-hockey-team-trouble",
-   "published": 1797915050000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "MIT engineers’ new nanoparticles could be used to treat muscular dystrophy",
-   "url": "https://news.mit.edu/2026/new-nanoparticles-could-be-used-to-treat-muscular-dystrophy-1221",
-   "published": 1797883200000,
    "source": "MIT News"
   },
   {
