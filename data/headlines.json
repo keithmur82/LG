@@ -1,64 +1,124 @@
 {
- "updated": "2026-12-25T08:55:50+00:00",
+ "updated": "2026-12-25T16:30:17+00:00",
  "items": [
   {
-   "title": "Royal Family to attend traditional service at Sandringham",
+   "title": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+   "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+   "published": 1798215554000,
+   "source": "BBC"
+  },
+  {
+   "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+   "url": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo?at_medium=RSS&at_campaign=rss",
+   "published": 1798214940000,
+   "source": "BBC"
+  },
+  {
+   "title": "Technology must never eclipse light of humanity, King says in Christmas broadcast",
+   "url": "https://www.bbc.co.uk/news/articles/c9m2201g30l7o?at_medium=RSS&at_campaign=rss",
+   "published": 1798212834000,
+   "source": "BBC"
+  },
+  {
+   "title": "Wham's Last Christmas makes history as the 75th Christmas number one",
+   "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o?at_medium=RSS&at_campaign=rss",
+   "published": 1798211976000,
+   "source": "BBC"
+  },
+  {
+   "title": "Watch: The King's Christmas message in full",
+   "url": "https://www.bbc.co.uk/news/videos/cmjrr240nz4wo?at_medium=RSS&at_campaign=rss",
+   "published": 1798211404000,
+   "source": "BBC"
+  },
+  {
+   "title": "Camilla misses traditional service at Sandringham due to flu",
    "url": "https://www.bbc.co.uk/news/articles/crz66j8wze87o?at_medium=RSS&at_campaign=rss",
-   "published": 1798188740000,
+   "published": 1798208285000,
    "source": "BBC"
   },
   {
-   "title": "The 26 best sports photos of 2026 - and the stories behind them",
-   "url": "https://www.bbc.co.uk/sport/articles/cq0k667pn4lmo?at_medium=RSS&at_campaign=rss",
-   "published": 1798187733000,
+   "title": "China warns of global economic chaos over US chip law",
+   "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "published": 1798207280000,
    "source": "BBC"
   },
   {
-   "title": "BBC Sport's big cricket quiz of the year",
-   "url": "https://www.bbc.co.uk/sport/cricket/articles/cmx22k71ngggo?at_medium=RSS&at_campaign=rss",
-   "published": 1798187135000,
-   "source": "BBC"
-  },
-  {
-   "title": "What is it like to play sport on Christmas Day?",
-   "url": "https://www.bbc.co.uk/sport/articles/cqrmm2m1422jo?at_medium=RSS&at_campaign=rss",
-   "published": 1798186430000,
-   "source": "BBC"
-  },
-  {
-   "title": "Steve Rosenberg performs Austrian Christmas carol with C4's Ciaran Jenkins",
-   "url": "https://www.bbc.co.uk/news/videos/cq077n740p29o?at_medium=RSS&at_campaign=rss",
-   "published": 1798178639000,
-   "source": "BBC"
-  },
-  {
-   "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+   "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
    "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
-   "published": 1798178200000,
+   "published": 1798203828000,
    "source": "BBC"
+  },
+  {
+   "title": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
+   "url": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
+   "published": 1798203600000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
+   "url": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
+   "published": 1798201297000,
+   "source": "NPR"
+  },
+  {
+   "title": "How AI companies can avoid paying their fair share",
+   "url": "https://www.npr.org/sections/planet-money/2026/12/25/nx-s1-6090043/how-ai-companies-can-avoid-paying-their-fair-share",
+   "published": 1798200000000,
+   "source": "NPR"
+  },
+  {
+   "title": "Jensen Huang and the dark side of the founder myth",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+   "published": 1798200000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Volkswagen is the canary in China’s automotive coal mine",
+   "url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+   "published": 1798200000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
+   "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
+   "published": 1798196428000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+   "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
+   "published": 1798196202000,
+   "source": "NPR"
+  },
+  {
+   "title": "How 'love thy neighbor' became a political rallying cry",
+   "url": "https://www.npr.org/2026/12/25/nx-s1-6085670/how-love-thy-neighbor-became-a-political-rallying-cry",
+   "published": 1798192800000,
+   "source": "NPR"
+  },
+  {
+   "title": "Morning news brief",
+   "url": "https://www.npr.org/2026/12/25/nx-s1-6081712/morning-news-brief",
+   "published": 1798192056000,
+   "source": "NPR"
+  },
+  {
+   "title": "Philadelphia restaurant serves up traditional Pennsylvania Dutch dishes",
+   "url": "https://www.npr.org/2026/12/25/nx-s1-6087996/philadelphia-restaurant-serves-up-traditional-pennsylvania-dutch-dishes",
+   "published": 1798192027000,
+   "source": "NPR"
+  },
+  {
+   "title": "Woman recalls how she became an organ donor for a child",
+   "url": "https://www.npr.org/2026/12/25/nx-s1-6087766/woman-recalls-how-she-became-an-organ-donor-for-a-child",
+   "published": 1798191992000,
+   "source": "NPR"
   },
   {
    "title": "California encourages Colorado River states to follow its lead",
    "url": "https://www.npr.org/2026/12/25/nx-s1-6081527/california-says-it-can-help-colorado-river-crisis",
    "published": 1798174860000,
-   "source": "NPR"
-  },
-  {
-   "title": "A huge dinner, secret Santa and... penguins: How I'm spending Christmas in Antarctica",
-   "url": "https://www.bbc.co.uk/news/articles/cr3wg7yq36x7o?at_medium=RSS&at_campaign=rss",
-   "published": 1798164323000,
-   "source": "BBC"
-  },
-  {
-   "title": "Storms bring flight chaos and flood warnings to US",
-   "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
-   "published": 1798161675000,
-   "source": "BBC"
-  },
-  {
-   "title": "Greetings from Nairobi's Machakos 'airport,' a hub for holiday travel",
-   "url": "https://www.npr.org/2026/12/24/g-s1-161067/nairobi-kenya-machakos-country-bus-station-airport-holiday-travel",
-   "published": 1798147644000,
    "source": "NPR"
   },
   {
@@ -72,12 +132,6 @@
    "url": "https://www.universalhub.com/2026/judge-orders-regime-stop-disappearing-immigrants-online-database",
    "published": 1798142552000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "Small fixes helping cities like New York recover faster from heavy rains and floods",
-   "url": "https://www.npr.org/2026/12/24/g-s1-160976/small-fixes-helping-cities-like-new-york-recover-faster-from-heavy-rains-and-floods",
-   "published": 1798141189000,
-   "source": "NPR"
   },
   {
    "title": "Drug-related arrests in Cambridge and Somerville",
@@ -158,12 +212,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
-   "url": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
-   "published": 1798123234000,
-   "source": "NPR"
-  },
-  {
    "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
    "published": 1798117683000,
@@ -198,48 +246,6 @@
    "url": "https://arstechnica.com/space/2026/12/we-made-some-big-predictions-for-2026-in-spaceflight-how-did-we-do/",
    "published": 1798113610000,
    "source": "Ars Technica"
-  },
-  {
-   "title": "The night sky is not your server farm",
-   "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-   "published": 1798113600000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
-   "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
-   "published": 1798111818000,
-   "source": "NPR"
-  },
-  {
-   "title": "The FCC is retroactively banning ‘DJI white-label’ products",
-   "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
-   "published": 1798111623000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Suicide bomber kills 27 people, wounds about 20 at a funeral in northwestern Pakistan",
-   "url": "https://www.npr.org/2026/12/24/g-s1-161031/suicide-bombing-pakistan",
-   "published": 1798110786000,
-   "source": "NPR"
-  },
-  {
-   "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-   "published": 1798109437000,
-   "source": "The Verge"
-  },
-  {
-   "title": "The night sky will change dramatically if SpaceX launches 1 million AI data centers",
-   "url": "https://www.npr.org/2026/12/24/nx-s1-6079809/astronomy-night-sky-ai-data-centers",
-   "published": 1798106460000,
-   "source": "NPR"
-  },
-  {
-   "title": "Taliban just ousted female polio vaccinators. One woman's reaction: 'I wept for days'",
-   "url": "https://www.npr.org/2026/12/24/g-s1-160403/polio-vaccinator-afghanistan-taliban",
-   "published": 1798106400000,
-   "source": "NPR"
   },
   {
    "title": "MIT engineers turn plastic waste into food ingredients",
@@ -312,12 +318,6 @@
    "url": "https://www.cambridgeday.com/2026/12/23/1740-project-begins-january/",
    "published": 1798051580000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
-   "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
-   "published": 1798050632000,
-   "source": "Ars Technica"
   },
   {
    "title": "Physicists use light to “see” an atom, without actually illuminating it",
