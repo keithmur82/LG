@@ -1487,7 +1487,7 @@ var wxData = null, wearState = null, newsAll = [], modeSince = null, modeSource 
 var CORE_COMMUTE = { '':1, morning:1, working:1, 'watch-tv':1 };
 var CORE_STATUS = { morning:'Morning routine', working:'All systems normal', evening:'Evening · winding down',
   night:'Night · quiet hours', away:'Away mode', movie:'Movie · resting', 'watch-tv':'Watch TV' };
-var CORE_SOURCE = { shortcut:'shortcut', schedule:'schedule', button:'button', siri:'Siri' };
+var CORE_SOURCE = { shortcut:'shortcut', schedule:'schedule', button:'button', siri:'Siri', panel:'wall panel' };
 
 function kSet(el, html){ if(el && el._h !== html){ el.innerHTML = html; el._h = html; } }
 function kText(id, t){ var el = $(id); if(el && el.textContent !== t) el.textContent = t; }
