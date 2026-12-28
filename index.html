@@ -647,7 +647,7 @@ html[data-theme="terminal"]{
    the one video slot a webOS app gets, and the page turns see-through; anywhere else (or with an older TV app) the
    still frame shows instead. */
 #fire{ display:none; position:fixed; left:0; top:0; right:0; bottom:0; z-index:60; overflow:hidden;
-  background:#000 url(media/fireplace.jpg?v=mantel) center / cover no-repeat; }
+  background:#000 url(media/fireplace.jpg?v=close) center / cover no-repeat; }
 #fire.live{ background:transparent; }
 html[data-mode="reading"] #fire{ display:block; }
 html[data-mode="reading"] #wall, html[data-mode="reading"] #core, html[data-mode="reading"] #watch{ display:none !important; }
@@ -1502,7 +1502,7 @@ function modeKey(){ return document.documentElement.getAttribute('data-mode') ||
    The crackle plays from here through Web Audio: the TV app keeps its one video muted, and Web Audio is the way LG
    gives for sound alongside a video. The file repeats itself after CRACKLE_LOOP seconds, so looping inside it is
    seamless whatever padding the MP3 decoder adds. */
-var FIRE_URL = 'media/fireplace.mp4?v=mantel', fireOn = false, fireText = '';
+var FIRE_URL = 'media/fireplace.mp4?v=close', fireOn = false, fireText = '';
 var CRACKLE_URL = 'media/crackle.mp3', CRACKLE_LOOP = 44, CRACKLE_VOLUME = 0.8;
 var crackle = null, crackleBlocked = false, crackleRetryAt = 0;
 function startCrackle(){
