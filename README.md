@@ -30,8 +30,9 @@ Updating:
   start is refused; see Settings), and replaces
   itself with `tv-app/tv_install.py` from main whenever that changes.
 
-Reading mode shows a real, filmed fireplace with crackling sound and a small clock. `media/fireplace.mp4` is a
-49-second loop made by `scripts/fireplace/film.py` from a [Mixkit clip](https://mixkit.co/free-stock-video/a-fireplace-lit-at-christmas-time-2707/)
+Reading mode shows a real, filmed fireplace with crackling sound and a clock on its mantel that keeps the
+actual time (drawn by `index.html` over the video, so the two must keep the same framing). `media/fireplace.mp4` is a
+50-second loop made by `scripts/fireplace/film.py` from a [Mixkit clip](https://mixkit.co/free-stock-video/a-fireplace-lit-at-christmas-time-2707/)
 (Stock Video Free License). A webOS app plays one video at a time and the TV app's keep-awake
 video holds it, so the page asks the TV app (1.5.0+) to play the fire behind it and turns see-through; in a
 browser or an older TV app the still `media/fireplace.jpg` shows instead. That video is always muted, so the page
