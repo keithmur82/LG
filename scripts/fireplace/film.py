@@ -2,7 +2,10 @@
 colour, fades the edges, and crossfades the end into the start so it loops without a jump.
 
     curl -O https://assets.mixkit.co/videos/2707/2707-2160.mp4
-    python3 film.py 2707-2160.mp4 ../../media/fireplace.mp4      # also writes fireplace.jpg beside it
+    python3 film.py 2707-2160.mp4 ../../media/fireplace.mp4      # also writes fireplace.jpg and fireplace-loop.mp4 beside it
+
+fireplace-loop.mp4 is one pass, in pieces the TV app (1.5.2+) feeds to the player over and over so it never restarts.
+fireplace.mp4 is the plain fallback, several passes long.
 
 Footage: "A fireplace lit at Christmas time", Mixkit Stock Video Free License
 https://mixkit.co/free-stock-video/a-fireplace-lit-at-christmas-time-2707/
@@ -53,6 +56,17 @@ def look():
     return v, np.uint8(np.clip(lut * 255, 0, 255)).reshape(1, 256, 3)
 
 
+def encode(loop, repeats, flags, out):
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (OW, OH),
+        '-r', '24000/1001', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-maxrate', '5M',
+        '-bufsize', '10M', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', flags, out],
+        stdin=subprocess.PIPE)
+    for _ in range(repeats):
+        for f in loop: enc.stdin.write(f.tobytes())
+    enc.stdin.close()
+    assert enc.wait() == 0
+
+
 def main(src, out):
     cap, frames = cv2.VideoCapture(src), []
     while True:
@@ -73,14 +87,8 @@ def main(src, out):
             loop.append(cv2.addWeighted(done[i], a, done[n + i], 1 - a, 0))
         else:
             loop.append(done[i])
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (OW, OH),
-        '-r', '24000/1001', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-maxrate', '5M',
-        '-bufsize', '10M', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', '+faststart', out],
-        stdin=subprocess.PIPE)
-    for _ in range(REPEATS):                  # a longer file, so the TV's player restarts it less often
-        for f in loop: enc.stdin.write(f.tobytes())
-    enc.stdin.close()
-    assert enc.wait() == 0
+    encode(loop, REPEATS, '+faststart', out)  # a longer file, so the TV's player restarts it less often
+    encode(loop, 1, '+frag_keyframe+empty_moov+default_base_moof+negative_cts_offsets', os.path.splitext(out)[0] + '-loop.mp4')
     cv2.imwrite(os.path.splitext(out)[0] + '.jpg', loop[len(loop) // 2], [cv2.IMWRITE_JPEG_QUALITY, 82])
     print('%d frames a loop, %.1f s, %.1f MB' % (n, n * REPEATS * 1.001 / 24, os.path.getsize(out) / 1e6))
 

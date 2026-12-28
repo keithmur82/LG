@@ -195,19 +195,97 @@
   // ---------- scenes ----------
   // The page can ask for a full-screen video behind it (the fireplace in Reading mode). A webOS app plays one video
   // at a time, so the scene takes the keep-awake video's place, and the stage turns see-through; the page does too.
-  var scene = '';
-  function setScene(name, src) {
+  //
+  // LG's player stops for a moment every time a video starts over. So when the page also names a short looping clip,
+  // the app feeds it to the player again and again as one video that never ends (Media Source, what streaming apps
+  // use). If anything about that fails, the plain video plays instead, pause and all.
+  var scene = '', sceneSrc = '', sceneLoop = null, feed = null;
+  function setVideo(src) { if (ka.getAttribute('src') !== src) ka.setAttribute('src', src); }
+  function setScene(name, src, loop) {
+    var was = sceneSrc;
     scene = name || '';
+    sceneSrc = scene ? src : '';
+    sceneLoop = scene ? loop : null;
     if (scene) {
-      if (ka.getAttribute('src') !== src) ka.setAttribute('src', src);
+      if (sceneSrc !== was) playScene();         // asked again after a page refresh: leave it playing
       ka.hidden = false;
       stage.style.background = 'transparent';
     } else {
       stage.style.background = '';
-      if (ka.getAttribute('src') !== 'keepawake.mp4') ka.setAttribute('src', 'keepawake.mp4');
+      stopFeed();
+      setVideo('keepawake.mp4');
     }
     keepAwake();
   }
+  function playScene() {
+    stopFeed();
+    if (!startFeed(sceneLoop)) setVideo(sceneSrc);
+  }
+  function stopFeed() {
+    if (!feed) return;
+    clearInterval(feed.timer);
+    URL.revokeObjectURL(feed.url);
+    feed = null;
+  }
+  // The clip is a fragmented MP4: a header, then pieces that each start on a full frame.
+  function splitClip(buf) {
+    var v = new DataView(buf), i = 0, starts = [];
+    while (i + 8 <= buf.byteLength) {
+      var n = v.getUint32(i);
+      if (n < 8) throw new Error('bad clip');
+      if (v.getUint32(i + 4) === 0x6d6f6f66) starts.push(i);                // 'moof'
+      if (v.getUint32(i + 4) === 0x6d667261) break;                         // 'mfra', an index at the end
+      i += n;
+    }
+    if (!starts.length) throw new Error('bad clip');
+    return { head: buf.slice(0, starts[0]), parts: starts.map(function (s, k) { return buf.slice(s, starts[k + 1] || i); }) };
+  }
+  function startFeed(loop) {
+    if (!loop || !window.MediaSource || !MediaSource.isTypeSupported(loop.type)) return false;
+    var ms = new MediaSource();
+    var f = feed = { url: URL.createObjectURL(ms), timer: null }, sb = null, clip = null, next = 0, lastT = -1, stuck = 0;
+    function live() { return feed === f; }
+    function giveUp(why) {
+      if (!live()) return;
+      if (window.console) console.warn('scene: playing the plain video (' + why + ')');
+      stopFeed(); setVideo(sceneSrc); keepAwake();
+    }
+    function pump() {
+      if (!live() || !clip || !sb || sb.updating || ms.readyState !== 'open') return;
+      try {
+        var b = sb.buffered, end = b.length ? b.end(b.length - 1) : 0, t = ka.currentTime;
+        if (next && b.length && t < b.start(0)) { ka.currentTime = t = b.start(0); }
+        if (b.length && t - b.start(0) > 20) { sb.remove(0, t - 8); return; }          // keep memory flat
+        if (end - t > 15) return;
+        var k = next % clip.parts.length;
+        if (k === 0) sb.timestampOffset = next / clip.parts.length * loop.seconds;
+        sb.appendBuffer(clip.parts[k]);
+        next++;
+      } catch (e) { giveUp(e.name || e); }
+    }
+    ms.addEventListener('sourceopen', function () {
+      if (!live() || sb) return;
+      try { sb = ms.addSourceBuffer(loop.type); } catch (e) { giveUp(e.name || e); return; }
+      sb.addEventListener('updateend', pump);
+      sb.addEventListener('error', function () { giveUp('the player refused the clip'); });
+      fetch(loop.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+        if (!live()) return;
+        clip = splitClip(buf);
+        sb.appendBuffer(clip.head);
+      }).catch(function (e) { giveUp(e.message || e); });
+    });
+    f.timer = setInterval(function () {
+      pump();
+      if (document.hidden) { stuck = 0; return; }
+      stuck = ka.currentTime === lastT ? stuck + 1 : 0;
+      lastT = ka.currentTime;
+      if (stuck === 5) keepAwake();
+      if (stuck >= 20) giveUp('not playing');
+    }, 1000);
+    setVideo(f.url);
+    return true;
+  }
+  ka.addEventListener('error', function () { if (feed) { stopFeed(); setVideo(sceneSrc); keepAwake(); } });
 
   // ---------- loading the dashboard ----------
   function normalize(u) {
@@ -283,6 +361,7 @@
   setInterval(function () { if (current && !loading && stale()) load(); }, 30000);
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
+    if (feed) playScene();                       // webOS may have dropped what was loaded while another app was open
     keepAwake();
     if (!current || stale()) load();
   });
@@ -388,7 +467,8 @@
     } else if (m.action === 'scene') {
       var src = String(m.src || '');
       if (m.scene && src.indexOf(pageOrigin() + '/') !== 0) return;     // only video from the dashboard's own site
-      setScene(m.scene, src);
+      var lp = m.loop, ok = lp && String(lp.src || '').indexOf(pageOrigin() + '/') === 0 && lp.seconds > 0;
+      setScene(m.scene, src, ok ? { src: String(lp.src), type: String(lp.type), seconds: +lp.seconds } : null);
       toPage({ type: 'tvdash', action: m.scene ? 'scene-on' : 'scene-off' });
     } else if (m.action === 'launch') {
       var id = APPS[m.app];

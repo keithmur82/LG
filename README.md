@@ -34,7 +34,9 @@ Reading mode shows a real, filmed fireplace with crackling sound and a small dig
 49-second loop made by `scripts/fireplace/film.py` from a [Mixkit clip](https://mixkit.co/free-stock-video/a-fireplace-lit-at-christmas-time-2707/)
 (Stock Video Free License). A webOS app plays one video at a time and the TV app's keep-awake
 video holds it, so the page asks the TV app (1.5.0+) to play the fire behind it and turns see-through; in a
-browser or an older TV app the still `media/fireplace.jpg` shows instead. That video is always muted, so the page
+browser or an older TV app the still `media/fireplace.jpg` shows instead. LG's player pauses whenever a video starts
+over, so app 1.5.2+ feeds it `media/fireplace-loop.mp4` (one pass) endlessly through Media Source, and falls back to
+`fireplace.mp4` if that fails. That video is always muted, so the page
 plays `media/crackle.mp3` (mixed by `scripts/fireplace/crackle.sh` from two Mixkit sound effects) itself through
 Web Audio. `CRACKLE_VOLUME` in `index.html` sets how loud it is; if the TV refuses to play it, "sound blocked" shows
 beside the date. The drawn fire this replaced came from `scripts/fireplace/compose.py` and `fire.c`.

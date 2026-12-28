@@ -1502,6 +1502,9 @@ function modeKey(){ return document.documentElement.getAttribute('data-mode') ||
    The crackle plays from here through Web Audio: the TV app keeps its one video muted, and Web Audio is the way LG
    gives for sound alongside a video. The file repeats itself after CRACKLE_LOOP seconds, so looping inside it is
    seamless whatever padding the MP3 decoder adds. */
+/* One pass of the same footage: the TV app (1.5.2+) plays this over and over without the pause LG's player makes at
+   every restart. seconds must be the clip's exact length (235 frames). Older apps ignore it and play FIRE_URL. */
+var FIRE_LOOP = { src:'media/fireplace-loop.mp4', type:'video/mp4; codecs="avc1.640029"', seconds:235 * 1001 / 24000 };
 var FIRE_URL = 'media/fireplace.mp4?v=close', fireOn = false, fireText = '';
 var CRACKLE_URL = 'media/crackle.mp3', CRACKLE_LOOP = 44, CRACKLE_VOLUME = 0.8;
 var crackle = null, crackleBlocked = false, crackleRetryAt = 0;
@@ -1544,7 +1547,8 @@ function paintFire(){
   var on = modeKey() === 'reading';
   if(on !== fireOn){
     fireOn = on;
-    toHost({ action:'scene', scene:on ? 'fire' : '', src:on ? new URL(FIRE_URL, location.href).href : '' });
+    toHost({ action:'scene', scene:on ? 'fire' : '', src:on ? new URL(FIRE_URL, location.href).href : '',
+      loop:on ? { src:new URL(FIRE_LOOP.src, location.href).href, type:FIRE_LOOP.type, seconds:FIRE_LOOP.seconds } : null });
     if(!on){ stopCrackle(); $('fire').className = ''; document.documentElement.classList.remove('fire-live'); }
   }
   if(on){ startCrackle(); paintFireClock(); }
