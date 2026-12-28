@@ -1,22 +1,178 @@
 {
- "updated": "2026-12-28T10:20:40+00:00",
+ "updated": "2026-12-28T21:07:04+00:00",
  "items": [
   {
-   "title": "Why has the US struck Cuba and what do we know so far?",
+   "title": "Macron and UN say US strikes on Cuba violated international law",
+   "url": "https://www.bbc.co.uk/news/articles/ckeddn7gq3d1o?at_medium=RSS&at_campaign=rss",
+   "published": 1798491706000,
+   "source": "BBC"
+  },
+  {
+   "title": "Anderson through but Self's dream run ends",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/crwyywd0p0d7o?at_medium=RSS&at_campaign=rss",
+   "published": 1798490606000,
+   "source": "BBC"
+  },
+  {
+   "title": "What we know so far about US attack on Cuba",
    "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
-   "published": 1798452714000,
+   "published": 1798489705000,
    "source": "BBC"
   },
   {
-   "title": "Surprise sisters to epic journeys - five remarkable stories we heard this year",
-   "url": "https://www.bbc.co.uk/news/articles/cjx2rrpgpxgro?at_medium=RSS&at_campaign=rss",
-   "published": 1798452157000,
+   "title": "'It's bombs, not thunder': Cubans at home and abroad react",
+   "url": "https://www.bbc.co.uk/news/articles/ckn88ye6e4v5o?at_medium=RSS&at_campaign=rss",
+   "published": 1798488864000,
    "source": "BBC"
   },
   {
-   "title": "How botched executions and a firing squad defined the death penalty in 2026",
-   "url": "https://www.npr.org/2026/12/28/nx-s1-6088104/death-penalty-2026-year-executions",
-   "published": 1798452000000,
+   "title": "Trump chose a limited strike on Cuba - but what comes next is unclear",
+   "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
+   "published": 1798488768000,
+   "source": "BBC"
+  },
+  {
+   "title": "Putin admits Russian cruise missile entered Finnish airspace",
+   "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+   "published": 1798488197000,
+   "source": "BBC"
+  },
+  {
+   "title": "Sir Tony Robinson to join EastEnders for special appearance",
+   "url": "https://www.bbc.co.uk/news/articles/c65yyv74y2vqo?at_medium=RSS&at_campaign=rss",
+   "published": 1798488002000,
+   "source": "BBC"
+  },
+  {
+   "title": "The US and Cuba: How we got here",
+   "url": "https://www.bbc.co.uk/news/videos/cmkggngw9n96o?at_medium=RSS&at_campaign=rss",
+   "published": 1798487522000,
+   "source": "BBC"
+  },
+  {
+   "title": "Scientists turned fish cells into lasers",
+   "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+   "published": 1798486502000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Trump invokes the Monroe Doctrine to justify attacking Cuba. Here's its history",
+   "url": "https://www.npr.org/2026/12/28/nx-s1-6094127/trump-cuba-monroe-doctrine",
+   "published": 1798486449000,
+   "source": "NPR"
+  },
+  {
+   "title": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
+   "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
+   "published": 1798486258000,
+   "source": "NPR"
+  },
+  {
+   "title": "The Apple Watch Series 12 is back to its best price ahead of the new year",
+   "url": "https://www.theverge.com/gadgets/1062901/apple-watch-series-12-crunchyroll-deal-sale",
+   "published": 1798478166000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Why zombie-ant corpses linger longer",
+   "url": "https://arstechnica.com/science/2026/12/why-zombie-ant-corpses-linger-longer/",
+   "published": 1798477507000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
+   "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
+   "published": 1798476164000,
+   "source": "NPR"
+  },
+  {
+   "title": "Springer Nature’s websites have been offline for days after a cyberattack",
+   "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+   "published": 1798472799000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+   "published": 1798470790000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Big scientific publisher down for five days due to cybersecurity incident",
+   "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
+   "published": 1798470785000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
+   "url": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
+   "published": 1798470024000,
+   "source": "NPR"
+  },
+  {
+   "title": "Pigeons in mo-cap gear show how attention spreads predator alerts",
+   "url": "https://arstechnica.com/science/2026/12/pigeons-in-mo-cap-gear-show-how-attention-spreads-predator-alerts/",
+   "published": 1798466434000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "With the Echo Show 16, Amazon finally put a computer in my kitchen",
+   "url": "https://www.theverge.com/tech/1062769/echo-show-16-review-amazon-alexa-plus-smart-display",
+   "published": 1798466400000,
+   "source": "The Verge"
+  },
+  {
+   "title": "2026 was the year that AI changed security forever",
+   "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+   "published": 1798462838000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "I’m ready to hand my inbox over to AI",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+   "published": 1798462800000,
+   "source": "The Verge"
+  },
+  {
+   "title": "The year AI broke our faith in the written world",
+   "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+   "published": 1798461000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "U.S. launched strike on Cuba. And, Megaspeed charged for alleged illegal chip transfers",
+   "url": "https://www.npr.org/2026/12/28/g-s1-161274/up-first-newsletter-trump-cuba-strikes-megaspeed-nvidia-eisenkot-israel",
+   "published": 1798460674000,
+   "source": "NPR"
+  },
+  {
+   "title": "TV Technica: Our picks for best 2026 shows",
+   "url": "https://arstechnica.com/culture/2026/12/tv-technica-our-picks-for-best-2026-shows/",
+   "published": 1798459205000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "The Pixel Tag is almost the best Android tracker around",
+   "url": "https://www.theverge.com/tech/1059189/google-pixel-tag-review",
+   "published": 1798459200000,
+   "source": "The Verge"
+  },
+  {
+   "title": "The AI race to where?",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+   "published": 1798459200000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+   "url": "https://www.npr.org/2026/12/28/nx-s1-6092782/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips",
+   "published": 1798458500000,
+   "source": "NPR"
+  },
+  {
+   "title": "Remembering the actors, writers and artists we lost in 2026",
+   "url": "https://www.npr.org/2026/12/28/nx-s1-6022250/obituaries-2026",
+   "published": 1798455600000,
    "source": "NPR"
   },
   {
@@ -24,150 +180,6 @@
    "url": "https://www.npr.org/2026/12/28/nx-s1-6084175/ice-immigration-raids-denver-primary-care-doctors-moral-injury",
    "published": 1798452000000,
    "source": "NPR"
-  },
-  {
-   "title": "Lost your mojo? Take inspiration from these resolute humans we profiled in 2026",
-   "url": "https://www.npr.org/2026/12/28/g-s1-156764/inspiration-profiles-global-health",
-   "published": 1798452000000,
-   "source": "NPR"
-  },
-  {
-   "title": "Could GLP-1s be a longevity drug — or is the hype ahead of the science?",
-   "url": "https://www.npr.org/2026/12/28/nx-s1-6072199/glp1-longevity-drug-aging-disease",
-   "published": 1798452000000,
-   "source": "NPR"
-  },
-  {
-   "title": "Crime keeps falling. Researchers are studying ways to keep it that way",
-   "url": "https://www.npr.org/2026/12/28/nx-s1-6089181/crime-murder-continues-steady-declines",
-   "published": 1798452000000,
-   "source": "NPR"
-  },
-  {
-   "title": "Morning news brief",
-   "url": "https://www.npr.org/2026/12/28/nx-s1-6088731/morning-news-brief",
-   "published": 1798451394000,
-   "source": "NPR"
-  },
-  {
-   "title": "Frank Gardner: Cuba strike 'hasn't come out of nowhere'",
-   "url": "https://www.bbc.co.uk/news/videos/cm0llzyw4p6wo?at_medium=RSS&at_campaign=rss",
-   "published": 1798450535000,
-   "source": "BBC"
-  },
-  {
-   "title": "'I'm not a size 10!' - Your rights to return Christmas presents",
-   "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
-   "published": 1798449952000,
-   "source": "BBC"
-  },
-  {
-   "title": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
-   "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o?at_medium=RSS&at_campaign=rss",
-   "published": 1798448955000,
-   "source": "BBC"
-  },
-  {
-   "title": "England call up spinner Leach for third Test",
-   "url": "https://www.bbc.co.uk/sport/cricket/articles/crkggxpkk2l2o?at_medium=RSS&at_campaign=rss",
-   "published": 1798448458000,
-   "source": "BBC"
-  },
-  {
-   "title": "'Player farming' and loyalty bonuses - inside football's loan market",
-   "url": "https://www.bbc.co.uk/sport/football/articles/c6gmr3140r9zo?at_medium=RSS&at_campaign=rss",
-   "published": 1798447582000,
-   "source": "BBC"
-  },
-  {
-   "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-   "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
-   "published": 1798446563000,
-   "source": "BBC"
-  },
-  {
-   "title": "Trump says U.S. launched 'precision strike' against Cuba",
-   "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike",
-   "published": 1798446042000,
-   "source": "NPR"
-  },
-  {
-   "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
-   "url": "https://www.npr.org/2026/12/28/nx-s1-6093808/singapore-megaspeed-nvidia-chips",
-   "published": 1798439516000,
-   "source": "NPR"
-  },
-  {
-   "title": "If you've ever dreamed of driving a T train, now you can",
-   "url": "https://www.universalhub.com/2026/if-youve-ever-dreamed-driving-t-train-now-you-can",
-   "published": 1798424756000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Rain'easter to smack into us: Coastal flooding, big gusts and some rivers overflowing",
-   "url": "https://www.universalhub.com/2026/raineaster-smack-us-coastal-flooding-big-gusts-and-some-rivers",
-   "published": 1798411695000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Boston in 2026: 311 complaints",
-   "url": "https://www.universalhub.com/yir/2026/311",
-   "published": 1798399911000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "They finally get the bridge fixed and then a water main starts leaking nearby in West Roxbury",
-   "url": "https://www.universalhub.com/2026/they-finally-get-bridge-fixed-and-then-water-main-blows-nearby-west",
-   "published": 1798393786000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "The latest Yoto Mini is my kid’s favorite (and only) gadget",
-   "url": "https://www.theverge.com/tech/1059074/yoto-mini-4th-gen-kids-music-player-hands-on",
-   "published": 1798380000000,
-   "source": "The Verge"
-  },
-  {
-   "title": "How China’s EVs became an existential threat to the US",
-   "url": "https://www.theverge.com/policy/1060125/michael-dunne-car-wars-china-ev-tsunami-detroit",
-   "published": 1798372800000,
-   "source": "The Verge"
-  },
-  {
-   "title": "MBTA couldn't just get out an ax when an SUV blocked the E Line tracks",
-   "url": "https://www.universalhub.com/2026/mbta-couldnt-just-get-out-ax-when-suv-blocked-e-line-tracks",
-   "published": 1798346819000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "311 complaint of the day: Is the Citgo sign still under warranty?",
-   "url": "https://www.universalhub.com/2026/311-complaint-day-citgo-sign-still-under-warranty",
-   "published": 1798345242000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Power outage in Oak Square",
-   "url": "https://www.universalhub.com/2026/power-outage-oak-square",
-   "published": 1798307577000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Three MBTA bus routes in Boston to remain free through at least March",
-   "url": "https://www.universalhub.com/2026/three-mbta-bus-routes-remain-free-through-least-march",
-   "published": 1798296022000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "One company says Congress just gave it a green light for deep-sea mining",
-   "url": "https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit",
-   "published": 1798290000000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Europe finally builds world-class EVs — but will Americans pay the price?",
-   "url": "https://www.theverge.com/transportation/1061145/europe-evs-bmw-ix3-mercedes-glc-us-tariffs",
-   "published": 1798286400000,
-   "source": "The Verge"
   },
   {
    "title": "Open Cambridge project creates a 3D atlas of the city",
@@ -180,24 +192,6 @@
    "url": "https://www.cambridgeday.com/2026/12/25/the-police-officer-who-saved-christmas/",
    "published": 1798227368000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
-   "url": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
-   "published": 1798203600000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Jensen Huang and the dark side of the founder myth",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-   "published": 1798200000000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Volkswagen is the canary in China’s automotive coal mine",
-   "url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
-   "published": 1798200000000,
-   "source": "The Verge"
   },
   {
    "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
@@ -224,12 +218,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-   "published": 1798135200000,
-   "source": "The Verge"
-  },
-  {
    "title": "Elmendorf puts gingerbread amphora on display",
    "url": "https://www.cambridgeday.com/2026/12/24/gingerbread-amphora-displayed-elmendorf/",
    "published": 1798134515000,
@@ -254,28 +242,10 @@
    "source": "MIT News"
   },
   {
-   "title": "A spacecraft looked back at Earth to see how to spot oceans on exoplanets",
-   "url": "https://arstechnica.com/science/2026/12/a-spacecraft-looked-back-at-earth-to-see-how-to-spot-oceans-on-exoplanets/",
-   "published": 1798124423000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "The best tech of 2026 wasn't the stuff companies wanted me to buy",
-   "url": "https://arstechnica.com/gadgets/2026/12/what-2026-taught-me-about-doing-more-with-less/",
-   "published": 1798117241000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "Of bad actors and fur-balls",
    "url": "https://www.cambridgeday.com/2026/12/24/reviews-werwulf-the-debut/",
    "published": 1798114500000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "We made some big predictions for 2026 in spaceflight. How did we do?",
-   "url": "https://arstechnica.com/space/2026/12/we-made-some-big-predictions-for-2026-in-spaceflight-how-did-we-do/",
-   "published": 1798113610000,
-   "source": "Ars Technica"
   },
   {
    "title": "MIT engineers turn plastic waste into food ingredients",
@@ -290,34 +260,16 @@
    "source": "MIT News"
   },
   {
-   "title": "In Memoriam: Our top 12 Clint Eastwood films",
-   "url": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
-   "published": 1798067459000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "Linear Path is open again",
    "url": "https://www.cambridgeday.com/2026/12/23/linear-path-is-open-again/",
    "published": 1798066382000,
    "source": "Cambridge Day"
   },
   {
-   "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
-   "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/",
-   "published": 1798059650000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "A magical night: MIT music ensembles perform for the New England Patriots and their fans",
    "url": "https://news.mit.edu/2026/mit-music-ensembles-perform-for-new-england-patriots-and-fans-1223",
    "published": 1798056000000,
    "source": "MIT News"
-  },
-  {
-   "title": "One of the most intricate planetary missions ever stung by its own complexity",
-   "url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury/",
-   "published": 1798052410000,
-   "source": "Ars Technica"
   },
   {
    "title": "Physicists use light to “see” an atom, without actually illuminating it",
