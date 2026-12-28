@@ -647,15 +647,17 @@ html[data-theme="terminal"]{
    the one video slot a webOS app gets, and the page turns see-through; anywhere else (or with an older TV app) the
    still frame shows instead. */
 #fire{ display:none; position:fixed; left:0; top:0; right:0; bottom:0; z-index:60; overflow:hidden;
-  background:#000 url(media/fireplace.jpg) center / cover no-repeat; }
+  background:#000 url(media/fireplace.jpg?v=film) center / cover no-repeat; }
 #fire.live{ background:transparent; }
 html[data-mode="reading"] #fire{ display:block; }
 html[data-mode="reading"] #wall, html[data-mode="reading"] #core, html[data-mode="reading"] #watch{ display:none !important; }
 html[data-mode="reading"].fire-live, html[data-mode="reading"].fire-live body{ background:transparent !important; }
-#fire-ui{ position:absolute; left:4.2rem; top:3.2rem; color:#ffb877; opacity:.82; text-shadow:0 .1rem 1.4rem rgba(0,0,0,.85); }
+#fire-ui{ position:absolute; left:4.2rem; top:3.2rem; color:#ffe3c4; opacity:.9; text-shadow:0 .1rem .5rem rgba(0,0,0,.9), 0 0 2rem rgba(0,0,0,.8); }
+#fire::before{ content:''; position:absolute; left:0; top:0; width:60%; height:50%;
+  background:radial-gradient(ellipse at top left, rgba(0,0,0,.72), rgba(0,0,0,0) 70%); }
 #fire-time{ font-family:'Antonio', 'Arial Narrow', sans-serif; font-weight:600; font-size:6.4rem; line-height:1; letter-spacing:.01em; }
-#fire-time span{ font-size:2rem; margin-left:.5rem; vertical-align:top; position:relative; top:.55rem; color:#e09a5c; }
-#fire-sub{ font-family:'IBM Plex Mono', monospace; font-size:1.15rem; letter-spacing:.16em; text-transform:uppercase; color:#d48a55; margin-top:.9rem; }
+#fire-time span{ font-size:2rem; margin-left:.5rem; vertical-align:top; position:relative; top:.55rem; color:#ffcf9e; }
+#fire-sub{ font-family:'IBM Plex Mono', monospace; font-size:1.15rem; letter-spacing:.16em; text-transform:uppercase; color:#ffcf9e; margin-top:.9rem; }
 </style>
 </head>
 <body>
@@ -862,7 +864,7 @@ function moonPhase(when){
 }
 var wx = null;
 function tick(){
-  if(fireOn) paintFireClock();
+  if(fireOn){ startCrackle(); paintFireClock(); }
   var d = new Date(), h = d.getHours(), mer = h >= 12 ? 'PM' : 'AM';
   h = h % 12 || 12;
   $('clock').innerHTML = h + ':' + pad(d.getMinutes()) + '<span class="mer">' + mer + '</span>';
@@ -1496,22 +1498,63 @@ function modeKey(){ return document.documentElement.getAttribute('data-mode') ||
 /* ---------- Reading: the fireplace ----------
    A webOS app gets one video at a time and the TV app's keep-awake video already holds it, so the page asks the app
    ('scene') to play the fire behind it; the app answers 'scene-on' and the page turns see-through. Until then, or
-   in a browser, the still frame shows. */
-var FIRE_URL = 'media/fireplace.mp4', fireOn = false, fireText = '';
+   in a browser, the still frame shows.
+   The crackle plays from here through Web Audio: the TV app keeps its one video muted, and Web Audio is the way LG
+   gives for sound alongside a video. The file repeats itself after CRACKLE_LOOP seconds, so looping inside it is
+   seamless whatever padding the MP3 decoder adds. */
+var FIRE_URL = 'media/fireplace.mp4?v=film', fireOn = false, fireText = '';
+var CRACKLE_URL = 'media/crackle.mp3', CRACKLE_LOOP = 44, CRACKLE_VOLUME = 0.8;
+var crackle = null, crackleBlocked = false, crackleRetryAt = 0;
+function startCrackle(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(crackle || !AC || document.hidden || Date.now() < crackleRetryAt) return;
+  var c = crackle = { ctx:new AC(), gain:null };
+  fetch(CRACKLE_URL).then(function(r){ if(!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function(b){
+    return new Promise(function(ok, no){ c.ctx.decodeAudioData(b, ok, no); });
+  }).then(function(buf){
+    if(crackle !== c) return;
+    var src = c.ctx.createBufferSource(), now = c.ctx.currentTime;
+    c.gain = c.ctx.createGain();
+    c.gain.gain.setValueAtTime(0, now);
+    c.gain.gain.linearRampToValueAtTime(CRACKLE_VOLUME, now + 3);
+    src.buffer = buf; src.loop = true; src.loopStart = 0.5; src.loopEnd = 0.5 + CRACKLE_LOOP;
+    src.connect(c.gain); c.gain.connect(c.ctx.destination);
+    src.start(0, 0.5);
+    if(c.ctx.state === 'suspended') c.ctx.resume();
+    setTimeout(function(){ if(crackle === c){ crackleBlocked = hostReady && c.ctx.state !== 'running'; paintFireClock(); } }, 4000);
+  }).catch(function(){ if(crackle === c){ stopCrackle(); crackleRetryAt = Date.now() + 30000; } });      /* a later clock tick tries again */
+}
+function stopCrackle(){
+  var c = crackle;
+  crackle = null; crackleBlocked = false;
+  if(!c) return;
+  if(c.gain){
+    var now = c.ctx.currentTime;
+    c.gain.gain.cancelScheduledValues(now);
+    c.gain.gain.setValueAtTime(c.gain.gain.value, now);
+    c.gain.gain.linearRampToValueAtTime(0, now + .8);
+  }
+  setTimeout(function(){ c.ctx.close(); }, 1000);
+}
+document.addEventListener('visibilitychange', function(){ if(document.hidden) stopCrackle(); else if(fireOn) startCrackle(); });
+['pointerdown', 'keydown'].forEach(function(ev){      /* a browser wants a click before it plays sound */
+  document.addEventListener(ev, function(){ if(crackle && crackle.ctx.state === 'suspended') crackle.ctx.resume(); });
+});
 function paintFire(){
   var on = modeKey() === 'reading';
   if(on !== fireOn){
     fireOn = on;
     toHost({ action:'scene', scene:on ? 'fire' : '', src:on ? new URL(FIRE_URL, location.href).href : '' });
-    if(!on){ $('fire').className = ''; document.documentElement.classList.remove('fire-live'); }
+    if(!on){ stopCrackle(); $('fire').className = ''; document.documentElement.classList.remove('fire-live'); }
   }
-  if(on) paintFireClock();
+  if(on){ startCrackle(); paintFireClock(); }
 }
 function paintFireClock(){
   var d = new Date(), h = d.getHours();
   var t = ((h % 12) || 12) + ':' + pad(d.getMinutes()), ap = h < 12 ? 'AM' : 'PM';
   var sub = d.toLocaleDateString('en-US', { weekday:'long' }) + ' ' + d.getDate() + ' ' + d.toLocaleDateString('en-US', { month:'long' });
   if(wxData && wxData.current) sub += '  \u00b7  ' + Math.round(wxData.current.temperature_2m) + '\u00b0 ' + (SKY[wxData.current.weather_code] || '');
+  if(crackleBlocked) sub += '  \u00b7  sound blocked';
   if(t + ap + sub === fireText) return;
   fireText = t + ap + sub;
   $('fire-time').innerHTML = t + '<span>' + ap + '</span>';
