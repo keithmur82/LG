@@ -2,453 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard</title>
+<title>Mode Helper</title>
+<!--
+  Mode Helper (com.keith.tvdash 2.x). Since 2.0.0 there's no dashboard on the TV; the wall panel has it.
+  This page only shows what the helper (com.keith.tvdash.service) is doing: it puts the TV on Sling, Hulu,
+  Netflix or Apple TV when the home mode changes to Watch TV. Opening it starts the helper if it isn't running.
+  Back closes it.
+-->
 <style>
-  :root {
-    --bg: #0b0c0e;
-    --panel: #16171a;
-    --text: #f2f2f2;
-    --muted: #9aa0a6;
-  }
-  [hidden] { display: none !important; }
-  html, body {
-    margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--text);
-    font-family: "LG Smart UI", "Museo Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* Looping black video behind everything: webOS skips its screensaver while a full-screen video plays */
-  #ka { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; object-fit: cover; background: #000; }
-
-  #stage { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 1; background: #000; overflow: hidden; }
-  #stage iframe {
-    position: absolute; left: 0; top: 0; border: 0; background: transparent;
-    pointer-events: none; transform-origin: 0 0; opacity: 0; transition: opacity .5s ease;
-  }
-  #stage iframe.on { opacity: 1; }
-
-  /* Clock screen: first launch, loading, offline */
-  #idle {
-    position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; background: var(--bg);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: opacity .6s ease;
-  }
-  #idle.gone { opacity: 0; pointer-events: none; }
-  #time { font-size: 210px; font-weight: 200; letter-spacing: -4px; line-height: 1; font-variant-numeric: tabular-nums; }
-  #date { font-size: 42px; color: var(--muted); margin-top: 20px; }
-  #status { font-size: 28px; color: var(--muted); margin-top: 72px; min-height: 34px; }
-
-  .btn {
-    font: inherit; font-size: 30px; color: var(--text); background: rgba(255,255,255,.08);
-    border: 0; border-radius: 999px; padding: 14px 40px; outline: none; cursor: pointer;
-  }
-  .btn.focus { background: #fff; color: #111; }
-
-  /* Control bar (press OK) */
-  #bar {
-    position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%); z-index: 5;
-    display: flex; align-items: center; padding: 12px; background: var(--panel);
-    border-radius: 999px; box-shadow: 0 24px 64px rgba(0,0,0,.55);
-  }
-  #bar .btn { background: transparent; margin-left: 8px; }
-  #bar .btn.focus { background: #fff; }
-  #host { color: var(--muted); font-size: 24px; padding: 0 20px 0 28px; max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  /* Settings */
-  #settings {
-    position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 6; background: rgba(0,0,0,.82);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .card { width: 1040px; background: var(--panel); border-radius: 28px; padding: 48px 56px 36px; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
-  .card h1 { font-size: 44px; font-weight: 600; margin: 0 0 28px 28px; }
-  .row { padding: 20px 28px; border-radius: 16px; font-size: 30px; margin-bottom: 6px; cursor: pointer; }
-  .row.opt { display: flex; align-items: center; justify-content: space-between; }
-  .row.focus { background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 3px var(--text); }
-  .row .lbl { color: var(--text); }
-  .row .val { color: var(--muted); }
-  .row.focus .val { color: var(--text); }
-  .row.focus .val::before { content: "\2039\00a0\00a0"; color: var(--muted); }
-  .row.focus .val::after { content: "\00a0\00a0\203A"; color: var(--muted); }
-  .row .sub { display: block; font-size: 22px; color: var(--muted); margin-top: 4px; }
-  #url {
-    display: block; width: 100%; box-sizing: border-box; margin-top: 14px; font: inherit; font-size: 28px;
-    color: var(--text); background: rgba(255,255,255,.06); border: 0; border-radius: 12px; padding: 16px 20px; outline: none;
-  }
-  #url:focus { background: rgba(255,255,255,.14); }
-  .row.actions { display: flex; justify-content: flex-end; padding: 0; margin-top: 26px; cursor: default; }
-  .row.actions.focus { background: transparent; box-shadow: none; }
-  .row.actions .btn { margin-left: 16px; }
-  .hint { margin-top: 30px; font-size: 22px; color: var(--muted); text-align: center; }
-
-  #toast {
-    position: fixed; top: 48px; right: 56px; z-index: 7; background: var(--panel); padding: 16px 30px;
-    border-radius: 999px; font-size: 26px; opacity: 0; transition: opacity .3s ease; pointer-events: none;
-  }
-  #toast.show { opacity: 1; }
+  html, body { margin: 0; height: 100%; background: #03050b; color: #e3eaf7;
+    font-family: "Arial Narrow", Arial, sans-serif; overflow: hidden; }
+  #wrap { position: absolute; left: 120px; right: 120px; top: 110px; }
+  h1 { margin: 0; font-size: 84px; letter-spacing: 3px; text-transform: uppercase; color: #36d38c; }
+  .bar { height: 10px; border-radius: 5px; background: #1e4a6a; margin: 26px 0 40px; }
+  .row { display: flex; gap: 30px; font-size: 38px; margin: 16px 0; }
+  .row b { flex: 0 0 300px; color: #8fd9ff; font-weight: normal; text-transform: uppercase; letter-spacing: 2px; font-size: 30px; padding-top: 6px; }
+  #log { margin-top: 44px; font-family: monospace; font-size: 24px; line-height: 1.5; color: #7886a4; white-space: pre; }
+  #hint { position: absolute; left: 120px; bottom: 70px; font-size: 26px; color: #7886a4; letter-spacing: 2px; text-transform: uppercase; }
 </style>
 </head>
 <body>
-  <video id="ka" src="keepawake.mp4" muted loop autoplay playsinline></video>
-  <div id="stage"></div>
-
-  <div id="idle">
-    <div id="time"></div>
-    <div id="date"></div>
-    <div id="status"></div>
-  </div>
-
-  <div id="bar" hidden>
-    <span id="host"></span>
-    <button class="btn" data-act="reload">Reload</button>
-    <button class="btn" data-act="settings">Settings</button>
-  </div>
-
-  <div id="settings" hidden>
-    <div class="card">
-      <h1>Dashboard settings</h1>
-      <div class="row" data-i="0">
-        <span class="lbl">Dashboard address</span>
-        <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-               placeholder="keithmur82.github.io/your-page">
-      </div>
-      <div class="row opt" data-i="1" data-key="scale">
-        <span class="lbl">Size<span class="sub">Bigger is easier to read from the couch</span></span>
-        <span class="val" id="v-scale"></span>
-      </div>
-      <div class="row opt" data-i="2" data-key="refresh">
-        <span class="lbl">Refresh</span>
-        <span class="val" id="v-refresh"></span>
-      </div>
-      <div class="row opt" data-i="3" data-key="keepAwake">
-        <span class="lbl">Keep screen awake</span>
-        <span class="val" id="v-keepAwake"></span>
-      </div>
-      <div class="row actions" data-i="4">
-        <button class="btn" data-act="cancel">Cancel</button>
-        <button class="btn" data-act="save">Save</button>
-      </div>
-      <div class="hint">&uarr;&darr; move &nbsp;&middot;&nbsp; &larr;&rarr; change &nbsp;&middot;&nbsp; OK select &nbsp;&middot;&nbsp; Back close</div>
-      <div class="hint" id="svc"></div>
-    </div>
-  </div>
-
-  <div id="toast"></div>
-
+<div id="wrap">
+  <h1>Mode helper</h1>
+  <div class="bar"></div>
+  <div class="row"><b>Helper</b><span id="run">Checking</span></div>
+  <div class="row"><b>Home mode</b><span id="mode">&mdash;</span></div>
+  <div class="row"><b>Last opened</b><span id="last">&mdash;</span></div>
+  <div class="row"><b>After a restart</b><span id="boot">&mdash;</span></div>
+  <div id="log"></div>
+</div>
+<div id="hint">Watch TV opens Sling, Hulu, Netflix or Apple TV &middot; Back to close</div>
 <script>
 (function () {
-  'use strict';
-
-  // LG remote key codes (Escape/Backspace map to Back for desktop testing)
-  var K = { LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, OK: 13, BACK: 461, ESC: 27, RED: 403, GREEN: 404 };
-  var STORE = 'tvdash.config';
-  var DEF = { url: 'https://keithmur82.github.io/LG/', scale: 100, refresh: 15, keepAwake: true };
-  var OPTS = {
-    scale:     { vals: [100, 125, 150, 175, 200], fmt: function (v) { return v + '%'; } },
-    refresh:   { vals: [0, 5, 15, 30, 60],        fmt: function (v) { return v ? 'Every ' + v + ' min' : 'Off'; } },
-    keepAwake: { vals: [true, false],             fmt: function (v) { return v ? 'On' : 'Off'; } }
-  };
-
+  var bridges = [];
   function $(id) { return document.getElementById(id); }
-  var stage = $('stage'), idle = $('idle'), statusEl = $('status'), bar = $('bar'),
-      settings = $('settings'), ka = $('ka'), toastEl = $('toast'), urlInput = $('url');
-  var barBtns = [].slice.call(bar.querySelectorAll('.btn'));
-  var rows = [].slice.call(settings.querySelectorAll('.row'));
-  var actBtns = [].slice.call(rows[4].querySelectorAll('.btn'));
-
-  function loadCfg() {
-    try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(STORE) || '{}')); }
-    catch (e) { return Object.assign({}, DEF); }
-  }
-  function saveCfg() { try { localStorage.setItem(STORE, JSON.stringify(cfg)); } catch (e) {} }
-
-  var cfg = loadCfg();
-  var mode = 'main';                 // main | bar | settings
-  var current = null, lastLoad = 0, loading = false, failCount = 0, retryTimer = null;
-
-  // ---------- clock ----------
-  function tick() {
-    var d = new Date();
-    $('time').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    $('date').textContent = d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-  }
-  tick(); setInterval(tick, 1000);
-
-  function showIdle(t) { statusEl.textContent = t || ''; idle.classList.remove('gone'); }
-  function hideIdle() { idle.classList.add('gone'); }
-
-  var toastT;
-  function toast(t) {
-    toastEl.textContent = t; toastEl.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
-  }
-
-  // ---------- keep awake ----------
-  function keepAwake() {
-    if (scene) { var q = ka.play(); if (q && q.catch) q.catch(function () {}); return; }   // a scene keeps it awake too
-    if (cfg.keepAwake) {
-      ka.hidden = false;
-      var p = ka.play(); if (p && p.catch) p.catch(function () {});
-    } else { ka.pause(); ka.hidden = true; }
-  }
-
-  // ---------- scenes ----------
-  // The page can ask for a full-screen video behind it (the fireplace in Reading mode). A webOS app plays one video
-  // at a time, so the scene takes the keep-awake video's place, and the stage turns see-through; the page does too.
-  //
-  // LG's player stops for a moment every time a video starts over. So when the page also names a short looping clip,
-  // the app feeds it to the player again and again as one video that never ends (Media Source, what streaming apps
-  // use). If anything about that fails, the plain video plays instead, pause and all.
-  var scene = '', sceneSrc = '', sceneLoop = null, feed = null;
-  function setVideo(src) { if (ka.getAttribute('src') !== src) ka.setAttribute('src', src); }
-  function setScene(name, src, loop) {
-    var was = sceneSrc;
-    scene = name || '';
-    sceneSrc = scene ? src : '';
-    sceneLoop = scene ? loop : null;
-    if (scene) {
-      if (sceneSrc !== was) playScene();         // asked again after a page refresh: leave it playing
-      ka.hidden = false;
-      stage.style.background = 'transparent';
-    } else {
-      stage.style.background = '';
-      stopFeed();
-      setVideo('keepawake.mp4');
-    }
-    keepAwake();
-  }
-  function playScene() {
-    stopFeed();
-    if (!startFeed(sceneLoop)) setVideo(sceneSrc);
-  }
-  function stopFeed() {
-    if (!feed) return;
-    clearInterval(feed.timer);
-    URL.revokeObjectURL(feed.url);
-    feed = null;
-  }
-  // The clip is a fragmented MP4: a header, then pieces that each start on a full frame.
-  function splitClip(buf) {
-    var v = new DataView(buf), i = 0, starts = [];
-    while (i + 8 <= buf.byteLength) {
-      var n = v.getUint32(i);
-      if (n < 8) throw new Error('bad clip');
-      if (v.getUint32(i + 4) === 0x6d6f6f66) starts.push(i);                // 'moof'
-      if (v.getUint32(i + 4) === 0x6d667261) break;                         // 'mfra', an index at the end
-      i += n;
-    }
-    if (!starts.length) throw new Error('bad clip');
-    return { head: buf.slice(0, starts[0]), parts: starts.map(function (s, k) { return buf.slice(s, starts[k + 1] || i); }) };
-  }
-  function startFeed(loop) {
-    if (!loop || !window.MediaSource || !MediaSource.isTypeSupported(loop.type)) return false;
-    var ms = new MediaSource();
-    var f = feed = { url: URL.createObjectURL(ms), timer: null }, sb = null, clip = null, next = 0, lastT = -1, stuck = 0;
-    function live() { return feed === f; }
-    function giveUp(why) {
-      if (!live()) return;
-      if (window.console) console.warn('scene: playing the plain video (' + why + ')');
-      stopFeed(); setVideo(sceneSrc); keepAwake();
-    }
-    function pump() {
-      if (!live() || !clip || !sb || sb.updating || ms.readyState !== 'open') return;
-      try {
-        var b = sb.buffered, end = b.length ? b.end(b.length - 1) : 0, t = ka.currentTime;
-        if (next && b.length && t < b.start(0)) { ka.currentTime = t = b.start(0); }
-        if (b.length && t - b.start(0) > 20) { sb.remove(0, t - 8); return; }          // keep memory flat
-        if (end - t > 15) return;
-        var k = next % clip.parts.length;
-        if (k === 0) sb.timestampOffset = next / clip.parts.length * loop.seconds;
-        sb.appendBuffer(clip.parts[k]);
-        next++;
-      } catch (e) { giveUp(e.name || e); }
-    }
-    ms.addEventListener('sourceopen', function () {
-      if (!live() || sb) return;
-      try { sb = ms.addSourceBuffer(loop.type); } catch (e) { giveUp(e.name || e); return; }
-      sb.addEventListener('updateend', pump);
-      sb.addEventListener('error', function () { giveUp('the player refused the clip'); });
-      fetch(loop.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
-        if (!live()) return;
-        clip = splitClip(buf);
-        sb.appendBuffer(clip.head);
-      }).catch(function (e) { giveUp(e.message || e); });
-    });
-    f.timer = setInterval(function () {
-      pump();
-      if (document.hidden) { stuck = 0; return; }
-      stuck = ka.currentTime === lastT ? stuck + 1 : 0;
-      lastT = ka.currentTime;
-      if (stuck === 5) keepAwake();
-      if (stuck >= 20) giveUp('not playing');
-    }, 1000);
-    setVideo(f.url);
-    return true;
-  }
-  ka.addEventListener('error', function () { if (feed) { stopFeed(); setVideo(sceneSrc); keepAwake(); } });
-
-  // ---------- loading the dashboard ----------
-  function normalize(u) {
-    u = (u || '').trim();
-    if (!u) return '';
-    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = 'https://' + u;
-    return u;
-  }
-  function bust(u) {   // skip stale caches on scheduled reloads
-    try { var x = new URL(u); x.searchParams.set('_tv', Date.now().toString(36)); return x.toString(); }
-    catch (e) { return u; }
-  }
-  function hostOf(u) { try { return new URL(u).host; } catch (e) { return 'No address set'; } }
-  function applyScale(f) {
-    var s = cfg.scale / 100;
-    f.style.width = (100 / s) + 'vw';
-    f.style.height = (100 / s) + 'vh';
-    f.style.transform = 'scale(' + s + ')';
-  }
-
-  function reachable(u) {
-    if (navigator.onLine === false) return Promise.reject(new Error('offline'));
-    var ctl = window.AbortController ? new AbortController() : null;
-    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
-    return fetch(u, { mode: 'no-cors', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
-      .then(function () { clearTimeout(t); }, function (e) { clearTimeout(t); throw e; });
-  }
-
-  function load() {
-    clearTimeout(retryTimer);
-    if (!cfg.url) { showIdle('Press OK to add your dashboard'); return; }
-    if (loading) return;
-    loading = true;
-    if (!current) showIdle('Loading…');
-    reachable(cfg.url).then(function () { failCount = 0; swapIn(); }, function () {
-      failCount++;
-      // After a few failed checks while online, load anyway in case the check itself is what's failing
-      if (failCount >= 3 && navigator.onLine !== false) { failCount = 0; swapIn(); return; }
-      loading = false;
-      if (!current) showIdle('Waiting for the network…');
-      retryTimer = setTimeout(load, 15000);
-    });
-  }
-
-  // Load into a fresh frame underneath, then cross-fade, so refreshes never flash
-  function swapIn() {
-    var f = document.createElement('iframe');
-    f.setAttribute('tabindex', '-1');
-    f.setAttribute('allow', 'autoplay; fullscreen');
-    applyScale(f);
-    var done = false;
-    var to = setTimeout(function () {
-      if (done) return; done = true;
-      f.remove(); loading = false;
-      if (!current) showIdle('The dashboard didn’t load — retrying');
-      retryTimer = setTimeout(load, 30000);
-    }, 45000);
-    f.addEventListener('load', function () {
-      if (done) return; done = true; clearTimeout(to);
-      var old = current;
-      current = f; lastLoad = Date.now(); loading = false;
-      pageKeys = false;
-      f.classList.add('on');
-      hideIdle();
-      toPage({ type: 'tvdash', action: 'hello', version: '1.0.2' });
-      if (old) setTimeout(function () { old.remove(); }, 700);
-    });
-    f.src = bust(cfg.url);
-    stage.appendChild(f);
-  }
-
-  function stale() { return cfg.refresh > 0 && Date.now() - lastLoad >= cfg.refresh * 60000; }
-  setInterval(function () { if (current && !loading && stale()) load(); }, 30000);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) return;
-    if (feed) playScene();                       // webOS may have dropped what was loaded while another app was open
-    keepAwake();
-    if (!current || stale()) load();
-  });
-  window.addEventListener('online', function () { if (!current) load(); });
-
-  // ---------- control bar ----------
-  var barIdx = 0, barT;
-  function openBar() {
-    mode = 'bar'; bar.hidden = false; $('host').textContent = hostOf(cfg.url);
-    barIdx = 0; paintBar(); armBar();
-  }
-  function closeBar() { bar.hidden = true; mode = 'main'; clearTimeout(barT); }
-  function armBar() { clearTimeout(barT); barT = setTimeout(closeBar, 8000); }
-  function paintBar() { barBtns.forEach(function (b, i) { b.classList.toggle('focus', i === barIdx); }); }
-  function barAction(a) {
-    closeBar();
-    if (a === 'reload') { toast('Reloading'); load(); }
-    else if (a === 'settings') openSettings();
-  }
-
-  // ---------- settings ----------
-  var rowIdx = 0, actIdx = 1, draft = null;
-  function openSettings() {
-    closeBar();
-    svcStatus();
-    draft = Object.assign({}, cfg);
-    urlInput.value = draft.url;
-    mode = 'settings'; settings.hidden = false;
-    rowIdx = 0; actIdx = 1; paint();
-  }
-  function closeSettings() {
-    urlInput.blur(); settings.hidden = true; mode = 'main';
-    if (!cfg.url) showIdle('Press OK to add your dashboard');
-  }
-  function paint() {
-    rows.forEach(function (r, i) { r.classList.toggle('focus', i === rowIdx); });
-    Object.keys(OPTS).forEach(function (k) { $('v-' + k).textContent = OPTS[k].fmt(draft[k]); });
-    actBtns.forEach(function (b, i) { b.classList.toggle('focus', rowIdx === 4 && i === actIdx); });
-  }
-  function step(key, dir) {
-    var o = OPTS[key], i = o.vals.indexOf(draft[key]);
-    if (i < 0) i = 0;
-    draft[key] = o.vals[(i + dir + o.vals.length) % o.vals.length];
-    paint();
-  }
-  function editUrl() {
-    rowIdx = 0; paint(); urlInput.focus();
-    try { var n = urlInput.value.length; urlInput.setSelectionRange(n, n); } catch (e) {}
-  }
-  function saveSettings() {
-    draft.url = normalize(urlInput.value);
-    var urlChanged = draft.url !== cfg.url, scaleChanged = draft.scale !== cfg.scale;
-    cfg = draft; saveCfg();
-    closeSettings(); keepAwake();
-    if (urlChanged) { failCount = 0; load(); }
-    else if (scaleChanged && current) applyScale(current);
-    toast('Saved');
-  }
-
-  // ---------- bridge to the dashboard page ----------
-  // The page can ask the TV to open a streaming app, and can borrow the
-  // remote's arrows, OK and Back while it shows its own picker. Messages are
-  // only taken from the page at the configured address, and only these apps
-  // can be opened.
-  var APPS = {
-    sling:   'com.movenetworks.app.sling-tv-sling-production',
-    hulu:    'hulu',
-    netflix: 'netflix',
-    appletv: 'com.apple.appletv'
-  };
-  var pageKeys = false, bridges = [];
-  function pageOrigin() { try { return new URL(cfg.url).origin; } catch (e) { return ''; } }
-  function fromPage(win) {
-    var frames = stage.querySelectorAll('iframe');
-    for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === win) return true;
-    return false;
-  }
-  function toPage(msg) {
-    if (current && current.contentWindow) {
-      try { current.contentWindow.postMessage(msg, pageOrigin() || '*'); } catch (e) {}
-    }
-  }
   // A Luna service call, the way webOSTV.js makes one.
   function luna(uri, params, done) {
     if (typeof PalmServiceBridge === 'undefined') { done({ returnValue: false, errorText: 'not running on the TV' }); return; }
     var b = new PalmServiceBridge();
-    bridges.push(b);                                   // keep it alive until it answers
+    bridges.push(b);
     b.onservicecallback = function (msg) {
       bridges.splice(bridges.indexOf(b), 1);
       var r; try { r = JSON.parse(msg); } catch (e) { r = { returnValue: false, errorText: 'bad reply' }; }
@@ -456,133 +48,25 @@
     };
     b.call(uri, JSON.stringify(params || {}));
   }
-  window.addEventListener('message', function (e) {
-    if (!fromPage(e.source)) return;
-    if (pageOrigin() && e.origin !== pageOrigin()) return;
-    var m = e.data || {};
-    if (m.type !== 'tvdash') return;
-    if (m.action === 'keys') {
-      pageKeys = !!m.on;
-      if (pageKeys) closeBar();
-    } else if (m.action === 'scene') {
-      var src = String(m.src || '');
-      if (m.scene && src.indexOf(pageOrigin() + '/') !== 0) return;     // only video from the dashboard's own site
-      var lp = m.loop, ok = lp && String(lp.src || '').indexOf(pageOrigin() + '/') === 0 && lp.seconds > 0;
-      setScene(m.scene, src, ok ? { src: String(lp.src), type: String(lp.type), seconds: +lp.seconds } : null);
-      toPage({ type: 'tvdash', action: m.scene ? 'scene-on' : 'scene-off' });
-    } else if (m.action === 'launch') {
-      var id = APPS[m.app];
-      if (!id) { toPage({ type: 'tvdash', action: 'launched', app: m.app, ok: false, error: 'unknown app' }); return; }
-      luna('luna://com.webos.applicationManager/launch', { id: id }, function (r) {
-        toPage({ type: 'tvdash', action: 'launched', app: m.app, ok: r.returnValue !== false, error: r.errorText || '' });
-      });
-    }
-  });
-
-  // ---------- remote keys ----------
-  function onSettingsKey(e, k) {
-    if (document.activeElement === urlInput) {
-      // Let the on-screen keyboard handle typing; OK / Down / Back leave the field
-      if (k === K.OK || k === K.DOWN) { e.preventDefault(); urlInput.blur(); rowIdx = 1; paint(); }
-      else if (k === K.BACK) { e.preventDefault(); urlInput.blur(); paint(); }
-      return;
-    }
-    e.preventDefault();
-    var key = rows[rowIdx].getAttribute('data-key');
-    if (k === K.UP) rowIdx = Math.max(0, rowIdx - 1);
-    else if (k === K.DOWN) rowIdx = Math.min(rows.length - 1, rowIdx + 1);
-    else if (k === K.LEFT || k === K.RIGHT) {
-      var d = k === K.LEFT ? -1 : 1;
-      if (rowIdx === 4) actIdx = Math.max(0, Math.min(1, actIdx + d));
-      else if (key) { step(key, d); return; }
-    }
-    else if (k === K.OK) {
-      if (rowIdx === 0) { editUrl(); return; }
-      if (rowIdx === 4) { if (actBtns[actIdx].getAttribute('data-act') === 'save') saveSettings(); else closeSettings(); return; }
-      step(key, 1); return;
-    }
-    else if (k === K.BACK) { closeSettings(); return; }
-    paint();
-  }
-
-  function onBarKey(e, k) {
-    e.preventDefault();
-    if (k === K.OK) { barAction(barBtns[barIdx].getAttribute('data-act')); return; }
-    if (k === K.BACK || k === K.DOWN) { closeBar(); return; }
-    if (k === K.RED) { openSettings(); return; }
-    if (k === K.GREEN) { barAction('reload'); return; }
-    if (k === K.LEFT) barIdx = Math.max(0, barIdx - 1);
-    if (k === K.RIGHT) barIdx = Math.min(barBtns.length - 1, barIdx + 1);
-    paintBar(); armBar();
-  }
-
-  var primed = false;
-  document.addEventListener('keydown', function (e) {
-    var k = e.keyCode;
-    if (k === K.ESC || (k === 8 && document.activeElement !== urlInput)) k = K.BACK;
-    if (!primed) { primed = true; keepAwake(); }
-    if (mode === 'settings') return onSettingsKey(e, k);
-    if (mode === 'bar') return onBarKey(e, k);
-    if (pageKeys) {
-      var name = { 37: 'LEFT', 38: 'UP', 39: 'RIGHT', 40: 'DOWN', 13: 'OK' }[k] || (k === K.BACK ? 'BACK' : '');
-      if (name) { e.preventDefault(); toPage({ type: 'tvdash', action: 'key', key: name }); return; }
-    }
-    if (k === K.OK) { e.preventDefault(); if (cfg.url) openBar(); else openSettings(); }
-    else if (k === K.RED) { e.preventDefault(); openSettings(); }
-    else if (k === K.GREEN) { e.preventDefault(); toast('Reloading'); load(); }
-  }, true);
-
-  // ---------- Magic Remote pointer ----------
-  bar.addEventListener('click', function (e) {
-    var b = e.target.closest('.btn'); if (b) { e.stopPropagation(); barAction(b.getAttribute('data-act')); }
-  });
-  settings.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var b = e.target.closest('.btn');
-    if (b) { if (b.getAttribute('data-act') === 'save') saveSettings(); else closeSettings(); return; }
-    var r = e.target.closest('.row'); if (!r) return;
-    var i = +r.getAttribute('data-i');
-    if (i === 0) { editUrl(); return; }
-    rowIdx = i;
-    var key = r.getAttribute('data-key'); if (key) step(key, 1); else paint();
-  });
-  document.addEventListener('click', function () {
-    if (!primed) { primed = true; keepAwake(); }
-    if (mode === 'main') { if (cfg.url) openBar(); else openSettings(); }
-  });
-  urlInput.addEventListener('blur', function () { if (mode === 'settings') paint(); });
-
-  // Keep remote keys with this page, never inside the dashboard frame
-  window.addEventListener('blur', function () {
-    setTimeout(function () {
-      var a = document.activeElement;
-      if (a && a.tagName === 'IFRAME') { a.blur(); window.focus(); }
-    }, 0);
-  });
-
-  // ---------- power-on helper ----------
-  // com.keith.tvdash.service (packaged with this app) reopens the dashboard
-  // when the TV turns on. Starting it here keeps it running; Settings shows
-  // what it's doing, since there's no other way to see it on the TV.
-  function svcStatus() {
+  function status() {
     luna('luna://com.keith.tvdash.service/status', {}, function (r) {
-      var t;
-      if (r.returnValue === false) t = 'Open at power-on: not running (' + (r.errorText || 'error') + ')';
-      else if (r.powerOk === false) t = 'Open at power-on: on, watching for the TV waking (power state not allowed)';
-      else t = 'Open at power-on: on' + (r.opens ? ' \u00b7 opened ' + r.opens + '\u00d7' : '');
-      if (r.bootArm) t += ' \u00b7 starts at boot: ' + (r.bootArm.indexOf('armed') === 0 ? 'yes' + r.bootArm.slice(5) : r.bootArm);
-      if (r.closeError) t += ' \u00b7 can\u2019t close apps (' + r.closeError + ')';
-      if (r.modeError) t += ' \u00b7 mode check failing (' + r.modeError + ')';
-      else if (r.mode) t += ' \u00b7 mode ' + r.mode;
-      if (r.log && r.log.length) t += ' \u00b7 last: ' + r.log[r.log.length - 1];
-      $('svc').textContent = t;
+      if (r.returnValue === false) { $('run').textContent = 'Not running (' + (r.errorText || 'error') + ')'; return; }
+      $('run').textContent = (r.started ? 'Running' : 'Starting') + (r.version ? ' \u00b7 ' + r.version : '');
+      $('mode').textContent = r.modeError ? 'Can\u2019t check (' + r.modeError + ')' : (r.mode || '\u2014');
+      $('last').textContent = r.lastOpened || 'Nothing yet';
+      $('boot').textContent = r.bootArm ? (r.bootArm.indexOf('armed') === 0 ? 'Starts by itself' : r.bootArm) : '\u2014';
+      $('log').textContent = (r.log || []).slice(-6).join('\n');
     });
   }
-
-  // ---------- start ----------
-  luna('luna://com.keith.tvdash.service/start', {}, function () {});
-  keepAwake();
-  if (cfg.url) load(); else { showIdle('Press OK to add your dashboard'); openSettings(); }
+  luna('luna://com.keith.tvdash.service/start', {}, function () { status(); });
+  setInterval(status, 3000);
+  document.addEventListener('keydown', function (e) {
+    if (e.keyCode === 461 || e.keyCode === 27 || e.keyCode === 8) {
+      e.preventDefault();
+      if (window.PalmSystem && window.PalmSystem.platformBack) window.PalmSystem.platformBack();
+      else window.close();
+    }
+  });
 })();
 </script>
 </body>

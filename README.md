@@ -1,34 +1,25 @@
 # LG
 
-Dashboard for the living-room LG TV (43UQ7590PUB, webOS 22).
+The living-room LG TV (43UQ7590PUB, webOS 22), and data for the wall panel.
 
-- **`index.html`**: the dashboard: clock, Somerville weather, the 83 → Red Line
-  commute with MBTA alerts, NASA (picture of the day, Earth from DSCOVR, asteroids,
-  space weather) and rotating headlines. Served by GitHub Pages at
-  https://keithmur82.github.io/LG/ and loaded by the TV app.
-- **`feeds.txt`**: the headline sources, one `Name | URL` per line. Edit and push;
-  the Headlines workflow picks it up.
-- **`data/headlines.json`**: written every 30 minutes by
-  `.github/workflows/headlines.yml` (`scripts/headlines.py`). Don't edit by hand.
-- **`tv-app/`**: the webOS app that shows the page full screen, its source, and
-  `tv_install.py`, the Pythonista installer. `tv-app/service/` is a small background
-  service packaged with it (1.1.0+) that reopens the dashboard when the TV turns on;
-  since 1.4.0 it also starts itself when the TV boots (a persistent boot activity),
-  so a power cut or unplug doesn't leave it off. Its status shows at the bottom of
-  the app's Settings, including "starts at boot". Package with
-  `python3 tv-app/build_ipk.py` (or `ares-package app service`).
+**The TV dashboard was retired on December 28, 2026**: it was too slow and buggy on the TV. The dashboard lives on
+the wall panel ([keithmur82/iPad-mini-panel](https://github.com/keithmur82/iPad-mini-panel)). What's left here:
 
-Updating:
-- Changes to `index.html` (the page) need nothing on the TV: GitHub Pages
-  publishes them and the app loads the page.
-- Changes to the TV app itself: bump the version in `app/appinfo.json` and
-  `service/package.json`, then run `python3 tv-app/build_ipk.py`, which builds the
-  `.ipk` in `tv-app/` and points `tv-app/latest.json` at it. Then run `tv_install.py` in Pythonista. It
-  downloads whatever `latest.json` names, installs it only if it's newer than
-  what the TV has, and resets the Developer Mode timer either way. It also
-  starts the background helper (needed after a full TV restart only if the boot
-  start is refused; see Settings), and replaces
-  itself with `tv-app/tv_install.py` from main whenever that changes.
+- **`tv-app/`**: **Mode Helper** (`com.keith.tvdash` 2.x), a small background helper on the TV. When the home
+  mode changes to Watch TV with an app (the Set Mode shortcut's `app=`, or the panel's Watch TV buttons) it opens
+  Sling, Hulu, Netflix or Apple TV; Watch TV with no app opens the TV's home screen. Every other mode leaves the TV
+  alone, and a change made while the TV was off is ignored. It starts itself after a restart (a persistent activity
+  every 5 minutes); opening the Mode Helper app shows what it's doing. `tv_install.py` is the Pythonista installer.
+  Package with `python3 tv-app/build_ipk.py` after bumping the version in `app/appinfo.json` and
+  `service/package.json`; `tv_install.py` installs whatever `latest.json` names if it's newer, resets the Developer
+  Mode timer, and starts the helper.
+- **`data/headlines.json`** and **`data/apod.json`**: written every 30 minutes by `.github/workflows/headlines.yml`
+  (`scripts/headlines.py`, `scripts/apod.py`) from **`feeds.txt`** (one `Name | URL` per line). The wall panel and
+  The Brain read them. Don't edit the JSON by hand.
+- **`media/`**: the fireplace the wall panel plays in Reading mode.
+- **`index.html`**: a note that the dashboard moved. The old page is `retired/tv-dashboard.html`.
+
+## History: the TV dashboard (retired)
 
 Reading mode shows a real, filmed fireplace with crackling sound and a small digital clock. `media/fireplace.mp4` is a
 49-second loop made by `scripts/fireplace/film.py` from a [Mixkit clip](https://mixkit.co/free-stock-video/a-fireplace-lit-at-christmas-time-2707/)

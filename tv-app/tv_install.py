@@ -1,5 +1,5 @@
 """
-tv_install.py: install or update the Dashboard app on the LG TV, from Pythonista.
+tv_install.py: install or update the Mode Helper app (com.keith.tvdash) on the LG TV, from Pythonista.
 
 Just run it. It gets the newest version of the app from GitHub (keithmur82/LG,
 tv-app/), checks what the TV has, and installs only when there's something
@@ -270,7 +270,7 @@ def start_helper(client):
         return 'Helper is running' + (', mode {}'.format(mode) if mode else '') + '.'
     # The TV wouldn't let us start it directly; opening the app starts it too.
     run(client, "{} -n 1 luna://com.webos.applicationManager/launch '{}'".format(LUNA, json.dumps({'id': APP_ID})))
-    return 'Started the helper by opening the Dashboard app.'
+    return 'Started the helper by opening the Mode Helper app.'
 
 
 def renew(token):
@@ -376,7 +376,7 @@ def main():
             say('5/5  Launching ...')
             run(client, "{} -n 1 luna://com.webos.applicationManager/launch '{}'".format(
                 LUNA, json.dumps({'id': APP_ID})))
-            say('\nDone. The Dashboard app {} is on the TV.'.format(version))
+            say('\nDone. Mode Helper {} is on the TV.'.format(version))
 
         say(start_helper(client))
 
