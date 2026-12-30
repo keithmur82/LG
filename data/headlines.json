@@ -1,65 +1,161 @@
 {
- "updated": "2026-12-30T08:39:32+00:00",
+ "updated": "2026-12-30T16:57:34+00:00",
  "items": [
   {
-   "title": "'Giant of Northern Soul' Russ Winstanley dies",
-   "url": "https://www.bbc.co.uk/news/articles/cm1dd4z990keo?at_medium=RSS&at_campaign=rss",
-   "published": 1798619528000,
+   "title": "Family sentenced for keeping 84 dogs in squalid house likened to 'horror film'",
+   "url": "https://www.bbc.co.uk/news/articles/c9vg2z41vn68o?at_medium=RSS&at_campaign=rss",
+   "published": 1798649703000,
    "source": "BBC"
   },
   {
-   "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-   "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-   "published": 1798616068000,
+   "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+   "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+   "published": 1798648051000,
    "source": "BBC"
   },
   {
-   "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
-   "url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
-   "published": 1798614560000,
+   "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+   "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+   "published": 1798647919000,
    "source": "BBC"
   },
   {
-   "title": "Cuba should have 'democracy at all costs', Fidel Castro's exiled daughter tells BBC",
-   "url": "https://www.bbc.co.uk/news/videos/cwlyy3x7j8xmo?at_medium=RSS&at_campaign=rss",
-   "published": 1798611002000,
+   "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+   "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+   "published": 1798647132000,
    "source": "BBC"
   },
   {
-   "title": "Monster storms take aim at California with huge amounts of rain and snow possible",
-   "url": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
-   "published": 1798610765000,
+   "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+   "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
+   "published": 1798644916000,
+   "source": "BBC"
+  },
+  {
+   "title": "Man charged with murder of his mother in south-east London",
+   "url": "https://www.bbc.co.uk/news/articles/cmlyyj0w9ld4o?at_medium=RSS&at_campaign=rss",
+   "published": 1798644867000,
+   "source": "BBC"
+  },
+  {
+   "title": "Meta's chief AI officer apologises for using slur and calling humans 'stupid'",
+   "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+   "published": 1798644739000,
+   "source": "BBC"
+  },
+  {
+   "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+   "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
+   "published": 1798644226000,
+   "source": "The Verge"
+  },
+  {
+   "title": "27 ways to change your life in 2027",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6095450/27-ways-to-change-your-life-in-2027",
+   "published": 1798643927000,
    "source": "NPR"
   },
   {
-   "title": "'The space mission that's kept me awake at night'",
-   "url": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&at_campaign=rss",
-   "published": 1798610725000,
+   "title": "'We'll see if I come back' - Smith's uncertain future",
+   "url": "https://www.bbc.co.uk/sport/cricket/articles/cmdxxq322637o?at_medium=RSS&at_campaign=rss",
+   "published": 1798643788000,
    "source": "BBC"
+  },
+  {
+   "title": "Ring in the new year with some classic cinema",
+   "url": "https://www.cambridgeday.com/2026/12/30/new-year-classic-cinema/",
+   "published": 1798642800000,
+   "source": "Cambridge Day"
+  },
+  {
+   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+   "published": 1798640927000,
+   "source": "The Verge"
+  },
+  {
+   "title": "SwitchBot’s new AI Art Frame made me rethink color E Ink",
+   "url": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
+   "published": 1798639200000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+   "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
+   "published": 1798635627000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+   "published": 1798635600000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Lawmakers question Cuba's drone threat. And, Trump's D.C. projects",
+   "url": "https://www.npr.org/2026/12/30/g-s1-161657/up-first-newsletter-cuba-un-security-council-tps-national-capital-planning-commission-meeting",
+   "published": 1798634779000,
+   "source": "NPR"
+  },
+  {
+   "title": "Trump promises a 'free Cuba' at meeting of Latin American allies",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6096041/trump-cuba-meeting-latin-american-allies",
+   "published": 1798633172000,
+   "source": "NPR"
+  },
+  {
+   "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
+   "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
+   "published": 1798632004000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "In 2026, filmmaking turned to the artifice of storytelling",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6095111/2026-in-review-you-can-see-everything-reality-tv-movies-digger",
+   "published": 1798632000000,
+   "source": "NPR"
+  },
+  {
+   "title": "The year AI hacked it all",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+   "published": 1798632000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+   "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+   "published": 1798628448000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Five moments that defined the U.S.-Cuba relationship",
+   "url": "https://www.npr.org/2026/12/30/g-s1-161498/five-moments-that-defined-the-u-s-cuba-relationship",
+   "published": 1798627500000,
+   "source": "NPR"
+  },
+  {
+   "title": "How the social safety net has shrunk under Trump",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6065802/snap-medicaid-trump-safety-net",
+   "published": 1798624800000,
+   "source": "NPR"
+  },
+  {
+   "title": "Smoke shops seem to be popping up everywhere, as cities try to fight back",
+   "url": "https://www.npr.org/2026/12/30/nx-s1-6091343/smoke-shops-vaping-youth-smoking-nicotine-marijuana-kratom-baltimore",
+   "published": 1798624800000,
+   "source": "NPR"
+  },
+  {
+   "title": "Fish, post offices and DIY fertilizer are part of the solution in 2026",
+   "url": "https://www.npr.org/2026/12/30/g-s1-157064/solutions-fixes-problems-fertilizer-healthcare-glasses",
+   "published": 1798624800000,
+   "source": "NPR"
   },
   {
    "title": "Bar Enza shuts down suddenly",
    "url": "https://www.cambridgeday.com/2026/12/30/bar-enza-closes/",
    "published": 1798608367000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "How a horrific accident gave a Hollywood stuntwoman a new purpose",
-   "url": "https://www.bbc.co.uk/news/articles/cmge3p7j7x7go?at_medium=RSS&at_campaign=rss",
-   "published": 1798607756000,
-   "source": "BBC"
-  },
-  {
-   "title": "Philomena Lee, whose 50-year search for son inspired Oscar-nominated film, dies aged 93",
-   "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
-   "published": 1798607220000,
-   "source": "BBC"
-  },
-  {
-   "title": "Singapore charges man with assaulting elderly stall owner who patted his daughter's head",
-   "url": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss",
-   "published": 1798606921000,
-   "source": "BBC"
   },
   {
    "title": "Cambridge, Somerville see sewer overflows, power outages",
@@ -86,36 +182,6 @@
    "source": "The Verge"
   },
   {
-   "title": "UN Condemns U.S. Strikes while Miami cheers",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
-   "published": 1798582260000,
-   "source": "NPR"
-  },
-  {
-   "title": "Report says New Jersey organ transplant organization's practices put patients at risk",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
-   "published": 1798582129000,
-   "source": "NPR"
-  },
-  {
-   "title": "Texas Landowners push back against the Trump administration's border wall plans",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6073039/border-wall-rio-grande-texas-trump",
-   "published": 1798580798000,
-   "source": "NPR"
-  },
-  {
-   "title": "The last working day for Link, the hospital dog",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6069964/the-last-working-day-for-link-the-hospital-dog",
-   "published": 1798580795000,
-   "source": "NPR"
-  },
-  {
-   "title": "Life goes on in Havana the day after",
-   "url": "https://www.npr.org/sections/the-picture-show/2026/12/29/g-s1-161590/life-havana-day-after-cuba-us-strikes",
-   "published": 1798580484000,
-   "source": "NPR"
-  },
-  {
    "title": "\"Raging\" not normally a word one associates with the Mother Brook in Hyde Park",
    "url": "https://www.universalhub.com/2026/raging-not-normally-word-one-associates-mother-brook-hyde-park",
    "published": 1798577929000,
@@ -126,18 +192,6 @@
    "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
    "published": 1798576900000,
    "source": "Ars Technica"
-  },
-  {
-   "title": "Spacewalk to replace faulty pump on ISS successful",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6095121/spacewalk-to-replace-faulty-pump-on-iss-successful",
-   "published": 1798576814000,
-   "source": "NPR"
-  },
-  {
-   "title": "8,000-year-old cave art under threat from mining boom in Turkey",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6090087/turkey-cave-paintings-mining-art",
-   "published": 1798574481000,
-   "source": "NPR"
   },
   {
    "title": "Some hard-cider drinkers say Angry Orchard makes them mad enough to sue",
@@ -152,18 +206,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "The Beats Powerbeats Pro 2 are $80 off, marking a new low price",
-   "url": "https://www.theverge.com/gadgets/1063007/beats-powerbeats-pro-2-google-nest-thermostat-deal-sale",
-   "published": 1798561800000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
-   "url": "https://www.theverge.com/tech/1063259/wooting-100he-gaming-keyboard",
-   "published": 1798560290000,
-   "source": "The Verge"
-  },
-  {
    "title": "Boston in 2026: Storrowing",
    "url": "https://www.universalhub.com/yir/2026/storrowing",
    "published": 1798560033000,
@@ -176,34 +218,10 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "The Aeon Pro is an elite controller for the gamer who has everything else",
-   "url": "https://www.theverge.com/tech/1059344/steelseries-aeon-pro-xbox-pc-controller-review",
-   "published": 1798552800000,
-   "source": "The Verge"
-  },
-  {
-   "title": "A new app tries to redefine your relationship with phone calls",
-   "url": "https://www.theverge.com/tech/1062735/catch-app-phone-calls-clicks",
-   "published": 1798552800000,
-   "source": "The Verge"
-  },
-  {
-   "title": "PlayStation has been training AI on your personal data for months",
-   "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-   "published": 1798552634000,
-   "source": "The Verge"
-  },
-  {
    "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
    "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
    "published": 1798549218000,
    "source": "Ars Technica"
-  },
-  {
-   "title": "Claude’s office suite is a logical step toward workplace slopification",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
-   "published": 1798549200000,
-   "source": "The Verge"
   },
   {
    "title": "Film Technica: Our top picks for the best films of 2026",
@@ -260,18 +278,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Why zombie-ant corpses linger longer",
-   "url": "https://arstechnica.com/science/2026/12/why-zombie-ant-corpses-linger-longer/",
-   "published": 1798477507000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Big scientific publisher down for five days due to cybersecurity incident",
-   "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
-   "published": 1798470785000,
-   "source": "Ars Technica"
-  },
-  {
    "title": "Open Cambridge project creates a 3D atlas of the city",
    "url": "https://www.cambridgeday.com/2026/12/26/cambridge-in-3d-azeem/",
    "published": 1798282800000,
@@ -281,12 +287,6 @@
    "title": "Letter: The police officer who saved Christmas",
    "url": "https://www.cambridgeday.com/2026/12/25/the-police-officer-who-saved-christmas/",
    "published": 1798227368000,
-   "source": "Cambridge Day"
-  },
-  {
-   "title": "Bluebike members may see prices rise due to app dispute",
-   "url": "https://www.cambridgeday.com/2026/12/24/bluebike-members-app-dispute/",
-   "published": 1798142921000,
    "source": "Cambridge Day"
   },
   {
