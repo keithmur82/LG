@@ -1,41 +1,113 @@
 {
- "updated": "2026-12-29T20:27:13+00:00",
+ "updated": "2026-12-30T01:35:07+00:00",
  "items": [
+  {
+   "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+   "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "published": 1798593688000,
+   "source": "BBC"
+  },
+  {
+   "title": "Google says cutting-edge AI code stolen in Christmas hack",
+   "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "published": 1798593661000,
+   "source": "BBC"
+  },
+  {
+   "title": "The Papers: 'Isolated tyrant' and 'over-65s to outnumber under-18s in UK'",
+   "url": "https://www.bbc.co.uk/news/articles/cqdjjymzr2mvo?at_medium=RSS&at_campaign=rss",
+   "published": 1798590534000,
+   "source": "BBC"
+  },
+  {
+   "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
+   "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+   "published": 1798587989000,
+   "source": "BBC"
+  },
+  {
+   "title": "Beau Greaves' record-breaking run at World Darts Championship ends with defeat to ex-champion",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss",
+   "published": 1798587950000,
+   "source": "BBC"
+  },
+  {
+   "title": "Cross ends Greaves' dream run as Littler marches on",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss",
+   "published": 1798587950000,
+   "source": "BBC"
+  },
+  {
+   "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
+   "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+   "published": 1798586685000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Spurs on the up but De Zerbi must fix obvious striker flaw",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cm3vvw70lek6o?at_medium=RSS&at_campaign=rss",
+   "published": 1798586598000,
+   "source": "BBC"
+  },
+  {
+   "title": "'Passports out for Farke' - why Leeds fans are dreaming of Europe",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cqrkkn8jzlgpo?at_medium=RSS&at_campaign=rss",
+   "published": 1798585946000,
+   "source": "BBC"
+  },
+  {
+   "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+   "published": 1798584281000,
+   "source": "The Verge"
+  },
+  {
+   "title": "UN Condemns U.S. Strikes while Miami cheers",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+   "published": 1798582260000,
+   "source": "NPR"
+  },
+  {
+   "title": "Report says New Jersey organ transplant organization's practices put patients at risk",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6095295/report-says-new-jersey-organ-transplant-organizations-practices-put-patients-at-risk",
+   "published": 1798582129000,
+   "source": "NPR"
+  },
+  {
+   "title": "Texas Landowners push back against the Trump administration's border wall plans",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6073039/border-wall-rio-grande-texas-trump",
+   "published": 1798580798000,
+   "source": "NPR"
+  },
+  {
+   "title": "The last working day for Link, the hospital dog",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6069964/the-last-working-day-for-link-the-hospital-dog",
+   "published": 1798580795000,
+   "source": "NPR"
+  },
+  {
+   "title": "Life goes on in Havana the day after",
+   "url": "https://www.npr.org/sections/the-picture-show/2026/12/29/g-s1-161590/life-havana-day-after-cuba-us-strikes",
+   "published": 1798580484000,
+   "source": "NPR"
+  },
+  {
+   "title": "Politics overrules personal experience: partisanship and antidepressants",
+   "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
+   "published": 1798576900000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Spacewalk to replace faulty pump on ISS successful",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6095121/spacewalk-to-replace-faulty-pump-on-iss-successful",
+   "published": 1798576814000,
+   "source": "NPR"
+  },
   {
    "title": "8,000-year-old cave art under threat from mining boom in Turkey",
    "url": "https://www.npr.org/2026/12/29/nx-s1-6090087/turkey-cave-paintings-mining-art",
    "published": 1798574481000,
    "source": "NPR"
-  },
-  {
-   "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-   "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-   "published": 1798574013000,
-   "source": "BBC"
-  },
-  {
-   "title": "Fleming is a coach, not a magician - he needs time to fix England's top seven",
-   "url": "https://www.bbc.co.uk/sport/cricket/articles/cmy44l71k8ezo?at_medium=RSS&at_campaign=rss",
-   "published": 1798571609000,
-   "source": "BBC"
-  },
-  {
-   "title": "Some hard-cider drinkers say Angry Orchard makes them mad enough to sue",
-   "url": "https://www.universalhub.com/2026/some-hard-cider-drinkers-say-angry-orchard-makes-them-mad-enough-sue",
-   "published": 1798571581000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Why US strike on Cuba won't play out like its attack on Venezuela",
-   "url": "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&at_campaign=rss",
-   "published": 1798569325000,
-   "source": "BBC"
-  },
-  {
-   "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
-   "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-   "published": 1798569235000,
-   "source": "BBC"
   },
   {
    "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
@@ -44,28 +116,10 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-   "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
-   "published": 1798566840000,
-   "source": "BBC"
-  },
-  {
    "title": "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's criticism",
    "url": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism",
    "published": 1798565815000,
    "source": "NPR"
-  },
-  {
-   "title": "Bunting sends Barney packing as Chisnall wins again",
-   "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss",
-   "published": 1798563834000,
-   "source": "BBC"
-  },
-  {
-   "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
-   "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
-   "published": 1798562673000,
-   "source": "BBC"
   },
   {
    "title": "The Beats Powerbeats Pro 2 are $80 off, marking a new low price",
@@ -74,28 +128,10 @@
    "source": "The Verge"
   },
   {
-   "title": "Mum killed at Christmas was kind friend, say family",
-   "url": "https://www.bbc.co.uk/news/articles/cv8ee76r02g9o?at_medium=RSS&at_campaign=rss",
-   "published": 1798561145000,
-   "source": "BBC"
-  },
-  {
    "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
    "url": "https://www.theverge.com/tech/1063259/wooting-100he-gaming-keyboard",
    "published": 1798560290000,
    "source": "The Verge"
-  },
-  {
-   "title": "Boston in 2026: Storrowing",
-   "url": "https://www.universalhub.com/yir/2026/storrowing",
-   "published": 1798560033000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race",
-   "published": 1798559569000,
-   "source": "NPR"
   },
   {
    "title": "City grant for The Dojo led to successful Teen Time program",
@@ -134,76 +170,16 @@
    "source": "The Verge"
   },
   {
-   "title": "A guide to Congress’ big plans for Big Tech",
-   "url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
-   "published": 1798549200000,
-   "source": "The Verge"
-  },
-  {
-   "title": "U.S. strikes on Cuba send ripples abroad. And, the science of keeping crime down",
-   "url": "https://www.npr.org/2026/12/29/g-s1-161482/up-first-newsletter-trump-cuba-reactions-crime-numbers-ice-doctors-moral-code",
-   "published": 1798547338000,
-   "source": "NPR"
-  },
-  {
    "title": "Film Technica: Our top picks for the best films of 2026",
    "url": "https://arstechnica.com/culture/2026/12/film-technica-our-top-picks-for-the-best-films-of-2026/",
    "published": 1798545615000,
    "source": "Ars Technica"
   },
   {
-   "title": "The movies we couldn’t stop talking about in 2026",
-   "url": "https://www.theverge.com/entertainment/1055966/2026-movies-best-most-important",
-   "published": 1798545600000,
-   "source": "The Verge"
-  },
-  {
-   "title": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
-   "published": 1798543254000,
-   "source": "NPR"
-  },
-  {
-   "title": "Red Cross deal renews scrutiny over Trump's presidential library foundation donations",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6093904/trump-presidential-library-foundation-donations-scrutiny",
-   "published": 1798538400000,
-   "source": "NPR"
-  },
-  {
-   "title": "In Memoriam 2026: The Musicians We Lost",
-   "url": "https://www.npr.org/2026/12/29/g-s1-158938/in-memoriam-2026-the-musicians-we-lost",
-   "published": 1798538400000,
-   "source": "NPR"
-  },
-  {
-   "title": "China may prioritize relationship despite rhetoric on U.S. export-control bills",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6093912/china-us-export-control-response",
-   "published": 1798538400000,
-   "source": "NPR"
-  },
-  {
-   "title": "Power outages, basement flooding, roof peeled off a restaurant",
-   "url": "https://www.universalhub.com/2026/power-outages-basement-flooding-roof-peeled-restaurant",
-   "published": 1798521996000,
-   "source": "Universal Hub"
-  },
-  {
    "title": "Cambridge Day’s critics pick their top 10 films of 2026",
    "url": "https://www.cambridgeday.com/2026/12/28/top-films-2026/",
    "published": 1798511626000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "High winds, sodden soil cause trees, signs and fences to plunge to the ground; a houseboat breaks its moorings and floats past Logan",
-   "url": "https://www.universalhub.com/2026/high-winds-sodden-soil-cause-trees-signs-and-fences-plunge-ground",
-   "published": 1798509966000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "Boston in 2026: Wildlife",
-   "url": "https://www.universalhub.com/yir/2026/wildlife",
-   "published": 1798499593000,
-   "source": "Universal Hub"
   },
   {
    "title": "Legislature tees up bill to curtail new public records law",
@@ -218,12 +194,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Child-rape convictions upheld for Roslindale youth baseball coach",
-   "url": "https://www.universalhub.com/2026/child-rape-conviction-upheld-roslindale-youth-baseball-coach",
-   "published": 1798487801000,
-   "source": "Universal Hub"
-  },
-  {
    "title": "Scientists turned fish cells into lasers",
    "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
    "published": 1798486502000,
@@ -236,27 +206,9 @@
    "source": "Ars Technica"
   },
   {
-   "title": "Man falls onto tracks at Fields Corner, is rescued",
-   "url": "https://www.universalhub.com/2026/man-falls-tracks-fields-corner-rescued",
-   "published": 1798475362000,
-   "source": "Universal Hub"
-  },
-  {
-   "title": "The pour'easter approaches",
-   "url": "https://www.universalhub.com/2026/poureaster-approaches",
-   "published": 1798470791000,
-   "source": "Universal Hub"
-  },
-  {
    "title": "Big scientific publisher down for five days due to cybersecurity incident",
    "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
    "published": 1798470785000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Pigeons in mo-cap gear show how attention spreads predator alerts",
-   "url": "https://arstechnica.com/science/2026/12/pigeons-in-mo-cap-gear-show-how-attention-spreads-predator-alerts/",
-   "published": 1798466434000,
    "source": "Ars Technica"
   },
   {
