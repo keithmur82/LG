@@ -1,59 +1,155 @@
 {
- "updated": "2027-01-01T09:40:08+00:00",
+ "updated": "2027-01-01T18:08:36+00:00",
  "items": [
   {
-   "title": "Energy bills rise for millions as higher prices kick in",
-   "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
-   "published": 1798795482000,
+   "title": "Google raises Pixel 11 prices by up to $350",
+   "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+   "published": 1798826612000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+   "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+   "published": 1798825070000,
    "source": "BBC"
   },
   {
-   "title": "Who was Ian Charleson, the actor who inspired acclaimed film Elsinore?",
-   "url": "https://www.bbc.co.uk/news/articles/cmrly355k56ko?at_medium=RSS&at_campaign=rss",
-   "published": 1798795354000,
+   "title": "Brazilian footballer dies after suffering head injury in training",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+   "published": 1798824308000,
    "source": "BBC"
   },
   {
-   "title": "Energy bills are soaring - here are four things you can do",
-   "url": "https://www.bbc.co.uk/news/articles/crm4rygl4m3o?at_medium=RSS&at_campaign=rss",
-   "published": 1798794944000,
+   "title": "Brazilian striker Sales, 24, dies after suffering head injury in training",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+   "published": 1798824308000,
    "source": "BBC"
   },
   {
-   "title": "Storm Eric brings New Year's Day snow and wind warnings for parts of UK",
-   "url": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo?at_medium=RSS&at_campaign=rss",
-   "published": 1798794235000,
+   "title": "New Year's storm batters California with more drenching rains and a blizzard in the mountains",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6098696/new-years-storm-batters-california",
+   "published": 1798824252000,
+   "source": "NPR"
+  },
+  {
+   "title": "Watch: BBC reports from inside Havana shipyard targeted by US strikes",
+   "url": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
+   "published": 1798823558000,
    "source": "BBC"
+  },
+  {
+   "title": "Bacterial debris can reset cells' internal clocks",
+   "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
+   "published": 1798822862000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+   "published": 1798822607000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+   "published": 1798820565000,
+   "source": "BBC"
+  },
+  {
+   "title": "Meet the NSA's top secret hidden figures: the Queens of Code",
+   "url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/",
+   "published": 1798820475000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Superb Smith dismantles Anderson to book Joyce semi-final",
+   "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o?at_medium=RSS&at_campaign=rss",
+   "published": 1798819960000,
+   "source": "BBC"
+  },
+  {
+   "title": "Now not the time for Shaw and Maguire contract talks - Pochettino",
+   "url": "https://www.bbc.co.uk/sport/football/articles/c6geenzn487zo?at_medium=RSS&at_campaign=rss",
+   "published": 1798818279000,
+   "source": "BBC"
+  },
+  {
+   "title": "Man arrested over attempted rape of girl, 14",
+   "url": "https://www.bbc.co.uk/news/articles/cqdjj9d17wnlo?at_medium=RSS&at_campaign=rss",
+   "published": 1798817591000,
+   "source": "BBC"
+  },
+  {
+   "title": "Reporter's Notebook: Looking back at the year that upended the Kennedy Center",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6098035/reporters-notebook-looking-back-at-the-year-that-upended-the-kennedy-center",
+   "published": 1798814680000,
+   "source": "NPR"
+  },
+  {
+   "title": "Disney rings in the new year with full trailer for Ahsoka S2",
+   "url": "https://arstechnica.com/culture/2027/01/disney-rings-in-the-new-year-with-full-trailer-for-ahsoka-s2/",
+   "published": 1798812667000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public domain",
+   "url": "https://www.theverge.com/policy/1063572/public-domain-2027-dracula-frankenstein",
+   "published": 1798812000000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Strange prehistoric squid was the chunkiest of its kind",
+   "url": "https://arstechnica.com/science/2027/01/strange-prehistoric-squid-was-the-chonkiest-of-its-kind/",
+   "published": 1798808400000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Meet the new tech laws of 2027",
+   "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+   "published": 1798808400000,
+   "source": "The Verge"
+  },
+  {
+   "title": "What to expect at CES 2027",
+   "url": "https://www.theverge.com/tech/1063871/ces-2027-what-to-expect",
+   "published": 1798808400000,
+   "source": "The Verge"
+  },
+  {
+   "title": "Trump weighs new attacks on Iran. And, what the world can expect for the year ahead",
+   "url": "https://www.npr.org/2027/01/01/g-s1-162026/up-first-newsletter-trump-iran-east-potomac-park-canada-tariffs-world-changes-2027",
+   "published": 1798806199000,
+   "source": "NPR"
+  },
+  {
+   "title": "Physical AI’s big year came with warning signs of a possible slowdown",
+   "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+   "published": 1798804859000,
+   "source": "Ars Technica"
+  },
+  {
+   "title": "Pope urges peace and salvation for world dominated by 'worship of power'",
+   "url": "https://www.npr.org/2027/01/01/g-s1-162028/pope-new-year-message",
+   "published": 1798804249000,
+   "source": "NPR"
+  },
+  {
+   "title": "Planning commission advances Trump projects in a marathon New Year's Eve meeting",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6097410/federal-planning-panel-approves-trumps-d-c-golf-course-plans",
+   "published": 1798795060000,
+   "source": "NPR"
+  },
+  {
+   "title": "New year, new chapter",
+   "url": "https://www.npr.org/2027/01/01/nx-s1-6087782/new-year-new-chapter",
+   "published": 1798795025000,
+   "source": "NPR"
   },
   {
    "title": "Morning news brief",
    "url": "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief",
    "published": 1798794222000,
    "source": "NPR"
-  },
-  {
-   "title": "It's now easier to end a subscription - here's how to do it",
-   "url": "https://www.bbc.co.uk/news/articles/cq62p151y2exo?at_medium=RSS&at_campaign=rss",
-   "published": 1798793990000,
-   "source": "BBC"
-  },
-  {
-   "title": "Will 2027 finally see a new name on the Rugby World Cup?",
-   "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cmdeen25j8wno?at_medium=RSS&at_campaign=rss",
-   "published": 1798793681000,
-   "source": "BBC"
-  },
-  {
-   "title": "The rising cost of running - are marathons worth it?",
-   "url": "https://www.bbc.co.uk/sport/athletics/articles/cm9q832ewq2qo?at_medium=RSS&at_campaign=rss",
-   "published": 1798793141000,
-   "source": "BBC"
-  },
-  {
-   "title": "More than 30 dead and dozens missing in Kashmir avalanche that buried village",
-   "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
-   "published": 1798789849000,
-   "source": "BBC"
   },
   {
    "title": "California high court rejects governor's request to commute hundreds of death row sentences",
@@ -68,12 +164,6 @@
    "source": "Cambridge Day"
   },
   {
-   "title": "The year ahead: What the world can expect in 2027",
-   "url": "https://www.npr.org/2027/01/01/nx-s1-6097248/year-ahead-world-2027",
-   "published": 1798779600000,
-   "source": "NPR"
-  },
-  {
    "title": "Sunset over a hard working flood-control project",
    "url": "https://www.universalhub.com/2026/sunset-over-hard-working-flood-control-project",
    "published": 1798762059000,
@@ -84,24 +174,6 @@
    "url": "https://www.cambridgeday.com/2026/12/31/cambridge-day-top-10-2026/",
    "published": 1798760283000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "Federal planning panel approves Trump's D.C. golf course plans, but legal hurdles remain",
-   "url": "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval",
-   "published": 1798758996000,
-   "source": "NPR"
-  },
-  {
-   "title": "A federal planning panel holds a New Year's Eve vote on Trump's D.C. projects",
-   "url": "https://www.npr.org/2026/12/31/nx-s1-6097409/a-federal-planning-panel-holds-a-new-years-eve-vote-on-trumps-d-c-projects",
-   "published": 1798757575000,
-   "source": "NPR"
-  },
-  {
-   "title": "The U.S. raises tariffs on vehicles and auto parts from Canada to 35%",
-   "url": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent",
-   "published": 1798757449000,
-   "source": "NPR"
   },
   {
    "title": "What made California storms bad enough to postpone the Rose Parade",
@@ -120,18 +192,6 @@
    "url": "https://www.universalhub.com/2026/doctor-sues-insurer-provided-some-evidence-got-him-sent-away-58-months",
    "published": 1798739359000,
    "source": "Universal Hub"
-  },
-  {
-   "title": "2026 was the year that AI became impossible to ignore",
-   "url": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
-   "published": 1798738263000,
-   "source": "NPR"
-  },
-  {
-   "title": "In Greece, efforts grow to revive the craft of traditional wooden boat-building",
-   "url": "https://www.npr.org/2026/12/31/g-s1-126659/greece-wooden-boat-building-fishing",
-   "published": 1798737891000,
-   "source": "NPR"
   },
   {
    "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
@@ -176,22 +236,10 @@
    "source": "The Verge"
   },
   {
-   "title": "Mercedes-AMG GT 55 sounds like a V8, shifts like a supercar, and burns zero gas",
-   "url": "https://www.theverge.com/transportation/1062000/mercedes-amg-gt-55-sounds-like-a-v8-shifts-like-a-supercar-and-burns-zero-gas",
-   "published": 1798718400000,
-   "source": "The Verge"
-  },
-  {
    "title": "Basketball teams sweep Cambridge Legends Classic",
    "url": "https://www.cambridgeday.com/2026/12/30/basketball-teams-sweep-tournament/",
    "published": 1798673539000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "The EPA won’t pull the plug on its online archive just yet",
-   "url": "https://www.theverge.com/policy/1063798/epa-web-archive-delay",
-   "published": 1798671547000,
-   "source": "The Verge"
   },
   {
    "title": "Two charged with August gunpoint robbery of Hyde Park market",
@@ -206,18 +254,6 @@
    "source": "Ars Technica"
   },
   {
-   "title": "The Trump Administration doesn't have a science policy; it has four",
-   "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
-   "published": 1798661553000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Trump signs ban on prediction market gambling involving war and death",
-   "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
-   "published": 1798655125000,
-   "source": "The Verge"
-  },
-  {
    "title": "Man trapped by fire in Jamaica Plain dies",
    "url": "https://www.universalhub.com/2026/trapped-resident-rescued-four-alarm-fire-robinwood-avenue-jamaica",
    "published": 1798654544000,
@@ -230,34 +266,10 @@
    "source": "Universal Hub"
   },
   {
-   "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
-   "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
-   "published": 1798644226000,
-   "source": "The Verge"
-  },
-  {
    "title": "Ring in the new year with some classic cinema",
    "url": "https://www.cambridgeday.com/2026/12/30/new-year-classic-cinema/",
    "published": 1798642800000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-   "published": 1798640927000,
-   "source": "The Verge"
-  },
-  {
-   "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
-   "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
-   "published": 1798635627000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
-   "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
-   "published": 1798632004000,
-   "source": "Ars Technica"
   },
   {
    "title": "No fast answers for AI in the classroom",
@@ -276,18 +288,6 @@
    "url": "https://www.cambridgeday.com/2026/12/29/storm-means-sewage-overflow/",
    "published": 1798604274000,
    "source": "Cambridge Day"
-  },
-  {
-   "title": "Politics overrules personal experience: partisanship and antidepressants",
-   "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-   "published": 1798576900000,
-   "source": "Ars Technica"
-  },
-  {
-   "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
-   "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
-   "published": 1798567801000,
-   "source": "Ars Technica"
   },
   {
    "title": "City grant for The Dojo led to successful Teen Time program",
